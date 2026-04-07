@@ -451,19 +451,6 @@ hr.term {
   }
 }
 
-/* hCaptcha — scale down on narrow screens so it never overflows */
-.captcha-wrap {
-  max-width: 100%;
-  overflow: hidden;
-}
-@media (max-width: 340px) {
-  .captcha-wrap {
-    transform-origin: left top;
-    transform: scale(0.85);
-    height: 68px; /* compensate for scaled height */
-  }
-}
-
 /* Form body tighter padding on mobile */
 .form-body {
   padding: 20px;

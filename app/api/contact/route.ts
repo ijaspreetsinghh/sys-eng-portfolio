@@ -2,17 +2,18 @@ import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
-const HCAPTCHA_SECRET = process.env.HCAPTCHA_SECRET_KEY!;
+const RECAPTCHA_SECRET = process.env.RECAPTCHA_SECRET_KEY!;
 const TO_EMAIL = "hi@jaspreetsingh.dev";
 
 async function verifyCaptcha(token: string): Promise<boolean> {
-  const res = await fetch("https://api.hcaptcha.com/siteverify", {
+  const res = await fetch("https://www.google.com/recaptcha/api/siteverify", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ secret: HCAPTCHA_SECRET, response: token }),
+    body: new URLSearchParams({ secret: RECAPTCHA_SECRET, response: token }),
   });
   const data = await res.json();
-  return data.success === true;
+  // v3 returns a score 0.0–1.0; >= 0.5 is considered human
+  return data.success === true && (data.score ?? 0) >= 0.5;
 }
 
 export async function POST(req: NextRequest) {
@@ -23,12 +24,12 @@ export async function POST(req: NextRequest) {
   }
 
   if (!captchaToken) {
-    return NextResponse.json({ error: "Please complete the captcha." }, { status: 400 });
+    return NextResponse.json({ error: "Captcha token missing." }, { status: 400 });
   }
 
   const captchaOk = await verifyCaptcha(captchaToken);
   if (!captchaOk) {
-    return NextResponse.json({ error: "Captcha verification failed. Please try again." }, { status: 400 });
+    return NextResponse.json({ error: "reCAPTCHA verification failed. Please try again." }, { status: 400 });
   }
 
   try {
@@ -40,7 +41,6 @@ export async function POST(req: NextRequest) {
       text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
       html: `<p><strong>Name:</strong> ${name}</p><p><strong>Email:</strong> ${email}</p><hr/><p>${message.replace(/\n/g, "<br/>")}</p>`,
     });
-
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("Resend error:", err);
