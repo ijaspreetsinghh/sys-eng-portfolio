@@ -305,7 +305,7 @@ export const projects = [
     desc: "Performance-focused corporate website for an IT services company based in Dehradun.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
     type: "Web",
-    liveUrl: null,
+    liveUrl: "https://www.sanandinfotech.com/",
     diagram: [
       { text: "Visitor (Browser)", highlight: true },
       { text: "  └─ Next.js static site (SSG)" },
@@ -332,7 +332,7 @@ export const projects = [
     desc: "Clean, fast landing page for an immigration firm based in Punjab — built to convert visitors into enquiries.",
     tags: ["Next.js", "Prismic CMS", "TypeScript", "Tailwind CSS"],
     type: "Web",
-    liveUrl: null,
+    liveUrl: "https://vision-immigration.vercel.app/",
     diagram: [
       { text: "Visitor (Browser)", highlight: true },
       { text: "  └─ Next.js static site (ISR)" },

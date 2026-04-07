@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     "full-stack developer Punjab India",
     "software engineer 6 years experience",
   ],
-  alternates: { canonical: "/about" },
+  alternates: { canonical: `${SITE_URL}/about` },
   openGraph: {
     type: "profile",
     title: "About Jaspreet Singh — Hire a Full-Stack Engineer",

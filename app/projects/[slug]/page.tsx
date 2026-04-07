@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       "Jaspreet Singh",
       project.type,
     ],
-    alternates: { canonical: `/projects/${slug}` },
+    alternates: { canonical: `${SITE_URL}/projects/${slug}` },
     openGraph: {
       type: "article",
       title: `${project.name} | Jaspreet Singh`,

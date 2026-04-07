@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     "GitHub Actions CI/CD",
     "Jaspreet Singh tech stack",
   ],
-  alternates: { canonical: "/stack" },
+  alternates: { canonical: `${SITE_URL}/stack` },
   openGraph: {
     type: "website",
     title: "Tech Stack — Next.js, Flutter, DevOps & AI | Jaspreet Singh",

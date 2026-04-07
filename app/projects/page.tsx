@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     "production web apps",
     "Jaspreet Singh projects",
   ],
-  alternates: { canonical: "/projects" },
+  alternates: { canonical: `${SITE_URL}/projects` },
   openGraph: {
     type: "website",
     title: "Projects — Full-Stack, AI & Mobile Apps | Jaspreet Singh",

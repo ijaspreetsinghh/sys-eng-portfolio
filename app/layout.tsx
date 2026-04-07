@@ -52,7 +52,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Jaspreet Singh", url: SITE_URL }],
   creator: "Jaspreet Singh",
   robots: { index: true, follow: true },
-  alternates: { canonical: "/" },
+  alternates: { canonical: SITE_URL },
+  // Add your Google Search Console verification token here once you have it:
+  // verification: { google: "YOUR_GOOGLE_VERIFICATION_TOKEN" },
   openGraph: {
     type: "website",
     siteName: "Jaspreet Singh — Full-Stack Systems Engineer",
