@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ContactSection from "@/components/ContactSection";
+import Reveal from "@/components/Reveal";
 import { projects } from "@/lib/data";
 import { safeJsonLd, softwareApplicationSchema, breadcrumbSchema } from "@/lib/jsonld";
 
@@ -107,6 +108,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         </nav>
 
         {/* ── Hero block ── */}
+        <Reveal direction="up">
         <div style={{ marginBottom: 48 }}>
           <span style={{
             fontFamily: "var(--font-geist-mono)",
@@ -157,10 +159,12 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             </div>
           )}
         </div>
+        </Reveal>
 
         <hr className="term" style={{ marginBottom: 48 }} />
 
         {/* ── Problem + Solution side by side ── */}
+        <Reveal direction="up">
         <div className="case-grid-2">
           <div style={{
             background: "var(--card)",
@@ -204,8 +208,10 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             </p>
           </div>
         </div>
+        </Reveal>
 
         {/* ── System Architecture ── */}
+        <Reveal direction="up" delay={60}>
         <div style={{ marginBottom: 48 }}>
           <SectionHeading icon="⬡" label="System Architecture" />
           <p style={{ fontSize: "0.9rem", color: "var(--fg-dim)", lineHeight: 1.75, marginBottom: 16 }}>
@@ -233,8 +239,10 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             ))}
           </div>
         </div>
+        </Reveal>
 
         {/* ── DevOps & Deployment ── */}
+        <Reveal direction="up" delay={60}>
         <div style={{ marginBottom: 48 }}>
           <SectionHeading icon="↯" label="DevOps & Deployment" />
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 12 }}>
@@ -242,8 +250,10 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             <DeployCard label="CI/CD" value={project.cicd} />
           </div>
         </div>
+        </Reveal>
 
         {/* ── Challenges + Learnings ── */}
+        <Reveal direction="up" delay={60}>
         <div className="case-grid-2">
           <div>
             <SectionHeading icon="△" label="Challenges" />
@@ -258,10 +268,12 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             </p>
           </div>
         </div>
+        </Reveal>
 
         <hr className="term" style={{ margin: "48px 0 36px" }} />
 
         {/* ── Prev / Next ── */}
+        <Reveal direction="up">
         <div style={{ display: "flex", justifyContent: "space-between", gap: 16 }}>
           {prev ? (
             <a href={`/projects/${prev.id}`} className="btn-secondary" style={{ fontSize: "0.75rem" }}>
@@ -274,6 +286,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             </a>
           )}
         </div>
+        </Reveal>
 
       </article>
 
