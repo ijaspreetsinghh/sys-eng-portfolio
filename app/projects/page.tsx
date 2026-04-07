@@ -1,0 +1,58 @@
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import ProjectList from "@/components/ProjectList";
+
+export const metadata = {
+  title: "Projects — dev.portfolio",
+};
+
+export default function ProjectsPage() {
+  return (
+    <main style={{ background: "var(--bg)", minHeight: "100vh" }}>
+      <Nav />
+
+      <div className="page-wrap">
+        {/* Breadcrumb */}
+        <nav aria-label="Breadcrumb" style={{ marginBottom: 40 }}>
+          <ol style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 6,
+            listStyle: "none",
+            padding: 0,
+            margin: 0,
+            fontFamily: "var(--font-geist-mono)",
+            fontSize: "0.72rem",
+          }}>
+            <li><a href="/" className="nav-link" style={{ color: "var(--green)" }}>~/</a></li>
+            <li style={{ color: "var(--muted)" }}>/</li>
+            <li><span style={{ color: "var(--fg-dim)" }}>projects</span></li>
+          </ol>
+        </nav>
+
+        {/* Header */}
+        <div style={{ marginBottom: 40 }}>
+          <h1 style={{
+            fontSize: "clamp(1.4rem, 3vw, 2rem)",
+            fontWeight: 700,
+            color: "var(--fg)",
+            letterSpacing: "-0.02em",
+            marginBottom: 10,
+          }}>
+            All Projects
+          </h1>
+          <p style={{ fontSize: "0.85rem", color: "var(--fg-dim)", maxWidth: 480, lineHeight: 1.6 }}>
+            Systems I&apos;ve designed, built, and shipped to production. Each includes
+            architecture decisions, deployment strategy, and real engineering challenges.
+          </p>
+        </div>
+
+        {/* Client component handles filters + list */}
+        <ProjectList />
+      </div>
+
+      <hr className="term" />
+      <Footer />
+    </main>
+  );
+}

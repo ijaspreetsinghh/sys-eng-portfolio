@@ -1,0 +1,105 @@
+"use client";
+import { useState } from "react";
+import { projects } from "@/lib/data";
+
+const FILTERS = ["All", "Full-Stack", "AI / SaaS", "Mobile", "Web",  ];
+
+export default function ProjectList() {
+  const [active, setActive] = useState("All");
+
+  const filtered = active === "All"
+    ? projects
+    : projects.filter((p) => p.type === active);
+
+  return (
+    <>
+      {/* Filter pills */}
+      <div style={{ display: "flex", gap: 8, marginBottom: 32, flexWrap: "wrap" }}>
+        {FILTERS.map((f) => (
+          <button
+            key={f}
+            onClick={() => setActive(f)}
+            style={{
+              fontFamily: "var(--font-geist-mono), monospace",
+              fontSize: "0.72rem",
+              letterSpacing: "0.04em",
+              padding: "5px 14px",
+              borderRadius: 20,
+              border: active === f
+                ? "1px solid var(--green)"
+                : "1px solid var(--border-bright)",
+              background: active === f
+                ? "rgba(0,255,136,0.08)"
+                : "transparent",
+              color: active === f ? "var(--green)" : "var(--fg-dim)",
+              cursor: "pointer",
+              transition: "all 0.15s",
+            }}
+          >
+            {f}
+          </button>
+        ))}
+      </div>
+
+      {/* Project cards */}
+      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        {filtered.length === 0 && (
+          <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.82rem", color: "var(--muted)" }}>
+            No projects found.
+          </p>
+        )}
+        {filtered.map((p) => (
+          <a key={p.id} href={`/projects/${p.id}`} className="project-card">
+            <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
+              <div style={{ flex: 1 }}>
+                <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap" }}>
+                  <span style={{
+                    fontFamily: "var(--font-geist-mono)",
+                    fontSize: "0.65rem",
+                    color: "var(--green)",
+                    background: "rgba(0,255,136,0.08)",
+                    border: "1px solid rgba(0,255,136,0.2)",
+                    padding: "2px 8px",
+                    borderRadius: 4,
+                    letterSpacing: "0.04em",
+                  }}>
+                    {p.type}
+                  </span>
+                  {(p.index === "01" ||p.index === "02" ||p.index === "04" )&& (
+                    <span style={{
+                      fontFamily: "var(--font-geist-mono)",
+                      fontSize: "0.65rem",
+                      color: "#f59e0b",
+                      background: "rgba(245,158,11,0.08)",
+                      border: "1px solid rgba(245,158,11,0.2)",
+                      padding: "2px 8px",
+                      borderRadius: 4,
+                    }}>
+                      ★ Flagship
+                    </span>
+                  )}
+                </div>
+                <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "var(--fg)", marginBottom: 6 }}>
+                  {p.name}
+                </h3>
+                <p style={{ fontSize: "0.83rem", color: "var(--fg-dim)", lineHeight: 1.6, marginBottom: 12 }}>
+                  {p.desc}
+                </p>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                  {p.tags.map((t) => <span key={t} className="tag">{t}</span>)}
+                </div>
+              </div>
+              <span style={{
+                fontFamily: "var(--font-geist-mono)",
+                fontSize: "0.9rem",
+                color: "var(--muted)",
+                flexShrink: 0,
+                marginTop: 2,
+              }}>↗</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </>
+  );
+}
