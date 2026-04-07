@@ -8,12 +8,12 @@ export const SOCIAL_LINKS = {
 export const about = {
   name: "Jaspreet Singh",
   pronunciation: "Jus-preet",
-  tagline: "Full-Stack Systems Engineer · Punjab, India",
+  tagline: "Full-Stack Engineer · Next.js · Flutter · Python · DevOps · AI Systems",
+  location: "Hoshiarpur, Punjab, India",
   bio: [
-    "I'm Jaspreet — a multi-disciplinary Full-Stack Engineer based in Punjab, India. I hold certifications in Back-End Development & APIs, Front-End Development Libraries, and JavaScript Algorithms & Data Structures, and I've spent 5+ years turning complex requirements into production systems that actually hold up.",
-    "Currently building internal software at Marks Emballage as a full-time engineer. Before that, I worked as a freelance engineer collaborating with remote clients across the UK, US, and India — shipping everything from AI-powered SaaS platforms to cross-platform mobile apps.",
-    "My stack spans Flutter, Dart, Next.js, React, TypeScript, PostgreSQL, Supabase, and Node.js. I'm comfortable owning a feature end-to-end — from schema design to CI/CD pipeline to production monitoring.",
-  ],
+    "I'm Jaspreet — an independent full-stack systems engineer based in Punjab, India. I specialize in building production-grade systems that scale reliably under real-world constraints.",
+  "Over the past 6+ years, I’ve worked with global clients to design and ship AI-powered SaaS platforms, enterprise systems, and cross-platform applications. I focus on ownership — taking systems from idea to production with clean architecture, automation, and long-term reliability.",
+  "My stack spans Flutter, Next.js, React, TypeScript, PostgreSQL, Supabase, and Node.js. I handle systems end-to-end — from architecture and data modeling to CI/CD, deployment, and observability."],
   mindset: {
     heading: "The Mindset Behind the Code.",
     accent: "Code.",
@@ -23,15 +23,79 @@ export const about = {
       "When I'm not architecting systems, you'll find me exploring the latest in AI, contributing to open source, or helping the next generation of engineers find their footing.",
     ],
   },
-  timeline: [
-    { year: "2024–now", role: "Full-Stack Engineer",         place: "Marks Emballage · Full-time" },
-    { year: "2020–24",  role: "Freelance Software Engineer", place: "Remote · UK / US / India clients" },
-    { year: "2019",     role: "B.Tech Computer Science",     place: "University" },
+  experience: [
+    {
+      company: "Marks Emballage",
+      url: "http://marksgroup.in/",
+      role: "Full Stack Developer — Automation & Scalable Systems",
+      period: "Jul 2024 – Present",
+      location: "Baddi, India",
+      bullets: [
+        "Architected and deployed a multi-tenant ERP platform for a production manufacturing environment, handling inventory, workflows, and reporting across multiple business units",
+        "Designed automated backup and data sync pipelines using GitHub Actions and cloud storage, eliminating manual processes",
+        "Delivered all systems with production-grade architecture: CI/CD pipelines, Vercel deployments, and Supabase backends",
+      ],
+      stack: ["Next.js", "Node.js", "Python", "Supabase", "GitHub Actions", "Docker", "Vercel", "AWS"],
+    },
+    {
+      company: "Freelance",
+      url: "https://jaspreetsingh.dev",
+      role: "Full Stack Developer",
+      period: "May 2021 – Present",
+      location: "Hoshiarpur, India",
+      bullets: [
+        "Built and shipped multiple Flutter mobile apps for clients across agriculture, logistics, and services — handling full cycle from design to Play Store / App Store deployment",
+        "Built UrbanRoutes, a real-time transport and route management system for scheduling employee and guest commutes",
+        "Developed VillageWala, an agriculture-focused marketplace enabling feed and medicine purchases, vet bookings, and in-app messaging",
+        "Delivered high-performance marketing and product sites using Next.js, consistently achieving strong Core Web Vitals and SEO scores",
+        "Integrated AI features (LLM-powered tools, automation workflows) into client products to improve UX and reduce manual work",
+      ],
+      stack: ["Flutter", "Next.js", "Supabase", "Node.js", "Python", "AI APIs"],
+    },
+    {
+      company: "Codrity Technologies",
+      url: "http://codrity.com/",
+      role: "Application Developer",
+      period: "Jan 2021 – Aug 2021",
+      location: "Punjab, India",
+      bullets: [],
+      stack: [],
+    },
+    {
+      company: "Codrity Technologies",
+      url: "http://codrity.com/",
+      role: "Website Developer Intern",
+      period: "Apr 2017 – Jun 2018",
+      location: "Hoshiarpur, India",
+      bullets: [],
+      stack: [],
+    },
+  ],
+  education: [
+    {
+      institution: "I. K. Gujral Punjab Technical University",
+      degree: "MBA — Management Information Systems",
+      period: "2021 – 2023",
+    },
+    {
+      institution: "I. K. Gujral Punjab Technical University",
+      degree: "B.Tech — Computer Science",
+      period: "2017 – 2021",
+    },
+    {
+      institution: "C-DAC Mohali",
+      degree: "PHP Technologies — Information Technology",
+      period: "2019",
+    },
   ],
   certifications: [
-    "Back-End Development & APIs — freeCodeCamp",
+    "JavaScript Algorithms and Data Structures — freeCodeCamp",
     "Front-End Development Libraries — freeCodeCamp",
-    "JavaScript Algorithms & Data Structures — freeCodeCamp",
+    "Back-End Development and APIs — freeCodeCamp",
+  ],
+  honors: [
+    "Master of the Known Flutter Universe",
+    "Conqueror of all things Flutter!",
   ],
 };
 
@@ -309,8 +373,8 @@ export const infraItems = [
   },
   {
     label: "Observability",
-    value: "Sentry · Logs · Uptime monitoring",
-    detail: "Error tracking, performance budgets, alerting in production",
+    value: "Error Tracking · Logs · Uptime · Alerts",
+    detail: "Full observability stack: error tracking with source maps, structured logging, uptime checks, and real-time alerting — every production system is instrumented from day one",
   },
   {
     label: "Security",
@@ -341,22 +405,168 @@ export const aiItems = [
 export const skills = [
   {
     category: "Frontend",
-    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Flutter"],
+    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Flutter", "Dart"],
   },
   {
     category: "Backend",
-    items: ["Node.js", "tRPC", "REST APIs", "PostgreSQL", "Supabase"],
+    items: ["Node.js", "Python", "Deno", "tRPC", "REST APIs", "GraphQL", "PostgreSQL", "Supabase", "Firebase"],
   },
   {
-    category: "DevOps",
-    items: ["GitHub Actions", "Docker", "Vercel", "VPS / Nginx", "Sentry"],
+    category: "DevOps & Cloud",
+    items: ["GitHub Actions", "Docker", "Vercel", "AWS (S3, Lambda, SWA)", "VPS / Nginx", "CI/CD Pipelines"],
+  },
+  {
+    category: "Monitoring & Ops",
+    items: ["Sentry", "Error Alerting", "Uptime Monitoring", "Performance Budgets", "Log Management"],
+  },
+  {
+    category: "CMS & Content",
+    items: ["Prismic", "Contentful", "Sanity", "WordPress", "Headless CMS", "ISR / SSG"],
   },
   {
     category: "AI / ML",
-    items: ["OpenAI API", "Prompt Engineering", "Speech Synthesis", "AI Analytics"],
+    items: ["OpenAI API", "Google Gemini", "Prompt Engineering", "LLM Integration", "On-Device AI", "AI Analytics"],
   },
   {
-    category: "Tools",
-    items: ["Git", "Cursor", "Figma", "Prismic CMS", "Fastlane"],
+    category: "AI Dev Tools",
+    items: ["Cursor IDE", "GitHub Copilot", "Kiro", "Claude", "ChatGPT", "AI Code Review"],
+  },
+  {
+    category: "Tools & Workflow",
+    items: ["Git", "Figma", "Fastlane", "Postman", "Linear", "Notion"],
   },
 ];
+
+// Grouped stack sections for the /stack page
+export const stackSections = [
+  {
+    id: "ai-engineering",
+    label: "AI-Accelerated Engineering",
+    heading: "Ship faster with AI",
+    desc: "I use AI as a force multiplier across the entire development cycle — not just for code completion, but for architecture decisions, debugging, documentation, and delivery. What takes a traditional team days, I ship in hours.",
+    items: [
+      {
+        icon: "⌘",
+        title: "AI-Assisted Development",
+        desc: "Cursor IDE + GitHub Copilot for real-time code generation, refactoring, and review. Reduces boilerplate by 60–70% and catches bugs before they ship.",
+      },
+      {
+        icon: "◈",
+        title: "Efficient API Token Usage",
+        desc: "Smart prompt caching, model routing (GPT-4o vs GPT-4o-mini), and response streaming to cut AI API costs by up to 80% without sacrificing quality.",
+      },
+      {
+        icon: "⬡",
+        title: "LLM Integration in Production",
+        desc: "OpenAI, Gemini, and Anthropic APIs integrated into real products — quiz generation, content pipelines, NL-to-SQL, and intelligent automation workflows.",
+      },
+      {
+        icon: "→",
+        title: "AI-Powered Architecture Planning",
+        desc: "Using AI to rapidly prototype system designs, generate ERDs, review security posture, and produce technical documentation — compressing weeks of planning into hours.",
+      },
+    ],
+  },
+  {
+    id: "infrastructure",
+    label: "Infrastructure",
+    heading: "How I Ship",
+    desc: "Systems thinking from local dev to production. Every project ships with a real deployment strategy, automated pipelines, and production-grade observability.",
+    items: [],  // uses infraItems
+  },
+  {
+    id: "monitoring",
+    label: "Monitoring & Reliability",
+    heading: "Always-On Observability",
+    desc: "Production systems need eyes. I instrument every deployment with error tracking, uptime monitoring, and alerting so issues are caught before users notice.",
+    items: [
+      {
+        icon: "◉",
+        title: "Error Tracking & Alerting",
+        desc: "Sentry, Bugsnag, and custom webhook alerts. Source-mapped stack traces, release tracking, and alert rules that page on critical errors — not noise.",
+      },
+      {
+        icon: "↑",
+        title: "Uptime Monitoring",
+        desc: "Automated uptime checks (BetterUptime, UptimeRobot) with instant Slack/email alerts on downtime. SLA tracking and incident response workflows built in.",
+      },
+      {
+        icon: "≡",
+        title: "Structured Logging",
+        desc: "JSON-structured request logs, slow query detection, and audit trails. Queryable logs via Logtail, Axiom, or Cloudwatch — not just terminal noise.",
+      },
+      {
+        icon: "⚡",
+        title: "Performance Budgets",
+        desc: "Lighthouse CI in every pipeline. Core Web Vitals tracked per deploy. Performance regressions caught in PR review, not after launch.",
+      },
+      {
+        icon: "◎",
+        title: "Real-Time Dashboards",
+        desc: "Vercel Analytics, Supabase dashboard, and custom metrics endpoints. At-a-glance health for active users, DB query times, and API response rates.",
+      },
+      {
+        icon: "⬡",
+        title: "Automated Incident Response",
+        desc: "GitHub Actions workflows triggered on alert webhooks. Auto-rollback on failed health checks, Slack notifications with context, and runbook links.",
+      },
+    ],
+  },
+  {
+    id: "cms",
+    label: "CMS & Content",
+    heading: "Headless Content Architecture",
+    desc: "I build content-driven sites with headless CMS platforms that give clients full editorial control without touching code — and give developers clean APIs.",
+    items: [
+      {
+        icon: "P",
+        title: "Prismic",
+        desc: "Slice-based content modelling with ISR. Webhook-triggered Vercel rebuilds on publish. Used in production for client marketing sites.",
+      },
+      {
+        icon: "C",
+        title: "Contentful",
+        desc: "Structured content with rich type system. GraphQL API for flexible querying. Ideal for multi-locale, multi-channel content delivery.",
+      },
+      {
+        icon: "W",
+        title: "WordPress (Headless)",
+        desc: "WP as a backend CMS with Next.js frontend via REST or WPGraphQL. Best of both worlds — familiar editor, modern frontend performance.",
+      },
+      {
+        icon: "S",
+        title: "Sanity",
+        desc: "Real-time collaborative editing with GROQ queries. Portable text for rich content. Used for projects needing custom editorial workflows.",
+      },
+    ],
+  },
+  {
+    id: "server-actions",
+    label: "Server-Side Efficiency",
+    heading: "Efficient Server Actions",
+    desc: "I leverage Next.js Server Actions, edge functions, and server components to keep client bundles lean, reduce round-trips, and push logic to where it runs fastest.",
+    items: [
+      {
+        icon: "▶",
+        title: "Next.js Server Actions",
+        desc: "Form mutations and data fetching without API routes. Eliminates client-server round-trips for common operations, reducing latency and bundle size.",
+      },
+      {
+        icon: "◎",
+        title: "Edge Functions",
+        desc: "Vercel Edge Runtime for auth middleware, A/B testing, and geo-routing. Runs at the CDN edge — sub-10ms response times globally.",
+      },
+      {
+        icon: "□",
+        title: "React Server Components",
+        desc: "Zero-JS server rendering for data-heavy pages. Database queries run on the server, only serialized data crosses the wire.",
+      },
+      {
+        icon: "≈",
+        title: "AWS Static Web Apps",
+        desc: "Azure SWA and AWS Amplify for globally distributed static deployments with serverless API backends. Cost-efficient at scale.",
+      },
+    ],
+  },
+];
+

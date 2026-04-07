@@ -4,6 +4,7 @@ import Mindset from "@/components/Mindset";
 import Projects from "@/components/Projects";
 import Infra from "@/components/Infra";
 import AI from "@/components/AI";
+import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -19,6 +20,8 @@ export default function Home() {
       <Infra />
       <hr className="term" />
       <AI />
+      <hr className="term" />
+      <ContactSection />
       <hr className="term" />
       <Footer />
     </main>

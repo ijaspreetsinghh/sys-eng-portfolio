@@ -16,6 +16,11 @@
   --max-w-prose: 860px;
   --px: 32px;
   --py-section: 72px;
+
+  /* ── Glassmorphism ── */
+  --glass-bg:     rgba(17, 17, 17, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-blur:   12px;
 }
 
 @media (max-width: 768px) {
@@ -117,10 +122,19 @@ hr.term {
 
 /* ── Card ── */
 .card {
-  background: var(--card);
-  border: 1px solid var(--border);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius);
   transition: border-color 0.2s, background 0.2s;
+}
+@supports (backdrop-filter: blur(1px)) {
+  .card {
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+  }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .card { background: var(--card); }
 }
 .card:hover {
   border-color: var(--border-bright);
@@ -129,14 +143,35 @@ hr.term {
 
 /* ── Project card ── */
 .project-card {
-  background: var(--card);
-  border: 1px solid var(--border);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius);
   padding: 20px 24px;
   text-decoration: none;
   display: block;
   transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  position: relative;
+  overflow: hidden;
 }
+@supports (backdrop-filter: blur(1px)) {
+  .project-card {
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+  }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .project-card { background: var(--card); }
+}
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,255,136,0.5), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.project-card:hover::before { opacity: 1; }
 .project-card:hover {
   border-color: rgba(0,255,136,0.25);
   background: var(--card-hover);
@@ -232,11 +267,20 @@ hr.term {
 
 /* ── Infra item ── */
 .infra-item {
-  background: var(--card);
-  border: 1px solid var(--border);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius);
   padding: 18px 20px;
   transition: border-color 0.2s;
+}
+@supports (backdrop-filter: blur(1px)) {
+  .infra-item {
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+  }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .infra-item { background: var(--card); }
 }
 .infra-item:hover { border-color: rgba(0,255,136,0.2); }
 
@@ -391,4 +435,73 @@ hr.term {
   .mindset-content {
     padding: 32px 28px;
   }
+}
+
+/* ── Contact section ── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px 80px;
+  align-items: start;
+}
+@media (max-width: 720px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+/* ── AI compare banner ── */
+.ai-compare {
+  grid-template-columns: 1fr auto 1fr;
+}
+@media (max-width: 640px) {
+  .ai-compare {
+    grid-template-columns: 1fr;
+  }
+  .ai-compare > div:nth-child(2) {
+    display: none;
+  }
+}
+
+/* ── Scroll reveal ── */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes reveal-left {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes reveal-right {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.reveal-hidden {
+  opacity: 0;
+}
+.reveal-hidden.reveal-up    { transform: translateY(16px); }
+.reveal-hidden.reveal-left  { transform: translateX(-16px); }
+.reveal-hidden.reveal-right { transform: translateX(16px); }
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate(0, 0);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* ── Nav scroll glow ── */
+.nav-scrolled {
+  border-bottom-color: rgba(0,255,136,0.15) !important;
+  box-shadow: 0 1px 20px rgba(0,255,136,0.06);
+}
+
+/* ── Hero radial gradient overlay ── */
+.hero-gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0,255,136,0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
 }

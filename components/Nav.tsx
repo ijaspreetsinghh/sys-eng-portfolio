@@ -1,27 +1,36 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { SOCIAL_LINKS } from "@/lib/data";
 
-const links = [
+const navLinks = [
   { href: "/", label: "~/" },
   { href: "/projects", label: "projects" },
   { href: "/stack", label: "stack" },
   { href: "/about", label: "about" },
-  { href: "https://github.com", label: "github", external: true },
+  { href: SOCIAL_LINKS.github, label: "github", external: true },
 ];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header style={{
+    <header className={scrolled ? "nav-scrolled" : ""} style={{
       borderBottom: "1px solid var(--border)",
       position: "sticky",
       top: 0,
       zIndex: 50,
-      background: "rgba(10,10,10,0.96)",
-      backdropFilter: "blur(8px)",
-      // no overflow:hidden — lets dropdown flow naturally
+      background: "rgba(10,10,10,0.92)",
+      backdropFilter: "blur(16px)",
+      WebkitBackdropFilter: "blur(16px)",
+      transition: "border-color 0.3s, box-shadow 0.3s",
     }}>
       {/* Top bar */}
       <div style={{
@@ -47,7 +56,7 @@ export default function Nav() {
 
         {/* Desktop nav — hidden on mobile via CSS */}
         <nav className="nav-desktop" style={{ gap: 28, alignItems: "center" }} aria-label="Main navigation">
-          {links.map((l) =>
+          {navLinks.map((l) =>
             l.external ? (
               <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="nav-link">
                 {l.label}
@@ -114,7 +123,7 @@ export default function Nav() {
             flexDirection: "column",
           }}
         >
-          {links.map((l) => (
+          {navLinks.map((l) => (
             <a
               key={l.href}
               href={l.href}

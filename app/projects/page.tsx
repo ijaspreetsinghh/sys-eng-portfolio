@@ -1,6 +1,7 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ProjectList from "@/components/ProjectList";
+import ContactSection from "@/components/ContactSection";
 
 export const metadata = {
   title: "Projects — dev.jaspreetsingh",
@@ -51,6 +52,8 @@ export default function ProjectsPage() {
         <ProjectList />
       </div>
 
+      <hr className="term" />
+      <ContactSection />
       <hr className="term" />
       <Footer />
     </main>

@@ -1,19 +1,22 @@
+import { SOCIAL_LINKS } from "@/lib/data";
+
 const navLinks = [
-  { label: "Home",           href: "/" },
-  { label: "Projects",       href: "/projects" },
-  { label: "Infrastructure", href: "/stack" },
-  { label: "Skills",         href: "/stack#skills" },
+  { label: "Home",     href: "/" },
+  { label: "Projects", href: "/projects" },
+  { label: "Stack",    href: "/stack" },
+  { label: "About",    href: "/about" },
 ];
 
 const connectLinks = [
-  { label: "GitHub",   href: "https://github.com",   icon: "⌥" },
-  { label: "LinkedIn", href: "https://linkedin.com",  icon: "in" },
-  { label: "Email",    href: "mailto:hello@example.com", icon: "@" },
+  { label: "GitHub",   href: SOCIAL_LINKS.github,                    icon: "gh" },
+  { label: "LinkedIn", href: SOCIAL_LINKS.linkedin,                   icon: "in" },
+  { label: "Email",    href: `mailto:${SOCIAL_LINKS.email}`,          icon: "@" },
+  { label: "Instagram",href: SOCIAL_LINKS.instagram,                  icon: "ig" },
 ];
 
 export default function Footer() {
   return (
-    <footer style={{ background: "var(--bg)" }}>
+    <footer style={{ background: "var(--bg)" ,paddingBottom:'32px'}}>
       <div className="footer-grid" style={{
         maxWidth: "var(--max-w)",
         margin: "0 auto",
@@ -34,7 +37,7 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* Navigation */}
+        {/* Navigation — mirrors header nav */}
         <div>
           <p style={{
             fontFamily: "var(--font-geist-mono)",
@@ -55,7 +58,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Connect */}
+        {/* Connect — from SOCIAL_LINKS */}
         <div>
           <p style={{
             fontFamily: "var(--font-geist-mono)",
@@ -112,10 +115,23 @@ export default function Footer() {
         gap: 8,
       }}>
         <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.68rem", color: "var(--muted)" }}>
-          © {new Date().getFullYear()} · Built with Next.js
+          © {new Date().getFullYear()} Jaspreet Singh · Built with Next.js
         </span>
-        <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.68rem", color: "var(--muted)" }}>
-          <span style={{ color: "var(--green)" }}>●</span> available for work
+        <span style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 8,
+          fontFamily: "var(--font-geist-mono)",
+          fontSize: "0.72rem",
+          color: "var(--fg)",
+          background: "rgba(0,255,136,0.07)",
+          border: "1px solid rgba(0,255,136,0.25)",
+          padding: "5px 12px",
+          borderRadius: 20,
+          letterSpacing: "0.02em",
+        }}>
+          <span className="pulse-dot" aria-hidden="true" />
+          available for work
         </span>
       </div>
     </footer>

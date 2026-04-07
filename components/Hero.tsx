@@ -1,5 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import Reveal from "@/components/Reveal";
+
+const ParticleCanvas = dynamic(() => import("@/components/ParticleCanvas"), { ssr: false });
 
 const LINE1 = "Full-Stack";
 const LINE2 = "Systems Engineer";
@@ -36,7 +40,10 @@ export default function Hero() {
   const isDone  = count >= FULL.length;
 
   return (
-    <section className="hero-section">
+    <section className="hero-section" style={{ position: "relative" }}>
+      <div className="hero-gradient-overlay" aria-hidden="true" />
+      <ParticleCanvas />
+      <div style={{ position: "relative", zIndex: 1 }}>
       {/* Terminal prompt */}
       <div className="fade-in" style={{ marginBottom: 20 }}>
         <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.82rem", color: "var(--green)" }}>
@@ -179,7 +186,7 @@ export default function Hero() {
           padding: "5px 12px",
           borderRadius: 20,
         }}>
-          ⚡ 5+ yrs
+          ⚡ 6+ yrs
         </span>
       </div>
     </section>

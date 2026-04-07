@@ -1,10 +1,40 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { infraItems, aiItems, skills } from "@/lib/data";
+import ContactSection from "@/components/ContactSection";
+import { infraItems, skills, stackSections } from "@/lib/data";
 
 export const metadata = {
-  title: "Stack — dev.jaspreetsingh",
+  title: "Stack — Jaspreet Singh",
+  description:
+    "Full stack of tools, infrastructure, AI engineering, monitoring, CMS, and server-side patterns I use to ship production systems faster than traditional methods.",
 };
+
+function SectionCard({ icon, title, desc }: { icon: string; title: string; desc: string }) {
+  return (
+    <div className="card" style={{ padding: "20px 22px" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
+        <span style={{
+          fontFamily: "var(--font-geist-mono)",
+          fontSize: "0.78rem",
+          color: "var(--green)",
+          background: "rgba(0,255,136,0.08)",
+          border: "1px solid rgba(0,255,136,0.15)",
+          width: 28,
+          height: 28,
+          borderRadius: 6,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          flexShrink: 0,
+        }}>
+          {icon}
+        </span>
+        <p style={{ fontSize: "0.88rem", fontWeight: 600, color: "var(--fg)" }}>{title}</p>
+      </div>
+      <p style={{ fontSize: "0.81rem", color: "var(--fg-dim)", lineHeight: 1.65 }}>{desc}</p>
+    </div>
+  );
+}
 
 export default function StackPage() {
   return (
@@ -12,88 +42,54 @@ export default function StackPage() {
       <Nav />
 
       <div className="page-wrap">
-        <p
-          style={{
-            fontFamily: "var(--font-geist-mono), monospace",
-            fontSize: "0.72rem",
-            color: "var(--muted)",
-            marginBottom: 32,
-          }}
-        >
+        <p style={{
+          fontFamily: "var(--font-geist-mono), monospace",
+          fontSize: "0.72rem",
+          color: "var(--muted)",
+          marginBottom: 32,
+        }}>
           ~/stack
         </p>
 
-        <h1
-          style={{
-            fontSize: "clamp(1.4rem, 3vw, 2rem)",
-            fontWeight: 600,
-            color: "var(--fg)",
-            letterSpacing: "-0.02em",
-            marginBottom: 12,
-          }}
-        >
-          Tools, Infrastructure & AI
+        <h1 style={{
+          fontSize: "clamp(1.4rem, 3vw, 2rem)",
+          fontWeight: 700,
+          color: "var(--fg)",
+          letterSpacing: "-0.02em",
+          marginBottom: 12,
+        }}>
+          Tools, Infrastructure &amp; AI
         </h1>
-        <p
-          style={{
-            fontSize: "0.85rem",
-            color: "var(--muted)",
-            maxWidth: 480,
-            lineHeight: 1.6,
-            marginBottom: 56,
-          }}
-        >
-          How I build, ship, and maintain systems. No fluff — just what I
-          actually use in production.
+        <p style={{
+          fontSize: "0.85rem",
+          color: "var(--fg-dim)",
+          maxWidth: 560,
+          lineHeight: 1.7,
+          marginBottom: 64,
+        }}>
+          Everything I use to design, build, ship, and maintain production systems.
+          AI-accelerated across the full cycle — from architecture to deployment to monitoring.
         </p>
 
-        {/* ── Skills ── */}
-        <section style={{ marginBottom: 56 }}>
-          <p className="section-label" style={{ marginBottom: 24 }}>skills</p>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
-              gap: 32,
-            }}
-          >
+        {/* ── Skills grid ── */}
+        <section style={{ marginBottom: 72 }}>
+          <p className="section-label" style={{ marginBottom: 24 }}>skills &amp; technologies</p>
+          <div className="grid-auto-260">
             {skills.map((s) => (
-              <div key={s.category}>
-                <p
-                  style={{
-                    fontFamily: "var(--font-geist-mono), monospace",
-                    fontSize: "0.7rem",
-                    color: "var(--green)",
-                    letterSpacing: "0.1em",
-                    textTransform: "uppercase",
-                    marginBottom: 10,
-                  }}
-                >
+              <div key={s.category} className="card" style={{ padding: "20px 22px" }}>
+                <p style={{
+                  fontFamily: "var(--font-geist-mono)",
+                  fontSize: "0.62rem",
+                  color: "var(--green)",
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  marginBottom: 14,
+                }}>
                   {s.category}
                 </p>
-                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {s.items.map((item) => (
-                    <span
-                      key={item}
-                      style={{
-                        fontSize: "0.85rem",
-                        color: "var(--fg)",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 8,
-                      }}
-                    >
-                      <span
-                        style={{
-                          width: 4,
-                          height: 4,
-                          borderRadius: "50%",
-                          background: "var(--border-bright)",
-                          flexShrink: 0,
-                        }}
-                      />
-                      {item}
-                    </span>
+                    <span key={item} className="tag">{item}</span>
                   ))}
                 </div>
               </div>
@@ -101,60 +97,135 @@ export default function StackPage() {
           </div>
         </section>
 
-        <hr className="term" style={{ marginBottom: 56 }} />
+        <hr className="term" style={{ marginBottom: 72 }} />
+
+        {/* ── AI-Accelerated Engineering ── */}
+        {stackSections.filter(s => s.id === "ai-engineering").map((sec) => (
+          <section key={sec.id} style={{ marginBottom: 72 }}>
+            <p className="section-label" style={{ marginBottom: 8 }}>{sec.label}</p>
+            <h2 style={{
+              fontSize: "1.5rem",
+              fontWeight: 700,
+              color: "var(--fg)",
+              letterSpacing: "-0.02em",
+              marginBottom: 8,
+            }}>
+              {sec.heading}
+            </h2>
+            <p style={{
+              fontSize: "0.85rem",
+              color: "var(--fg-dim)",
+              maxWidth: 560,
+              lineHeight: 1.7,
+              marginBottom: 32,
+            }}>
+              {sec.desc}
+            </p>
+
+            {/* AI vs Traditional comparison banner */}
+            <div style={{
+              background: "rgba(0,255,136,0.04)",
+              border: "1px solid rgba(0,255,136,0.15)",
+              borderRadius: 8,
+              padding: "20px 24px",
+              marginBottom: 28,
+              display: "grid",
+              gridTemplateColumns: "1fr auto 1fr",
+              gap: 16,
+            }}
+              className="ai-compare"
+            >
+              <div style={{}}>
+                <p style={{
+                  fontFamily: "var(--font-geist-mono)",
+                  fontSize: "0.62rem",
+                  color: "var(--muted)",
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
+                  marginBottom: 10,
+                }}>Traditional approach</p>
+                {["Days of boilerplate setup", "Manual code review cycles", "Slow debugging loops", "Docs written after the fact"].map((t) => (
+                  <p key={t} style={{ fontSize: "0.8rem", color: "var(--muted)", lineHeight: 1.8, display: "flex", gap: 8 }}>
+                    <span style={{ color: "#ef4444" }}>✕</span> {t}
+                  </p>
+                ))}
+              </div>
+              <div style={{
+                fontFamily: "var(--font-geist-mono)",
+                fontSize: "0.7rem",
+                color: "var(--green)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}>
+                vs
+              </div>
+              <div style={{}}>
+                <p style={{
+                  fontFamily: "var(--font-geist-mono)",
+                  fontSize: "0.62rem",
+                  color: "var(--green)",
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
+                  marginBottom: 10,
+                }}>AI-accelerated</p>
+                {["Scaffold in minutes, ship same day", "AI review catches issues in PR", "Root cause in seconds with AI debug", "Docs generated alongside code"].map((t) => (
+                  <p key={t} style={{ fontSize: "0.8rem", color: "var(--fg-dim)", lineHeight: 1.8, display: "flex", gap: 8 }}>
+                    <span style={{ color: "var(--green)" }}>✓</span> {t}
+                  </p>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid-auto-260">
+              {sec.items.map((item) => (
+                <SectionCard key={item.title} {...item} />
+              ))}
+            </div>
+          </section>
+        ))}
+
+        <hr className="term" style={{ marginBottom: 72 }} />
 
         {/* ── Infrastructure ── */}
-        <section style={{ marginBottom: 56 }}>
+        <section style={{ marginBottom: 72 }}>
           <p className="section-label" style={{ marginBottom: 8 }}>infrastructure</p>
-          <h2
-            style={{
-              fontSize: "1.2rem",
-              fontWeight: 600,
-              color: "var(--fg)",
-              marginBottom: 8,
-            }}
-          >
+          <h2 style={{
+            fontSize: "1.5rem",
+            fontWeight: 700,
+            color: "var(--fg)",
+            letterSpacing: "-0.02em",
+            marginBottom: 8,
+          }}>
             How I Ship
           </h2>
-          <p
-            style={{
-              fontSize: "0.85rem",
-              color: "var(--muted)",
-              maxWidth: 480,
-              lineHeight: 1.6,
-              marginBottom: 32,
-            }}
-          >
-            Systems thinking from local dev to production. Every project ships
-            with a real deployment strategy.
+          <p style={{
+            fontSize: "0.85rem",
+            color: "var(--fg-dim)",
+            maxWidth: 560,
+            lineHeight: 1.7,
+            marginBottom: 32,
+          }}>
+            Systems thinking from local dev to production. Every project ships with a real deployment strategy.
           </p>
 
-          <div className="grid-auto-280" style={{ marginBottom: 32 }}>
+          <div className="grid-auto-280" style={{ marginBottom: 28 }}>
             {infraItems.map((item) => (
               <div key={item.label} className="infra-item">
-                <p
-                  style={{
-                    fontFamily: "var(--font-geist-mono), monospace",
-                    fontSize: "0.7rem",
-                    color: "var(--green)",
-                    letterSpacing: "0.1em",
-                    textTransform: "uppercase",
-                    marginBottom: 4,
-                  }}
-                >
+                <p style={{
+                  fontFamily: "var(--font-geist-mono)",
+                  fontSize: "0.62rem",
+                  color: "var(--green)",
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  marginBottom: 6,
+                }}>
                   {item.label}
                 </p>
-                <p
-                  style={{
-                    fontSize: "0.9rem",
-                    color: "var(--fg)",
-                    fontWeight: 500,
-                    marginBottom: 4,
-                  }}
-                >
+                <p style={{ fontSize: "0.9rem", color: "var(--fg)", fontWeight: 600, marginBottom: 4 }}>
                   {item.value}
                 </p>
-                <p style={{ fontSize: "0.8rem", color: "var(--muted)", lineHeight: 1.5 }}>
+                <p style={{ fontSize: "0.8rem", color: "var(--fg-dim)", lineHeight: 1.55 }}>
                   {item.detail}
                 </p>
               </div>
@@ -162,90 +233,126 @@ export default function StackPage() {
           </div>
 
           {/* Terminal log */}
-          <div
-            style={{
-              background: "#0f0f0f",
-              border: "1px solid var(--border-bright)",
-              padding: "16px 20px",
-              fontFamily: "var(--font-geist-mono), monospace",
-              fontSize: "0.72rem",
-              lineHeight: 1.8,
-              color: "var(--muted)",
-              borderRadius: 2,
-            }}
-            aria-label="Sample deployment log"
-          >
+          <div style={{
+            background: "#0d0d0d",
+            border: "1px solid var(--border)",
+            borderRadius: 8,
+            padding: "16px 20px",
+            fontFamily: "var(--font-geist-mono)",
+            fontSize: "0.72rem",
+            lineHeight: 1.9,
+            color: "var(--fg-dim)",
+          }} aria-label="Sample deployment log">
             <p><span style={{ color: "var(--green)" }}>✓</span> Build completed in 23s</p>
             <p><span style={{ color: "var(--green)" }}>✓</span> Tests passed (142 passing, 0 failing)</p>
             <p><span style={{ color: "var(--green)" }}>✓</span> Docker image pushed → registry</p>
             <p><span style={{ color: "var(--green)" }}>✓</span> Deployed to production · 0 downtime</p>
             <p style={{ marginTop: 4 }}>
               <span style={{ color: "var(--muted)" }}>$</span>{" "}
-              <span style={{ color: "var(--fg)" }}>_</span>
               <span className="cursor" aria-hidden="true" />
             </p>
           </div>
         </section>
 
-        <hr className="term" style={{ marginBottom: 56 }} />
+        <hr className="term" style={{ marginBottom: 72 }} />
 
-        {/* ── AI ── */}
-        <section style={{ marginBottom: 16 }}>
-          <p className="section-label" style={{ marginBottom: 8 }}>artificial intelligence</p>
-          <h2
-            style={{
-              fontSize: "1.2rem",
-              fontWeight: 600,
+        {/* ── Monitoring ── */}
+        {stackSections.filter(s => s.id === "monitoring").map((sec) => (
+          <section key={sec.id} style={{ marginBottom: 72 }}>
+            <p className="section-label" style={{ marginBottom: 8 }}>{sec.label}</p>
+            <h2 style={{
+              fontSize: "1.5rem",
+              fontWeight: 700,
               color: "var(--fg)",
+              letterSpacing: "-0.02em",
               marginBottom: 8,
-            }}
-          >
-            AI in Practice
-          </h2>
-          <p
-            style={{
+            }}>
+              {sec.heading}
+            </h2>
+            <p style={{
               fontSize: "0.85rem",
-              color: "var(--muted)",
-              maxWidth: 480,
-              lineHeight: 1.6,
+              color: "var(--fg-dim)",
+              maxWidth: 560,
+              lineHeight: 1.7,
               marginBottom: 32,
-            }}
-          >
-            Not hype. Real integrations that ship to production and solve actual
-            problems.
-          </p>
+            }}>
+              {sec.desc}
+            </p>
+            <div className="grid-auto-260">
+              {sec.items.map((item) => (
+                <SectionCard key={item.title} {...item} />
+              ))}
+            </div>
+          </section>
+        ))}
 
-          <div className="grid-auto-260" style={{ marginBottom: 0 }}>
-            {aiItems.map((item, i) => (
-              <div
-                key={item.name}
-                style={{
-                  padding: "20px 24px",
-                  borderRight: i % 2 === 0 ? "1px solid var(--border)" : "none",
-                  borderBottom: i < 2 ? "1px solid var(--border)" : "none",
-                }}
-              >
-                <p
-                  style={{
-                    fontFamily: "var(--font-geist-mono), monospace",
-                    fontSize: "0.8rem",
-                    color: "var(--fg)",
-                    fontWeight: 500,
-                    marginBottom: 6,
-                  }}
-                >
-                  <span style={{ color: "var(--green)", marginRight: 6 }}>›</span>
-                  {item.name}
-                </p>
-                <p style={{ fontSize: "0.82rem", color: "var(--muted)", lineHeight: 1.6 }}>
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <hr className="term" style={{ marginBottom: 72 }} />
+
+        {/* ── CMS ── */}
+        {stackSections.filter(s => s.id === "cms").map((sec) => (
+          <section key={sec.id} style={{ marginBottom: 72 }}>
+            <p className="section-label" style={{ marginBottom: 8 }}>{sec.label}</p>
+            <h2 style={{
+              fontSize: "1.5rem",
+              fontWeight: 700,
+              color: "var(--fg)",
+              letterSpacing: "-0.02em",
+              marginBottom: 8,
+            }}>
+              {sec.heading}
+            </h2>
+            <p style={{
+              fontSize: "0.85rem",
+              color: "var(--fg-dim)",
+              maxWidth: 560,
+              lineHeight: 1.7,
+              marginBottom: 32,
+            }}>
+              {sec.desc}
+            </p>
+            <div className="grid-auto-260">
+              {sec.items.map((item) => (
+                <SectionCard key={item.title} {...item} />
+              ))}
+            </div>
+          </section>
+        ))}
+
+        <hr className="term" style={{ marginBottom: 72 }} />
+
+        {/* ── Server Actions ── */}
+        {stackSections.filter(s => s.id === "server-actions").map((sec) => (
+          <section key={sec.id} style={{ marginBottom: 16 }}>
+            <p className="section-label" style={{ marginBottom: 8 }}>{sec.label}</p>
+            <h2 style={{
+              fontSize: "1.5rem",
+              fontWeight: 700,
+              color: "var(--fg)",
+              letterSpacing: "-0.02em",
+              marginBottom: 8,
+            }}>
+              {sec.heading}
+            </h2>
+            <p style={{
+              fontSize: "0.85rem",
+              color: "var(--fg-dim)",
+              maxWidth: 560,
+              lineHeight: 1.7,
+              marginBottom: 32,
+            }}>
+              {sec.desc}
+            </p>
+            <div className="grid-auto-260">
+              {sec.items.map((item) => (
+                <SectionCard key={item.title} {...item} />
+              ))}
+            </div>
+          </section>
+        ))}
       </div>
 
+      <hr className="term" />
+      <ContactSection />
       <hr className="term" />
       <Footer />
     </main>
