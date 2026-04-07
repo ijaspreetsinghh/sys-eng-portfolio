@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const GLITCH_CHARS = "!<>-_\\/[]{}—=+*^?#@$%&";
 
@@ -39,12 +40,8 @@ export default function NotFound() {
   const [glitchActive, setGlitchActive] = useState(false);
   const [typed, setTyped] = useState("");
   const [showCursor, setShowCursor] = useState(true);
-  const [pathname, setPathname] = useState("???");
+  const pathname = usePathname();
   const headline = useGlitch("404", glitchActive);
-
-  useEffect(() => {
-    setPathname(window.location.pathname);
-  }, []);
 
   const fullText = "page not found";
 
@@ -87,6 +84,16 @@ export default function NotFound() {
       position: "relative",
       overflow: "hidden",
     }}>
+      <style>{`
+        .nf-inner { max-width: 860px; width: 100%; }
+        .nf-terminal { padding: 20px 24px; font-size: 0.78rem; }
+        .nf-terminal-path { word-break: break-all; }
+        @media (max-width: 600px) {
+          .nf-inner { max-width: 100%; }
+          .nf-terminal { padding: 14px 16px; font-size: 0.72rem; }
+          .nf-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+      `}</style>
       {/* scanline overlay */}
       <div aria-hidden style={{
         position: "fixed", inset: 0, pointerEvents: "none",
@@ -103,7 +110,7 @@ export default function NotFound() {
         pointerEvents: "none",
       }} />
 
-      <div style={{ position: "relative", zIndex: 1, textAlign: "center", maxWidth: 860 }}>
+      <div className="nf-inner" style={{ position: "relative", zIndex: 1, textAlign: "center" }}>
 
         {/* site name */}
         <Link href="/" style={{
@@ -149,28 +156,27 @@ export default function NotFound() {
         </p>
 
         {/* terminal block */}
-        <div style={{
+        <div className="nf-terminal" style={{
           marginTop: 40,
           background: "var(--card)",
           border: "1px solid var(--border-bright)",
           borderRadius: "var(--radius)",
-          padding: "20px 24px",
           textAlign: "left",
           fontFamily: "var(--font-geist-mono)",
-          fontSize: "0.78rem",
         }}>
           <div style={{ color: "var(--muted)", marginBottom: 12 }}>
-            <span style={{ color: "var(--green)" }}>$</span> resolve --path &quot;{pathname}&quot;
+            <span style={{ color: "var(--green)" }}>$</span>{" "}
+            <span className="nf-terminal-path">resolve --path &quot;{pathname}&quot;</span>
           </div>
           <div style={{ color: "#ff6b6b", marginBottom: 4 }}>✗ Error: route not registered</div>
           <div style={{ color: "var(--fg-dim)" }}>→ Did you mean one of these?</div>
         </div>
 
         {/* suggestion links */}
-        <div style={{
+        <div className="nf-grid" style={{
           marginTop: 24,
           display: "grid",
-          gridTemplateColumns: "repeat(4, 1fr)",
+          gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
           gap: 12,
         }}>
           {SUGGESTIONS.map((s) => (

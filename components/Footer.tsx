@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useRef } from "react";
 import { SOCIAL_LINKS } from "@/lib/data";
 import Reveal from "@/components/Reveal";
 
@@ -18,13 +19,124 @@ const connectLinks = [
   { label: "Instagram", href: SOCIAL_LINKS.instagram,             icon: "ig" },
 ];
 
+// Floating glyphs — tech symbols that drift around
+const GLYPHS = [
+  { char: "</>",  x: "8%",  y: "18%", size: "0.7rem",  delay: "0s",   dur: "9s"  },
+  { char: "{ }",  x: "78%", y: "12%", size: "0.65rem", delay: "1.5s", dur: "11s" },
+  { char: "=>",   x: "55%", y: "60%", size: "0.6rem",  delay: "0.8s", dur: "8s"  },
+  { char: "git",  x: "88%", y: "45%", size: "0.6rem",  delay: "2s",   dur: "13s" },
+  { char: "fn()", x: "22%", y: "72%", size: "0.65rem", delay: "0.3s", dur: "10s" },
+  { char: "[]",   x: "65%", y: "80%", size: "0.7rem",  delay: "1.2s", dur: "7s"  },
+  { char: "&&",   x: "40%", y: "25%", size: "0.6rem",  delay: "2.5s", dur: "12s" },
+  { char: "npm",  x: "15%", y: "50%", size: "0.55rem", delay: "0.6s", dur: "9s"  },
+  { char: "ssh",  x: "92%", y: "75%", size: "0.55rem", delay: "1.8s", dur: "14s" },
+  { char: "~/",   x: "48%", y: "88%", size: "0.7rem",  delay: "0.4s", dur: "8s"  },
+];
+
+/* Canvas — draws a subtle animated grid of dots */
+function DotGrid() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let raf: number;
+    let t = 0;
+
+    const draw = () => {
+      const W = canvas.offsetWidth;
+      const H = canvas.offsetHeight;
+      canvas.width = W;
+      canvas.height = H;
+
+      ctx.clearRect(0, 0, W, H);
+
+      const spacing = 28;
+      const cols = Math.ceil(W / spacing);
+      const rows = Math.ceil(H / spacing);
+
+      for (let r = 0; r <= rows; r++) {
+        for (let c = 0; c <= cols; c++) {
+          const x = c * spacing;
+          const y = r * spacing;
+          // Wave pulse from center
+          const dx = x - W / 2;
+          const dy = y - H / 2;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const wave = Math.sin(dist / 40 - t) * 0.5 + 0.5;
+          const alpha = wave * 0.18 + 0.04;
+          ctx.beginPath();
+          ctx.arc(x, y, 1.2, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(0,255,136,${alpha})`;
+          ctx.fill();
+        }
+      }
+
+      t += 0.025;
+      raf = requestAnimationFrame(draw);
+    };
+
+    draw();
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      style={{
+        position: "absolute",
+        inset: 0,
+        width: "100%",
+        height: "100%",
+        pointerEvents: "none",
+        opacity: 0.6,
+      }}
+    />
+  );
+}
+
 export default function Footer() {
   return (
-    <footer style={{ background: "var(--bg)", paddingBottom: "32px" }}>
+    <footer style={{ background: "var(--bg)", paddingBottom: "32px", position: "relative", overflow: "hidden" }}>
+
+      {/* Animated dot grid background */}
+      <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }} aria-hidden="true">
+        <DotGrid />
+      </div>
+
+      {/* Floating code glyphs */}
+      <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }} aria-hidden="true">
+        {GLYPHS.map((g, i) => (
+          <span
+            key={i}
+            style={{
+              position: "absolute",
+              left: g.x,
+              top: g.y,
+              fontFamily: "var(--font-geist-mono)",
+              fontSize: g.size,
+              color: "rgba(0,255,136,0.18)",
+              animation: `glyph-float ${g.dur} ease-in-out ${g.delay} infinite`,
+              userSelect: "none",
+              letterSpacing: "0.05em",
+            }}
+          >
+            {g.char}
+          </span>
+        ))}
+      </div>
+
+      {/* Main grid */}
       <div className="footer-grid" style={{
         maxWidth: "var(--max-w)",
         margin: "0 auto",
         padding: "48px var(--px) 32px",
+        position: "relative",
+        zIndex: 1,
       }}>
         {/* Brand */}
         <Reveal direction="up">
@@ -37,9 +149,30 @@ export default function Footer() {
             }}>
               <span style={{ color: "var(--green)" }}>~/</span>dev.jaspreetsingh
             </p>
-            <p style={{ fontSize: "0.8rem", color: "var(--fg-dim)", maxWidth: 240, lineHeight: 1.6 }}>
+            <p style={{ fontSize: "0.8rem", color: "var(--fg-dim)", maxWidth: 240, lineHeight: 1.6, marginBottom: 16 }}>
               Building production-grade systems with a focus on reliability, performance, and clean architecture.
             </p>
+            {/* Mini terminal — hidden on small screens */}
+            <div className="footer-terminal" style={{
+              fontFamily: "var(--font-geist-mono)",
+              fontSize: "0.65rem",
+              color: "var(--fg-dim)",
+              background: "rgba(0,0,0,0.4)",
+              border: "1px solid var(--border)",
+              borderRadius: 6,
+              padding: "10px 12px",
+              lineHeight: 1.9,
+              maxWidth: 220,
+            }}>
+              <p><span style={{ color: "var(--green)" }}>$</span> whoami</p>
+              <p style={{ color: "var(--fg)" }}>jaspreet@fullstack</p>
+              <p><span style={{ color: "var(--green)" }}>$</span> status</p>
+              <p style={{ color: "#00cfff" }}>open_to_work=true</p>
+              <p>
+                <span style={{ color: "var(--green)" }}>$</span>{" "}
+                <span className="cursor" aria-hidden="true" />
+              </p>
+            </div>
           </div>
         </Reveal>
 
@@ -113,39 +246,73 @@ export default function Footer() {
         </Reveal>
       </div>
 
-      {/* Bottom bar */}
+      {/* Bottom bar — full width border, content constrained */}
       <Reveal direction="up" delay={240}>
         <div style={{
-          maxWidth: "var(--max-w)",
-          margin: "0 auto",
-          padding: "16px var(--px)",
           borderTop: "1px solid var(--border)",
-          display: "flex",
-          justifyContent: "space-between",
-          flexWrap: "wrap",
-          gap: 8,
+          position: "relative",
+          zIndex: 1,
         }}>
-          <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.68rem", color: "var(--muted)" }}>
-            © {YEAR} Jaspreet Singh · Built with Next.js &amp; <span className="heart" aria-label="love">♥</span>
-          </span>
-          <span style={{
-            display: "inline-flex",
-            alignItems: "center",
+          <div style={{
+            maxWidth: "var(--max-w)",
+            margin: "0 auto",
+            padding: "14px var(--px)",
+            display: "flex",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
             gap: 8,
-            fontFamily: "var(--font-geist-mono)",
-            fontSize: "0.72rem",
-            color: "var(--fg)",
-            background: "rgba(0,255,136,0.07)",
-            border: "1px solid rgba(0,255,136,0.25)",
-            padding: "5px 12px",
-            borderRadius: 20,
-            letterSpacing: "0.02em",
           }}>
-            <span className="pulse-dot" aria-hidden="true" />
-            available for high impact projects
-          </span>
+            <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.68rem", color: "var(--muted)" }}>
+              © {YEAR} Jaspreet Singh · Built with <span style={{ color: "#e25555" }}>♥</span>
+            </span>
+            <span style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              fontFamily: "var(--font-geist-mono)",
+              fontSize: "0.72rem",
+              color: "var(--fg)",
+              background: "rgba(0,255,136,0.07)",
+              border: "1px solid rgba(0,255,136,0.25)",
+              padding: "5px 12px",
+              borderRadius: 20,
+              letterSpacing: "0.02em",
+            }}>
+              <span className="pulse-dot" aria-hidden="true" />
+              available for high impact projects
+            </span>
+          </div>
         </div>
       </Reveal>
+
+      {/* Large display word — decorative, fills full width */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "relative",
+          zIndex: 1,
+          userSelect: "none",
+          marginTop: 8,
+          overflow: "hidden",
+        }}
+      >
+        <Reveal direction="left">
+        <p style={{
+          fontFamily: "var(--font-geist-mono), monospace",
+          fontSize: "14.2vw",
+          fontWeight: 800,
+          color: "transparent",
+          WebkitTextStroke: "1px rgba(0,255,136,0.35)",
+          letterSpacing: "-0.03em",
+          whiteSpace: "nowrap",
+          margin: 0,
+          lineHeight: 0.9,
+          paddingLeft: "var(--px)",
+        }}>
+          let&apos;s build.
+        </p>
+        </Reveal>
+      </div>
     </footer>
   );
 }

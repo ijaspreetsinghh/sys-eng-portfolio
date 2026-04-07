@@ -42,7 +42,7 @@ export default function Projects() {
                   }}>
                     {p.type}
                   </span>
-                  {p.index === "01" && (
+                  {(p.index === "01"||p.index === "02") && (
                     <span style={{
                       fontFamily: "var(--font-geist-mono)",
                       fontSize: "0.65rem",
