@@ -6,6 +6,9 @@ import ContactSection from "@/components/ContactSection";
 import { projects } from "@/lib/data";
 import { safeJsonLd, softwareApplicationSchema, breadcrumbSchema } from "@/lib/jsonld";
 
+export const dynamic = "force-static";
+export const dynamicParams = false;
+
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
 
 export function generateStaticParams() {
