@@ -1,8 +1,9 @@
 "use client";
 import { useState } from "react";
 import { projects } from "@/lib/data";
+import Reveal from "@/components/Reveal";
 
-const FILTERS = ["All", "Full-Stack", "AI / SaaS", "Mobile", "Web",  ];
+const FILTERS = ["All", "Full-Stack", "AI / SaaS", "Mobile", "Web"];
 
 export default function ProjectList() {
   const [active, setActive] = useState("All");
@@ -48,8 +49,9 @@ export default function ProjectList() {
             No projects found.
           </p>
         )}
-        {filtered.map((p) => (
-          <a key={p.id} href={`/projects/${p.id}`} className="project-card">
+        {filtered.map((p, i) => (
+          <Reveal key={`${active}-${p.id}`} delay={i * 60}>
+          <a href={`/projects/${p.id}`} className="project-card">
             <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
               <div style={{ flex: 1 }}>
                 <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap" }}>
@@ -98,6 +100,7 @@ export default function ProjectList() {
               }}>↗</span>
             </div>
           </a>
+          </Reveal>
         ))}
       </div>
     </>

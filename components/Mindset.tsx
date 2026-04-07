@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { about } from "@/lib/data";
+import Reveal from "@/components/Reveal";
 
 export default function Mindset() {
   const { mindset } = about;
@@ -11,6 +12,7 @@ export default function Mindset() {
     <section className="page-wrap">
       <div className="mindset-card">
         {/* Image panel */}
+        <Reveal direction="left">
         <div className="mindset-image-wrap">
           <Image
             src="/potential.jpg"
@@ -41,8 +43,10 @@ export default function Mindset() {
             </span>
           </div>
         </div>
+        </Reveal>
 
         {/* Content panel */}
+        <Reveal direction="right" delay={100}>
         <div className="mindset-content">
           <p className="section-label" style={{ marginBottom: 16 }}>Philosophy</p>
 
@@ -78,6 +82,7 @@ export default function Mindset() {
             More about me →
           </a>
         </div>
+        </Reveal>
       </div>
     </section>
   );

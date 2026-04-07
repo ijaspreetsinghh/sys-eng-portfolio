@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { GoogleReCaptchaProvider, useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { SOCIAL_LINKS } from "@/lib/data";
+import Reveal from "@/components/Reveal";
 
 /* ── Aurora beam — fills as you scroll toward bottom of page ── */
 function AuroraBeam() {
@@ -224,6 +225,7 @@ export default function ContactSection() {
         }} className="contact-grid">
 
           {/* Left — copy */}
+          <Reveal direction="left">
           <div>
             <p className="section-label" style={{ marginBottom: 16 }}>Get in touch</p>
             <h2 style={{
@@ -273,9 +275,12 @@ export default function ContactSection() {
               ))}
             </div>
           </div>
+          </Reveal>
 
           {/* Right — form */}
+          <Reveal direction="right" delay={100}>
           <ContactForm />
+          </Reveal>
         </div>
       </GoogleReCaptchaProvider>
     </section>

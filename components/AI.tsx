@@ -36,6 +36,7 @@ const aiGroups = [
 export default function AI() {
   return (
     <section id="ai" className="page-wrap">
+      <Reveal direction="up">
       <div style={{ marginBottom: 32 }}>
         <p className="section-label" style={{ marginBottom: 8 }}>AI Engineering</p>
         <h2 style={{ fontSize: "1.6rem", fontWeight: 700, color: "var(--fg)", letterSpacing: "-0.02em", marginBottom: 6 }}>
@@ -46,6 +47,7 @@ export default function AI() {
           development to ship faster without sacrificing quality.
         </p>
       </div>
+      </Reveal>
 
       <div className="grid-auto-260">
         {aiGroups.map((group, i) => (

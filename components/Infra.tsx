@@ -29,6 +29,7 @@ export default function Infra() {
     <section id="infra" className="page-wrap">
 
       {/* ── How I Ship ── */}
+      <Reveal direction="up">
       <div style={{ marginBottom: 32 }}>
         <p className="section-label" style={{ marginBottom: 8 }}>Infrastructure</p>
         <h2 style={{ fontSize: "1.6rem", fontWeight: 700, color: "var(--fg)", letterSpacing: "-0.02em", marginBottom: 6 }}>
@@ -38,6 +39,7 @@ export default function Infra() {
           Systems thinking from local dev to production. Every project ships with a real deployment strategy.
         </p>
       </div>
+      </Reveal>
 
       {/* Infra cards grid */}
       <div className="grid-auto-280" style={{ marginBottom: 16 }}>
@@ -66,6 +68,7 @@ export default function Infra() {
       </div>
 
       {/* Terminal deploy log */}
+      <Reveal direction="up" delay={80}>
       <div style={{
         background: "#0d0d0d",
         border: "1px solid var(--border)",
@@ -86,8 +89,10 @@ export default function Infra() {
           <span className="cursor" aria-hidden="true" />
         </p>
       </div>
+      </Reveal>
 
       {/* ── How I Think ── */}
+      <Reveal direction="up">
       <div style={{ marginBottom: 32 }}>
         <p className="section-label" style={{ marginBottom: 8 }}>Engineering Philosophy</p>
         <h2 style={{ fontSize: "1.6rem", fontWeight: 700, color: "var(--fg)", letterSpacing: "-0.02em", marginBottom: 6 }}>
@@ -97,6 +102,7 @@ export default function Infra() {
           Engineering isn&apos;t just about writing code. It&apos;s about making the right decisions under constraints.
         </p>
       </div>
+      </Reveal>
 
       <div className="grid-auto-280">
         {principles.map((p, i) => (

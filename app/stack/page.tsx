@@ -121,10 +121,13 @@ export default function StackPage() {
 
         {/* ── Skills grid ── */}
         <section style={{ marginBottom: 72 }}>
-          <p className="section-label" style={{ marginBottom: 24 }}>skills &amp; technologies</p>
+          <Reveal direction="up">
+            <p className="section-label" style={{ marginBottom: 24 }}>skills &amp; technologies</p>
+          </Reveal>
           <div className="grid-auto-260">
-            {skills.map((s) => (
-              <div key={s.category} className="card" style={{ padding: "20px 22px" }}>
+            {skills.map((s, i) => (
+              <Reveal key={s.category} delay={i * 60}>
+              <div className="card" style={{ padding: "20px 22px" }}>
                 <p style={{
                   fontFamily: "var(--font-geist-mono)",
                   fontSize: "0.62rem",
@@ -141,6 +144,7 @@ export default function StackPage() {
                   ))}
                 </div>
               </div>
+              </Reveal>
             ))}
           </div>
         </section>
@@ -150,6 +154,8 @@ export default function StackPage() {
         {/* ── AI-Accelerated Engineering ── */}
         {stackSections.filter(s => s.id === "ai-engineering").map((sec) => (
           <section key={sec.id} style={{ marginBottom: 72 }}>
+            <Reveal direction="up">
+            <div>
             <p className="section-label" style={{ marginBottom: 8 }}>{sec.label}</p>
             <h2 style={{
               fontSize: "1.5rem",
@@ -169,8 +175,11 @@ export default function StackPage() {
             }}>
               {sec.desc}
             </p>
+            </div>
+            </Reveal>
 
             {/* AI vs Traditional comparison banner */}
+            <Reveal direction="up" delay={80}>
             <div style={{
               background: "rgba(0,255,136,0.04)",
               border: "1px solid rgba(0,255,136,0.15)",
@@ -224,10 +233,13 @@ export default function StackPage() {
                 ))}
               </div>
             </div>
+            </Reveal>
 
             <div className="grid-auto-260">
-              {sec.items.map((item) => (
-                <SectionCard key={item.title} {...item} />
+              {sec.items.map((item, i) => (
+                <Reveal key={item.title} delay={i * 60}>
+                  <SectionCard {...item} />
+                </Reveal>
               ))}
             </div>
           </section>
@@ -237,6 +249,8 @@ export default function StackPage() {
 
         {/* ── Infrastructure ── */}
         <section style={{ marginBottom: 72 }}>
+          <Reveal direction="up">
+          <div>
           <p className="section-label" style={{ marginBottom: 8 }}>infrastructure</p>
           <h2 style={{
             fontSize: "1.5rem",
@@ -256,10 +270,13 @@ export default function StackPage() {
           }}>
             Systems thinking from local dev to production. Every project ships with a real deployment strategy.
           </p>
+          </div>
+          </Reveal>
 
           <div className="grid-auto-280" style={{ marginBottom: 28 }}>
-            {infraItems.map((item) => (
-              <div key={item.label} className="infra-item">
+            {infraItems.map((item, i) => (
+              <Reveal key={item.label} delay={i * 60}>
+              <div className="infra-item">
                 <p style={{
                   fontFamily: "var(--font-geist-mono)",
                   fontSize: "0.62rem",
@@ -277,10 +294,12 @@ export default function StackPage() {
                   {item.detail}
                 </p>
               </div>
+              </Reveal>
             ))}
           </div>
 
           {/* Terminal log */}
+          <Reveal direction="up" delay={80}>
           <div style={{
             background: "#0d0d0d",
             border: "1px solid var(--border)",
@@ -300,6 +319,7 @@ export default function StackPage() {
               <span className="cursor" aria-hidden="true" />
             </p>
           </div>
+          </Reveal>
         </section>
 
         <hr className="term" style={{ marginBottom: 72 }} />
@@ -307,28 +327,18 @@ export default function StackPage() {
         {/* ── Monitoring ── */}
         {stackSections.filter(s => s.id === "monitoring").map((sec) => (
           <section key={sec.id} style={{ marginBottom: 72 }}>
+            <Reveal direction="up">
+            <div>
             <p className="section-label" style={{ marginBottom: 8 }}>{sec.label}</p>
-            <h2 style={{
-              fontSize: "1.5rem",
-              fontWeight: 700,
-              color: "var(--fg)",
-              letterSpacing: "-0.02em",
-              marginBottom: 8,
-            }}>
-              {sec.heading}
-            </h2>
-            <p style={{
-              fontSize: "0.85rem",
-              color: "var(--fg-dim)",
-              maxWidth: 560,
-              lineHeight: 1.7,
-              marginBottom: 32,
-            }}>
-              {sec.desc}
-            </p>
+            <h2 style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--fg)", letterSpacing: "-0.02em", marginBottom: 8 }}>{sec.heading}</h2>
+            <p style={{ fontSize: "0.85rem", color: "var(--fg-dim)", maxWidth: 560, lineHeight: 1.7, marginBottom: 32 }}>{sec.desc}</p>
+            </div>
+            </Reveal>
             <div className="grid-auto-260">
-              {sec.items.map((item) => (
-                <SectionCard key={item.title} {...item} />
+              {sec.items.map((item, i) => (
+                <Reveal key={item.title} delay={i * 60}>
+                  <SectionCard {...item} />
+                </Reveal>
               ))}
             </div>
           </section>
@@ -339,28 +349,18 @@ export default function StackPage() {
         {/* ── CMS ── */}
         {stackSections.filter(s => s.id === "cms").map((sec) => (
           <section key={sec.id} style={{ marginBottom: 72 }}>
+            <Reveal direction="up">
+            <div>
             <p className="section-label" style={{ marginBottom: 8 }}>{sec.label}</p>
-            <h2 style={{
-              fontSize: "1.5rem",
-              fontWeight: 700,
-              color: "var(--fg)",
-              letterSpacing: "-0.02em",
-              marginBottom: 8,
-            }}>
-              {sec.heading}
-            </h2>
-            <p style={{
-              fontSize: "0.85rem",
-              color: "var(--fg-dim)",
-              maxWidth: 560,
-              lineHeight: 1.7,
-              marginBottom: 32,
-            }}>
-              {sec.desc}
-            </p>
+            <h2 style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--fg)", letterSpacing: "-0.02em", marginBottom: 8 }}>{sec.heading}</h2>
+            <p style={{ fontSize: "0.85rem", color: "var(--fg-dim)", maxWidth: 560, lineHeight: 1.7, marginBottom: 32 }}>{sec.desc}</p>
+            </div>
+            </Reveal>
             <div className="grid-auto-260">
-              {sec.items.map((item) => (
-                <SectionCard key={item.title} {...item} />
+              {sec.items.map((item, i) => (
+                <Reveal key={item.title} delay={i * 60}>
+                  <SectionCard {...item} />
+                </Reveal>
               ))}
             </div>
           </section>
@@ -371,28 +371,18 @@ export default function StackPage() {
         {/* ── Server Actions ── */}
         {stackSections.filter(s => s.id === "server-actions").map((sec) => (
           <section key={sec.id} style={{ marginBottom: 16 }}>
+            <Reveal direction="up">
+            <div>
             <p className="section-label" style={{ marginBottom: 8 }}>{sec.label}</p>
-            <h2 style={{
-              fontSize: "1.5rem",
-              fontWeight: 700,
-              color: "var(--fg)",
-              letterSpacing: "-0.02em",
-              marginBottom: 8,
-            }}>
-              {sec.heading}
-            </h2>
-            <p style={{
-              fontSize: "0.85rem",
-              color: "var(--fg-dim)",
-              maxWidth: 560,
-              lineHeight: 1.7,
-              marginBottom: 32,
-            }}>
-              {sec.desc}
-            </p>
+            <h2 style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--fg)", letterSpacing: "-0.02em", marginBottom: 8 }}>{sec.heading}</h2>
+            <p style={{ fontSize: "0.85rem", color: "var(--fg-dim)", maxWidth: 560, lineHeight: 1.7, marginBottom: 32 }}>{sec.desc}</p>
+            </div>
+            </Reveal>
             <div className="grid-auto-260">
-              {sec.items.map((item) => (
-                <SectionCard key={item.title} {...item} />
+              {sec.items.map((item, i) => (
+                <Reveal key={item.title} delay={i * 60}>
+                  <SectionCard {...item} />
+                </Reveal>
               ))}
             </div>
           </section>

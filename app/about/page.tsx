@@ -165,30 +165,25 @@ export default function AboutPage() {
       <div className="page-wrap-prose">
 
         {/* Bio */}
+        <Reveal direction="up">
         <div style={{ display: "flex", flexDirection: "column", gap: 16, marginBottom: 56 }}>
           {about.bio.map((para, i) => (
-            <p key={i} style={{
-              fontSize: "0.92rem",
-              color: "var(--fg-dim)",
-              lineHeight: 1.8,
-              maxWidth: 600,
-            }}>
+            <p key={i} style={{ fontSize: "0.92rem", color: "var(--fg-dim)", lineHeight: 1.8, maxWidth: 600 }}>
               {para}
             </p>
           ))}
         </div>
+        </Reveal>
 
         <hr className="term" style={{ marginBottom: 48 }} />
 
         {/* Experience */}
         <div style={{ marginBottom: 56 }}>
-          <p className="section-label" style={{ marginBottom: 28 }}>experience</p>
+          <Reveal direction="up"><p className="section-label" style={{ marginBottom: 28 }}>experience</p></Reveal>
           <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
             {about.experience.map((job, i) => (
-              <div key={i} style={{
-                borderTop: "1px solid var(--border)",
-                padding: "24px 0",
-              }}>
+              <Reveal key={i} delay={i * 60}>
+              <div style={{ borderTop: "1px solid var(--border)", padding: "24px 0" }}>
                 {/* Header row */}
                 <div style={{
                   display: "flex",
@@ -249,6 +244,7 @@ export default function AboutPage() {
                   </div>
                 )}
               </div>
+              </Reveal>
             ))}
             <div style={{ borderTop: "1px solid var(--border)" }} />
           </div>
@@ -258,10 +254,11 @@ export default function AboutPage() {
 
         {/* Education */}
         <div style={{ marginBottom: 56 }}>
-          <p className="section-label" style={{ marginBottom: 28 }}>education</p>
+          <Reveal direction="up"><p className="section-label" style={{ marginBottom: 28 }}>education</p></Reveal>
           <div style={{ display: "flex", flexDirection: "column" }}>
             {about.education.map((edu, i) => (
-              <div key={i} style={{
+              <Reveal key={i} delay={i * 60}>
+              <div style={{
                 borderTop: "1px solid var(--border)",
                 padding: "18px 0",
                 display: "flex",
@@ -285,6 +282,7 @@ export default function AboutPage() {
                   {edu.period}
                 </span>
               </div>
+              </Reveal>
             ))}
             <div style={{ borderTop: "1px solid var(--border)" }} />
           </div>
@@ -294,10 +292,12 @@ export default function AboutPage() {
 
         {/* Certifications */}
         <div style={{ marginBottom: 56 }}>
-          <p className="section-label" style={{ marginBottom: 20 }}>certifications</p>
+          <Reveal direction="up"><p className="section-label" style={{ marginBottom: 20 }}>certifications</p></Reveal>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            {about.certifications.map((cert) => (
-              <p key={cert} className="list-item">{cert}</p>
+            {about.certifications.map((cert, i) => (
+              <Reveal key={cert} delay={i * 50}>
+                <p className="list-item">{cert}</p>
+              </Reveal>
             ))}
           </div>
         </div>

@@ -5,7 +5,6 @@ let observer: IntersectionObserver | null = null;
 const callbacks = new WeakMap<Element, ObserverCallback>();
 
 export function observeElement(el: Element, cb: ObserverCallback): () => void {
-  // Fallback: if IntersectionObserver not supported, immediately call cb as visible
   if (typeof IntersectionObserver === "undefined") {
     cb({ isIntersecting: true } as IntersectionObserverEntry);
     return () => {};

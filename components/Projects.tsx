@@ -5,6 +5,7 @@ export default function Projects() {
   return (
     <section id="projects" className="page-wrap">
       {/* Header */}
+      <Reveal direction="up">
       <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 32, flexWrap: "wrap", gap: 12 }}>
         <div>
           <p className="section-label" style={{ marginBottom: 8 }}>Featured Work</p>
@@ -18,6 +19,7 @@ export default function Projects() {
         </div>
         <a href="/projects" className="nav-link" style={{ whiteSpace: "nowrap" }}>view all →</a>
       </div>
+      </Reveal>
 
       {/* Cards */}
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
