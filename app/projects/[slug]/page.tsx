@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import ContactSection from "@/components/ContactSection";
 import { projects } from "@/lib/data";
 import { safeJsonLd, softwareApplicationSchema, breadcrumbSchema } from "@/lib/jsonld";
 
@@ -273,6 +274,8 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
 
       </article>
 
+      <hr className="term" />
+      <ContactSection />
       <hr className="term" />
       <Footer />
     </main>

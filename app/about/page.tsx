@@ -4,6 +4,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import { about, SOCIAL_LINKS } from "@/lib/data";
+import ContactSection from "@/components/ContactSection";
 import { safeJsonLd, profilePageSchema, breadcrumbSchema } from "@/lib/jsonld";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
@@ -335,6 +336,8 @@ export default function AboutPage() {
 
       </div>
 
+      <hr className="term" />
+      <ContactSection />
       <hr className="term" />
       <Footer />
     </main>

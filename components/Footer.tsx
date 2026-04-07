@@ -133,7 +133,7 @@ export default function Footer() {
           letterSpacing: "0.02em",
         }}>
           <span className="pulse-dot" aria-hidden="true" />
-          available for work
+          available for high impact projects
         </span>
       </div>
     </footer>

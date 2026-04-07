@@ -241,7 +241,10 @@ export default function ContactSection() {
             display: "flex",
             flexDirection: "column",
             gap: 14,
-          }}>
+            overflow: "hidden",
+          }}
+            className="form-body"
+          >
             <div className="grid-2">
               <div>
                 <label style={labelStyle}>Name</label>
@@ -282,14 +285,16 @@ export default function ContactSection() {
               />
             </div>
 
-            {/* hCaptcha widget */}
-            <HCaptcha
-              ref={captchaRef}
-              sitekey={process.env.NEXT_PUBLIC_HCAPTCHA_SITE_KEY!}
-              theme="dark"
-              onVerify={(token) => setCaptchaToken(token)}
-              onExpire={() => setCaptchaToken(null)}
-            />
+            {/* hCaptcha widget — scale down on narrow screens */}
+            <div className="captcha-wrap">
+              <HCaptcha
+                ref={captchaRef}
+                sitekey={process.env.NEXT_PUBLIC_HCAPTCHA_SITE_KEY!}
+                theme="dark"
+                onVerify={(token) => setCaptchaToken(token)}
+                onExpire={() => setCaptchaToken(null)}
+              />
+            </div>
 
             <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
               <button
