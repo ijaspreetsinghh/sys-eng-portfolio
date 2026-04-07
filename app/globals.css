@@ -343,3 +343,52 @@ hr.term {
     margin-bottom: 32px;
   }
 }
+
+/* ── Mindset card ── */
+.mindset-card {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--card);
+}
+
+.mindset-image-wrap {
+  position: relative;
+  min-height: 420px;
+}
+
+.mindset-badge {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: rgba(10,10,10,0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-bright);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.mindset-content {
+  padding: 48px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (max-width: 860px) {
+  .mindset-card {
+    grid-template-columns: 1fr;
+  }
+  .mindset-image-wrap {
+    min-height: 280px;
+  }
+  .mindset-content {
+    padding: 32px 28px;
+  }
+}

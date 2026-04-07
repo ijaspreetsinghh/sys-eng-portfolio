@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import { infraItems, aiItems, skills } from "@/lib/data";
 
 export const metadata = {
-  title: "Stack — dev.portfolio",
+  title: "Stack — dev.jaspreetsingh",
 };
 
 export default function StackPage() {

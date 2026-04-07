@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import ProjectList from "@/components/ProjectList";
 
 export const metadata = {
-  title: "Projects — dev.portfolio",
+  title: "Projects — dev.jaspreetsingh",
 };
 
 export default function ProjectsPage() {

@@ -27,7 +27,7 @@ export default function Footer() {
             color: "var(--fg)",
             marginBottom: 8,
           }}>
-            <span style={{ color: "var(--green)" }}>~/</span>dev.portfolio
+            <span style={{ color: "var(--green)" }}>~/</span>dev.jaspreetsingh
           </p>
           <p style={{ fontSize: "0.8rem", color: "var(--fg-dim)", maxWidth: 240, lineHeight: 1.6 }}>
             Building production-grade systems with a focus on reliability, performance, and clean architecture.

@@ -82,19 +82,34 @@ export default function Hero() {
       </h1>
 
       {/* Subtext */}
-      <p className="fade-in-2" style={{
-        fontSize: "0.95rem",
-        color: "var(--fg-dim)",
-        maxWidth: 520,
-        lineHeight: 1.75,
-        marginBottom: 28,
-      }}>
-        I build <strong style={{ color: "var(--fg)", fontWeight: 600 }}>production-grade systems</strong> — from ERP
-        platforms to AI-powered SaaS. I ship with{" "}
-        <strong style={{ color: "var(--fg)", fontWeight: 600 }}>CI/CD pipelines</strong>, monitor with{" "}
-        <strong style={{ color: "var(--fg)", fontWeight: 600 }}>real alerting</strong>, and scale with{" "}
-        <strong style={{ color: "var(--fg)", fontWeight: 600 }}>systems thinking</strong>.
-      </p>
+ <p
+  className="fade-in-2"
+  style={{
+    fontSize: "0.95rem",
+    color: "var(--fg-dim)",
+    maxWidth: 520,
+    lineHeight: 1.75,
+    marginBottom: 28,
+  }}
+>
+  Full-stack systems engineer specializing in{" "}
+  <strong style={{ color: "var(--fg)", fontWeight: 600 }}>
+    scalable architectures
+  </strong>
+  ,{" "}
+  <strong style={{ color: "var(--fg)", fontWeight: 600 }}>
+    CI/CD pipelines
+  </strong>
+  , and{" "}
+  <strong style={{ color: "var(--fg)", fontWeight: 600 }}>
+    AI integration
+  </strong>
+  . I design, deploy, and optimize{" "}
+  <strong style={{ color: "var(--fg)", fontWeight: 600 }}>
+    production-grade systems
+  </strong>{" "}
+  — from ERP platforms to AI-driven applications.
+</p>
 
       {/* Tags */}
       <div className="fade-in-3" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 36 }}>

@@ -1,3 +1,40 @@
+export const SOCIAL_LINKS = {
+  linkedin:  "https://www.linkedin.com/in/ijaspreetsinghh/",
+  email:     "hi@jaspreetsingh.dev",
+  github:    "https://github.com/ijaspreetsinghh",
+  instagram: "https://instagram.com/jaspr0789",
+};
+
+export const about = {
+  name: "Jaspreet Singh",
+  pronunciation: "Jus-preet",
+  tagline: "Full-Stack Systems Engineer · Punjab, India",
+  bio: [
+    "I'm Jaspreet — a multi-disciplinary Full-Stack Engineer based in Punjab, India. I hold certifications in Back-End Development & APIs, Front-End Development Libraries, and JavaScript Algorithms & Data Structures, and I've spent 5+ years turning complex requirements into production systems that actually hold up.",
+    "Currently building internal software at Marks Emballage as a full-time engineer. Before that, I worked as a freelance engineer collaborating with remote clients across the UK, US, and India — shipping everything from AI-powered SaaS platforms to cross-platform mobile apps.",
+    "My stack spans Flutter, Dart, Next.js, React, TypeScript, PostgreSQL, Supabase, and Node.js. I'm comfortable owning a feature end-to-end — from schema design to CI/CD pipeline to production monitoring.",
+  ],
+  mindset: {
+    heading: "The Mindset Behind the Code.",
+    accent: "Code.",
+    paragraphs: [
+      "I don't just write code — I build products. My journey started with a fascination for how complex systems interact, which evolved into a career focused on bridging the gap between business goals and technical excellence.",
+      "I believe great software is invisible. It should be so intuitive and performant that the user forgets they're interacting with a machine. That philosophy drives every architectural decision I make.",
+      "When I'm not architecting systems, you'll find me exploring the latest in AI, contributing to open source, or helping the next generation of engineers find their footing.",
+    ],
+  },
+  timeline: [
+    { year: "2024–now", role: "Full-Stack Engineer",         place: "Marks Emballage · Full-time" },
+    { year: "2020–24",  role: "Freelance Software Engineer", place: "Remote · UK / US / India clients" },
+    { year: "2019",     role: "B.Tech Computer Science",     place: "University" },
+  ],
+  certifications: [
+    "Back-End Development & APIs — freeCodeCamp",
+    "Front-End Development Libraries — freeCodeCamp",
+    "JavaScript Algorithms & Data Structures — freeCodeCamp",
+  ],
+};
+
 export const projects = [
   {
     id: "bookdrive",
@@ -56,10 +93,37 @@ export const projects = [
       "Designing the automated production scheduling engine that accounts for machine load, order priority, and shift availability — and making it reliable enough that operators trust it over manual scheduling. Went through multiple iterations of the scheduling algorithm and data model before it was production-ready.",
     learnings:
       "Row Level Security in Postgres is the right foundation for multi-tenant SaaS — but it requires careful, systematic policy design. Realtime subscriptions via Supabase made the live order board possible without any custom WebSocket infrastructure.",
+  },{
+    id: "traineasy",
+    index: "03",
+    name: "TrainEasy Web — Health & Measurements Tracker",
+    desc: "Membership-based web platform for tracking body measurements, water intake, meals, and connecting with a coach. Self-hosted on a custom VPS.",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Node.js", "VPS"],
+    type: "Full-Stack",
+    liveUrl: "https://traineasy.teamsouravfitness.com/",
+    diagram: [
+      { text: "User (Browser / PWA)", highlight: true },
+      { text: "  └─ Next.js frontend" },
+      { text: "       └─ Custom Node.js API" },
+      { text: "            ├─ PostgreSQL → users, meals, measurements" },
+      { text: "            └─ VPS (Nginx reverse proxy)" },
+    ],
+    problem:
+      "Fitness apps are either too simple (basic workout loggers) or too expensive (full gym management platforms). Coaches and small gyms needed something in between — a platform that handles memberships, tracks client progress, and enables direct coach communication.",
+    solution:
+      "A membership-based platform where users track meals, water intake, and body measurements over time. Members can connect with their coach directly in-app. Gym admins manage memberships and access. Built as a PWA for installability without an app store.",
+    architecture:
+      "Next.js fullstack application with a custom Node.js backend. PostgreSQL for all user, membership, and tracking data. Self-hosted on a VPS with custom deployment and reverse proxy configuration — not reliant on managed platforms.",
+    deployment: "Custom VPS — self-hosted with Nginx reverse proxy",
+    cicd: "GitHub Actions → SSH deploy to VPS",
+    challenges:
+      "Managing the VPS infrastructure — SSL, reverse proxy, zero-downtime deploys, and database backups — without the safety net of a managed platform. Built a deployment script that handles all of this reliably.",
+    learnings:
+      "Self-hosting gives full control but requires owning every layer of the stack. The operational knowledge gained is valuable — understanding what managed platforms abstract away makes you a better engineer.",
   },
   {
     id: "urban-route-nemt",
-    index: "03",
+    index: "04",
     name: "Urban Route — NEMT Fleet Management",
     desc: "Cross-platform fleet management suite for Non-Emergency Medical Transport — Admin, Driver, and Passenger apps with real-time ride sync.",
     tags: ["Flutter", "Dart", "Supabase", "PostgreSQL", "Google Maps API"],
@@ -113,37 +177,10 @@ export const projects = [
     learnings:
       "Membership-gated features need to be enforced at the data layer, not just the UI. Supabase RLS policies ensured users could only access content their membership tier allowed.",
   },
-  {
-    id: "traineasy",
-    index: "06",
-    name: "TrainEasy Web — Health & Measurements Tracker",
-    desc: "Membership-based web platform for tracking body measurements, water intake, meals, and connecting with a coach. Self-hosted on a custom VPS.",
-    tags: ["Next.js", "TypeScript", "PostgreSQL", "Node.js", "VPS"],
-    type: "Full-Stack",
-    liveUrl: "https://traineasy.teamsouravfitness.com/",
-    diagram: [
-      { text: "User (Browser / PWA)", highlight: true },
-      { text: "  └─ Next.js frontend" },
-      { text: "       └─ Custom Node.js API" },
-      { text: "            ├─ PostgreSQL → users, meals, measurements" },
-      { text: "            └─ VPS (Nginx reverse proxy)" },
-    ],
-    problem:
-      "Fitness apps are either too simple (basic workout loggers) or too expensive (full gym management platforms). Coaches and small gyms needed something in between — a platform that handles memberships, tracks client progress, and enables direct coach communication.",
-    solution:
-      "A membership-based platform where users track meals, water intake, and body measurements over time. Members can connect with their coach directly in-app. Gym admins manage memberships and access. Built as a PWA for installability without an app store.",
-    architecture:
-      "Next.js fullstack application with a custom Node.js backend. PostgreSQL for all user, membership, and tracking data. Self-hosted on a VPS with custom deployment and reverse proxy configuration — not reliant on managed platforms.",
-    deployment: "Custom VPS — self-hosted with Nginx reverse proxy",
-    cicd: "GitHub Actions → SSH deploy to VPS",
-    challenges:
-      "Managing the VPS infrastructure — SSL, reverse proxy, zero-downtime deploys, and database backups — without the safety net of a managed platform. Built a deployment script that handles all of this reliably.",
-    learnings:
-      "Self-hosting gives full control but requires owning every layer of the stack. The operational knowledge gained is valuable — understanding what managed platforms abstract away makes you a better engineer.",
-  },
+  
   {
     id: "petspos",
-    index: "07",
+    index: "06",
     name: "PetsPOS — Multi-Platform Point of Sale",
     desc: "AI-enhanced POS system for US pet businesses — multi-organisation, cross-platform (desktop, web, mobile), with stock analytics and AI-powered reorder predictions.",
     tags: ["Flutter", "Dart", "Supabase", "PostgreSQL", "AI Analytics"],
@@ -171,7 +208,7 @@ export const projects = [
   },
   {
     id: "voicify",
-    index: "08",
+    index: "07",
     name: "Voicify — Speech to Text Mobile App",
     desc: "Privacy-first mobile app that converts speech to text in real time using Flutter and Google's Speech Synthesis library — no audio ever leaves the device.",
     tags: ["Flutter", "Dart", "Speech Synthesis", "Google APIs"],
@@ -199,7 +236,7 @@ export const projects = [
   },
   {
     id: "sanandin-infotech",
-    index: "09",
+    index: "08",
     name: "Sanandin Infotech — Corporate Website",
     desc: "Performance-focused corporate website for an IT services company based in Dehradun.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
@@ -226,7 +263,7 @@ export const projects = [
   },
   {
     id: "vision-immigration",
-    index: "10",
+    index: "09",
     name: "Vision Immigration — Agency Landing Page",
     desc: "Clean, fast landing page for an immigration firm based in Punjab — built to convert visitors into enquiries.",
     tags: ["Next.js", "Prismic CMS", "TypeScript", "Tailwind CSS"],

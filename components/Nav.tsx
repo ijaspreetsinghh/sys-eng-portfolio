@@ -42,7 +42,7 @@ export default function Nav() {
           letterSpacing: "0.02em",
           flexShrink: 0,
         }}>
-          <span style={{ color: "var(--green)" }}>~/</span>dev.portfolio
+          <span style={{ color: "var(--green)" }}>~/</span>dev.jaspreetsingh
         </Link>
 
         {/* Desktop nav — hidden on mobile via CSS */}

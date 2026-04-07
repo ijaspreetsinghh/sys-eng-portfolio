@@ -10,7 +10,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = projects.find((p) => p.id === slug);
-  return { title: project ? `${project.name} — dev.portfolio` : "Not Found" };
+  return { title: project ? `${project.name} — dev.jaspreetsingh` : "Not Found" };
 }
 
 export default async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
