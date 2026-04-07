@@ -1,4 +1,5 @@
 import { projects } from "@/lib/data";
+import Reveal from "@/components/Reveal";
 
 export default function Projects() {
   return (
@@ -20,8 +21,9 @@ export default function Projects() {
 
       {/* Cards */}
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        {projects.slice(0, 3).map((p) => (
-          <a key={p.id} href={`/projects/${p.id}`} className="project-card">
+        {projects.slice(0, 3).map((p, i) => (
+          <Reveal key={p.id} delay={i * 80}>
+            <a href={`/projects/${p.id}`} className="project-card">
             <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
               <div style={{ flex: 1 }}>
                 {/* Type badge + optional flagship */}
@@ -74,6 +76,7 @@ export default function Projects() {
               }}>↗</span>
             </div>
           </a>
+          </Reveal>
         ))}
       </div>
     </section>

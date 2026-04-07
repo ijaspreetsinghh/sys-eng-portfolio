@@ -1,4 +1,5 @@
 import { infraItems } from "@/lib/data";
+import Reveal from "@/components/Reveal";
 
 const principles = [
   {
@@ -40,25 +41,27 @@ export default function Infra() {
 
       {/* Infra cards grid */}
       <div className="grid-auto-280" style={{ marginBottom: 16 }}>
-        {infraItems.map((item) => (
-          <div key={item.label} className="infra-item">
-            <p style={{
-              fontFamily: "var(--font-geist-mono)",
-              fontSize: "0.65rem",
-              color: "var(--green)",
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
-              marginBottom: 6,
-            }}>
-              {item.label}
-            </p>
-            <p style={{ fontSize: "0.9rem", color: "var(--fg)", fontWeight: 600, marginBottom: 4 }}>
-              {item.value}
-            </p>
-            <p style={{ fontSize: "0.8rem", color: "var(--fg-dim)", lineHeight: 1.55 }}>
-              {item.detail}
-            </p>
-          </div>
+        {infraItems.map((item, i) => (
+          <Reveal key={item.label} delay={i * 80}>
+            <div className="infra-item">
+              <p style={{
+                fontFamily: "var(--font-geist-mono)",
+                fontSize: "0.65rem",
+                color: "var(--green)",
+                letterSpacing: "0.12em",
+                textTransform: "uppercase",
+                marginBottom: 6,
+              }}>
+                {item.label}
+              </p>
+              <p style={{ fontSize: "0.9rem", color: "var(--fg)", fontWeight: 600, marginBottom: 4 }}>
+                {item.value}
+              </p>
+              <p style={{ fontSize: "0.8rem", color: "var(--fg-dim)", lineHeight: 1.55 }}>
+                {item.detail}
+              </p>
+            </div>
+          </Reveal>
         ))}
       </div>
 
@@ -96,25 +99,27 @@ export default function Infra() {
       </div>
 
       <div className="grid-auto-280">
-        {principles.map((p) => (
-          <div key={p.num} className="card" style={{ padding: "24px" }}>
-            <p style={{
-              fontFamily: "var(--font-geist-mono)",
-              fontSize: "1.4rem",
-              fontWeight: 700,
-              color: "var(--border-bright)",
-              marginBottom: 10,
-              letterSpacing: "-0.02em",
-            }}>
-              {p.num}
-            </p>
-            <p style={{ fontSize: "0.92rem", fontWeight: 600, color: "var(--fg)", marginBottom: 8 }}>
-              {p.title}
-            </p>
-            <p style={{ fontSize: "0.82rem", color: "var(--fg-dim)", lineHeight: 1.65 }}>
-              {p.desc}
-            </p>
-          </div>
+        {principles.map((p, i) => (
+          <Reveal key={p.num} delay={i * 80}>
+            <div className="card" style={{ padding: "24px" }}>
+              <p style={{
+                fontFamily: "var(--font-geist-mono)",
+                fontSize: "1.4rem",
+                fontWeight: 700,
+                color: "var(--border-bright)",
+                marginBottom: 10,
+                letterSpacing: "-0.02em",
+              }}>
+                {p.num}
+              </p>
+              <p style={{ fontSize: "0.92rem", fontWeight: 600, color: "var(--fg)", marginBottom: 8 }}>
+                {p.title}
+              </p>
+              <p style={{ fontSize: "0.82rem", color: "var(--fg-dim)", lineHeight: 1.65 }}>
+                {p.desc}
+              </p>
+            </div>
+          </Reveal>
         ))}
       </div>
 

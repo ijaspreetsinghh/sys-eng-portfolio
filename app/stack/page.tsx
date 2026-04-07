@@ -1,12 +1,28 @@
+import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ContactSection from "@/components/ContactSection";
+import Reveal from "@/components/Reveal";
 import { infraItems, skills, stackSections } from "@/lib/data";
 
-export const metadata = {
-  title: "Stack — Jaspreet Singh",
+export const metadata: Metadata = {
+  title: "Stack",
   description:
     "Full stack of tools, infrastructure, AI engineering, monitoring, CMS, and server-side patterns I use to ship production systems faster than traditional methods.",
+  alternates: { canonical: "/stack" },
+  openGraph: {
+    type: "website",
+    title: "Stack | Jaspreet Singh",
+    description:
+      "Full stack of tools, infrastructure, AI engineering, monitoring, CMS, and server-side patterns I use to ship production systems.",
+    url: "/stack",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Stack | Jaspreet Singh",
+    description:
+      "Full stack of tools, infrastructure, AI engineering, monitoring, CMS, and server-side patterns I use to ship production systems.",
+  },
 };
 
 function SectionCard({ icon, title, desc }: { icon: string; title: string; desc: string }) {
@@ -51,25 +67,29 @@ export default function StackPage() {
           ~/stack
         </p>
 
-        <h1 style={{
-          fontSize: "clamp(1.4rem, 3vw, 2rem)",
-          fontWeight: 700,
-          color: "var(--fg)",
-          letterSpacing: "-0.02em",
-          marginBottom: 12,
-        }}>
-          Tools, Infrastructure &amp; AI
-        </h1>
-        <p style={{
-          fontSize: "0.85rem",
-          color: "var(--fg-dim)",
-          maxWidth: 560,
-          lineHeight: 1.7,
-          marginBottom: 64,
-        }}>
-          Everything I use to design, build, ship, and maintain production systems.
-          AI-accelerated across the full cycle — from architecture to deployment to monitoring.
-        </p>
+        <Reveal>
+          <div>
+            <h1 style={{
+              fontSize: "clamp(1.4rem, 3vw, 2rem)",
+              fontWeight: 700,
+              color: "var(--fg)",
+              letterSpacing: "-0.02em",
+              marginBottom: 12,
+            }}>
+              Tools, Infrastructure &amp; AI
+            </h1>
+            <p style={{
+              fontSize: "0.85rem",
+              color: "var(--fg-dim)",
+              maxWidth: 560,
+              lineHeight: 1.7,
+              marginBottom: 64,
+            }}>
+              Everything I use to design, build, ship, and maintain production systems.
+              AI-accelerated across the full cycle — from architecture to deployment to monitoring.
+            </p>
+          </div>
+        </Reveal>
 
         {/* ── Skills grid ── */}
         <section style={{ marginBottom: 72 }}>

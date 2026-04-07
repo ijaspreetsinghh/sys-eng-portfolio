@@ -1,16 +1,38 @@
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { projects } from "@/lib/data";
+import { safeJsonLd, softwareApplicationSchema } from "@/lib/jsonld";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.id }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.id === slug);
-  return { title: project ? `${project.name} — dev.jaspreetsingh` : "Not Found" };
+  if (!project) {
+    return { title: "Project Not Found", robots: { index: false } };
+  }
+  return {
+    title: project.name,
+    description: project.desc,
+    alternates: { canonical: `/projects/${slug}` },
+    openGraph: {
+      type: "article",
+      title: `${project.name} | Jaspreet Singh`,
+      description: project.desc,
+      url: `/projects/${slug}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.name} | Jaspreet Singh`,
+      description: project.desc,
+    },
+  };
 }
 
 export default async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
@@ -24,6 +46,10 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
 
   return (
     <main style={{ background: "var(--bg)", minHeight: "100vh" }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(softwareApplicationSchema(SITE_URL, project)) }}
+      />
       <Nav />
 
       <article className="page-wrap-prose">

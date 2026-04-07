@@ -132,62 +132,66 @@ export default function Hero() {
       </div>
 
       {/* Status chips */}
-      <div className="fade-in-5" style={{
+      <div style={{
         marginTop: 48,
         display: "flex",
         gap: 10,
         flexWrap: "wrap",
         alignItems: "center",
       }}>
-        {/* Pulsing availability alert */}
-        <span style={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: 8,
-          fontFamily: "var(--font-geist-mono)",
-          fontSize: "0.72rem",
-          color: "var(--fg)",
-          background: "rgba(0,255,136,0.07)",
-          border: "1px solid rgba(0,255,136,0.25)",
-          padding: "5px 12px",
-          borderRadius: 20,
-          letterSpacing: "0.02em",
-        }}>
-          <span className="pulse-dot" aria-hidden="true" />
-          available for high impact projects
-        </span>
+        <Reveal delay={0}>
+          <span style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 8,
+            fontFamily: "var(--font-geist-mono)",
+            fontSize: "0.72rem",
+            color: "var(--fg)",
+            background: "rgba(0,255,136,0.07)",
+            border: "1px solid rgba(0,255,136,0.25)",
+            padding: "5px 12px",
+            borderRadius: 20,
+            letterSpacing: "0.02em",
+          }}>
+            <span className="pulse-dot" aria-hidden="true" />
+            available for high impact projects
+          </span>
+        </Reveal>
 
-        {/* Location chip */}
-        <span style={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: 6,
-          fontFamily: "var(--font-geist-mono)",
-          fontSize: "0.72rem",
-          color: "var(--fg-dim)",
-          background: "rgba(255,255,255,0.04)",
-          border: "1px solid var(--border-bright)",
-          padding: "5px 12px",
-          borderRadius: 20,
-        }}>
-          📍 India
-        </span>
+        <Reveal delay={80}>
+          <span style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 6,
+            fontFamily: "var(--font-geist-mono)",
+            fontSize: "0.72rem",
+            color: "var(--fg-dim)",
+            background: "rgba(255,255,255,0.04)",
+            border: "1px solid var(--border-bright)",
+            padding: "5px 12px",
+            borderRadius: 20,
+          }}>
+            📍 India
+          </span>
+        </Reveal>
 
-        {/* Experience chip */}
-        <span style={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: 6,
-          fontFamily: "var(--font-geist-mono)",
-          fontSize: "0.72rem",
-          color: "var(--fg-dim)",
-          background: "rgba(255,255,255,0.04)",
-          border: "1px solid var(--border-bright)",
-          padding: "5px 12px",
-          borderRadius: 20,
-        }}>
-          ⚡ 6+ yrs
-        </span>
+        <Reveal delay={160}>
+          <span style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 6,
+            fontFamily: "var(--font-geist-mono)",
+            fontSize: "0.72rem",
+            color: "var(--fg-dim)",
+            background: "rgba(255,255,255,0.04)",
+            border: "1px solid var(--border-bright)",
+            padding: "5px 12px",
+            borderRadius: 20,
+          }}>
+            ⚡ 6+ yrs
+          </span>
+        </Reveal>
+      </div>
       </div>
     </section>
   );

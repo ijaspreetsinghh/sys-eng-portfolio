@@ -1,12 +1,28 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import Reveal from "@/components/Reveal";
 import { about, SOCIAL_LINKS } from "@/lib/data";
 
-export const metadata = {
-  title: "About — Jaspreet Singh",
+export const metadata: Metadata = {
+  title: "About",
   description:
     "Full-Stack Engineer with 6+ years building production-grade systems — Next.js, Flutter, Python, DevOps, AI. Based in Punjab, India.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    type: "website",
+    title: "About | Jaspreet Singh",
+    description:
+      "Full-Stack Engineer with 6+ years building production-grade systems — Next.js, Flutter, Python, DevOps, AI. Based in Punjab, India.",
+    url: "/about",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About | Jaspreet Singh",
+    description:
+      "Full-Stack Engineer with 6+ years building production-grade systems — Next.js, Flutter, Python, DevOps, AI. Based in Punjab, India.",
+  },
 };
 
 export default function AboutPage() {
@@ -48,7 +64,8 @@ export default function AboutPage() {
           </div>
 
           {/* Name + meta */}
-          <div style={{ paddingBottom: 32 }}>
+          <Reveal direction="left">
+            <div style={{ paddingBottom: 32 }}>
             <p style={{
               fontFamily: "var(--font-geist-mono)",
               fontSize: "0.68rem",
@@ -103,6 +120,7 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
+          </Reveal>
         </div>
       </div>
 

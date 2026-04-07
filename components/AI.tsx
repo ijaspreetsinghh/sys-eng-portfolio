@@ -1,3 +1,5 @@
+import Reveal from "@/components/Reveal";
+
 const aiGroups = [
   {
     icon: "⬡",
@@ -46,8 +48,9 @@ export default function AI() {
       </div>
 
       <div className="grid-auto-260">
-        {aiGroups.map((group) => (
-          <div key={group.title} className="card" style={{ padding: "20px 22px" }}>
+        {aiGroups.map((group, i) => (
+          <Reveal key={group.title} delay={i * 80}>
+            <div className="card" style={{ padding: "20px 22px" }}>
             {/* Card header */}
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
               <span style={{
@@ -78,6 +81,7 @@ export default function AI() {
               ))}
             </div>
           </div>
+          </Reveal>
         ))}
       </div>
     </section>

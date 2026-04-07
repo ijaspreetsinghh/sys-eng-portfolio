@@ -1,15 +1,43 @@
+import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ProjectList from "@/components/ProjectList";
 import ContactSection from "@/components/ContactSection";
+import Reveal from "@/components/Reveal";
+import { projects } from "@/lib/data";
+import { safeJsonLd, itemListSchema } from "@/lib/jsonld";
 
-export const metadata = {
-  title: "Projects — dev.jaspreetsingh",
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description:
+    "Production systems I've designed, built, and shipped — from ERP platforms to AI-powered applications. Each includes architecture decisions, deployment strategy, and real engineering challenges.",
+  alternates: { canonical: "/projects" },
+  openGraph: {
+    type: "website",
+    title: "Projects | Jaspreet Singh",
+    description:
+      "Production systems I've designed, built, and shipped — from ERP platforms to AI-powered applications.",
+    url: "/projects",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Projects | Jaspreet Singh",
+    description:
+      "Production systems I've designed, built, and shipped — from ERP platforms to AI-powered applications.",
+  },
 };
 
 export default function ProjectsPage() {
+  const jsonLd = safeJsonLd(itemListSchema(SITE_URL, projects));
+
   return (
     <main style={{ background: "var(--bg)", minHeight: "100vh" }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd }}
+      />
       <Nav />
 
       <div className="page-wrap">
@@ -32,21 +60,23 @@ export default function ProjectsPage() {
         </nav>
 
         {/* Header */}
-        <div style={{ marginBottom: 40 }}>
-          <h1 style={{
-            fontSize: "clamp(1.4rem, 3vw, 2rem)",
-            fontWeight: 700,
-            color: "var(--fg)",
-            letterSpacing: "-0.02em",
-            marginBottom: 10,
-          }}>
-            All Projects
-          </h1>
-          <p style={{ fontSize: "0.85rem", color: "var(--fg-dim)", maxWidth: 480, lineHeight: 1.6 }}>
-            Systems I&apos;ve designed, built, and shipped to production. Each includes
-            architecture decisions, deployment strategy, and real engineering challenges.
-          </p>
-        </div>
+        <Reveal>
+          <div style={{ marginBottom: 40 }}>
+            <h1 style={{
+              fontSize: "clamp(1.4rem, 3vw, 2rem)",
+              fontWeight: 700,
+              color: "var(--fg)",
+              letterSpacing: "-0.02em",
+              marginBottom: 10,
+            }}>
+              All Projects
+            </h1>
+            <p style={{ fontSize: "0.85rem", color: "var(--fg-dim)", maxWidth: 480, lineHeight: 1.6 }}>
+              Systems I&apos;ve designed, built, and shipped to production. Each includes
+              architecture decisions, deployment strategy, and real engineering challenges.
+            </p>
+          </div>
+        </Reveal>
 
         {/* Client component handles filters + list */}
         <ProjectList />
