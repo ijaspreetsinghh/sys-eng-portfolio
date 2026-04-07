@@ -4,30 +4,67 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import { about, SOCIAL_LINKS } from "@/lib/data";
+import { safeJsonLd, profilePageSchema, breadcrumbSchema } from "@/lib/jsonld";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About Jaspreet Singh — Hire a Full-Stack Engineer",
   description:
-    "Full-Stack Engineer with 6+ years building production-grade systems — Next.js, Flutter, Python, DevOps, AI. Based in Punjab, India.",
+    "Jaspreet Singh — full-stack systems engineer with 6+ years experience. Available for remote full-time roles and freelance projects. Expert in Next.js, Flutter, Python, DevOps, and AI integration. Based in Punjab, India.",
+  keywords: [
+    "hire full-stack developer",
+    "full-stack engineer available for hire",
+    "remote software engineer India",
+    "Next.js developer available",
+    "Flutter developer for hire",
+    "Jaspreet Singh",
+    "full-stack developer Punjab India",
+    "software engineer 6 years experience",
+  ],
   alternates: { canonical: "/about" },
   openGraph: {
-    type: "website",
-    title: "About | Jaspreet Singh",
+    type: "profile",
+    title: "About Jaspreet Singh — Hire a Full-Stack Engineer",
     description:
-      "Full-Stack Engineer with 6+ years building production-grade systems — Next.js, Flutter, Python, DevOps, AI. Based in Punjab, India.",
+      "Full-stack systems engineer with 6+ years experience. Available for remote roles. Expert in Next.js, Flutter, Python, DevOps, and AI integration.",
     url: "/about",
+    images: [
+      {
+        url: `${SITE_URL}/jaspreetsingh.jpeg`,
+        width: 800,
+        height: 800,
+        alt: "Jaspreet Singh — Full-Stack Systems Engineer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "About | Jaspreet Singh",
+    title: "About Jaspreet Singh — Hire a Full-Stack Engineer",
     description:
-      "Full-Stack Engineer with 6+ years building production-grade systems — Next.js, Flutter, Python, DevOps, AI. Based in Punjab, India.",
+      "Full-stack systems engineer with 6+ years experience. Available for remote roles. Expert in Next.js, Flutter, Python, DevOps, and AI integration.",
+    images: [`${SITE_URL}/jaspreetsingh.jpeg`],
   },
 };
 
 export default function AboutPage() {
   return (
     <main style={{ background: "var(--bg)", minHeight: "100vh" }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(profilePageSchema(SITE_URL)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLd(
+            breadcrumbSchema(SITE_URL, [
+              { name: "Home", path: "/" },
+              { name: "About", path: "/about" },
+            ])
+          ),
+        }}
+      />
       <Nav />
 
       {/* ── Profile hero — black bg ── */}

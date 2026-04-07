@@ -4,24 +4,41 @@ import Footer from "@/components/Footer";
 import ContactSection from "@/components/ContactSection";
 import Reveal from "@/components/Reveal";
 import { infraItems, skills, stackSections } from "@/lib/data";
+import { safeJsonLd, breadcrumbSchema } from "@/lib/jsonld";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
 
 export const metadata: Metadata = {
-  title: "Stack",
+  title: "Tech Stack — Next.js, Flutter, DevOps & AI",
   description:
-    "Full stack of tools, infrastructure, AI engineering, monitoring, CMS, and server-side patterns I use to ship production systems faster than traditional methods.",
+    "Full technical stack of Jaspreet Singh — Next.js, React, TypeScript, Flutter, Python, Node.js, PostgreSQL, Supabase, Docker, GitHub Actions, and AI integration. Available for hire.",
+  keywords: [
+    "Next.js developer stack",
+    "Flutter developer skills",
+    "full-stack developer tools",
+    "React TypeScript developer",
+    "DevOps engineer skills",
+    "AI integration developer",
+    "PostgreSQL Supabase developer",
+    "Node.js Python developer",
+    "GitHub Actions CI/CD",
+    "Jaspreet Singh tech stack",
+  ],
   alternates: { canonical: "/stack" },
   openGraph: {
     type: "website",
-    title: "Stack | Jaspreet Singh",
+    title: "Tech Stack — Next.js, Flutter, DevOps & AI | Jaspreet Singh",
     description:
-      "Full stack of tools, infrastructure, AI engineering, monitoring, CMS, and server-side patterns I use to ship production systems.",
+      "Full technical stack — Next.js, React, TypeScript, Flutter, Python, Node.js, PostgreSQL, Supabase, Docker, GitHub Actions, and AI integration.",
     url: "/stack",
+    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Jaspreet Singh Tech Stack" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Stack | Jaspreet Singh",
+    title: "Tech Stack — Next.js, Flutter, DevOps & AI | Jaspreet Singh",
     description:
-      "Full stack of tools, infrastructure, AI engineering, monitoring, CMS, and server-side patterns I use to ship production systems.",
+      "Full technical stack — Next.js, React, TypeScript, Flutter, Python, Node.js, PostgreSQL, Supabase, Docker, GitHub Actions, and AI integration.",
+    images: [`${SITE_URL}/jaspreetsingh.jpeg`],
   },
 };
 
@@ -55,6 +72,17 @@ function SectionCard({ icon, title, desc }: { icon: string; title: string; desc:
 export default function StackPage() {
   return (
     <main style={{ background: "var(--bg)", minHeight: "100vh" }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLd(
+            breadcrumbSchema(SITE_URL, [
+              { name: "Home", path: "/" },
+              { name: "Stack", path: "/stack" },
+            ])
+          ),
+        }}
+      />
       <Nav />
 
       <div className="page-wrap">

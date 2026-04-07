@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { projects } from "@/lib/data";
-import { safeJsonLd, softwareApplicationSchema } from "@/lib/jsonld";
+import { safeJsonLd, softwareApplicationSchema, breadcrumbSchema } from "@/lib/jsonld";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
 
@@ -18,19 +18,35 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return { title: "Project Not Found", robots: { index: false } };
   }
   return {
-    title: project.name,
-    description: project.desc,
+    title: `${project.name} — Case Study`,
+    description: `${project.desc} Built by Jaspreet Singh — full-stack systems engineer specializing in ${project.tags.slice(0, 3).join(", ")}.`,
+    keywords: [
+      ...project.tags,
+      "case study",
+      "full-stack project",
+      "Jaspreet Singh",
+      project.type,
+    ],
     alternates: { canonical: `/projects/${slug}` },
     openGraph: {
       type: "article",
       title: `${project.name} | Jaspreet Singh`,
       description: project.desc,
       url: `/projects/${slug}`,
+      images: [
+        {
+          url: `${SITE_URL}/jaspreetsingh.jpeg`,
+          width: 800,
+          height: 800,
+          alt: project.name,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: `${project.name} | Jaspreet Singh`,
       description: project.desc,
+      images: [`${SITE_URL}/jaspreetsingh.jpeg`],
     },
   };
 }
@@ -49,6 +65,18 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(softwareApplicationSchema(SITE_URL, project)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLd(
+            breadcrumbSchema(SITE_URL, [
+              { name: "Home", path: "/" },
+              { name: "Projects", path: "/projects" },
+              { name: project.name, path: `/projects/${project.id}` },
+            ])
+          ),
+        }}
       />
       <Nav />
 

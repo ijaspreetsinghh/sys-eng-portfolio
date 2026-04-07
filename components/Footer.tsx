@@ -1,5 +1,7 @@
 import { SOCIAL_LINKS } from "@/lib/data";
 
+const YEAR = new Date().getFullYear();
+
 const navLinks = [
   { label: "Home",     href: "/" },
   { label: "Projects", href: "/projects" },
@@ -115,7 +117,7 @@ export default function Footer() {
         gap: 8,
       }}>
         <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.68rem", color: "var(--muted)" }}>
-          © {new Date().getFullYear()} Jaspreet Singh · Built with Next.js
+          © {YEAR} Jaspreet Singh · Built with Next.js
         </span>
         <span style={{
           display: "inline-flex",

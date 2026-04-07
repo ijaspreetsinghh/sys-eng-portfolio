@@ -149,9 +149,6 @@ export default function ContactSection() {
         maxWidth: "var(--max-w)",
         margin: "0 auto",
         padding: "56px var(--px) 72px",
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr",
-        gap: "48px 80px",
         alignItems: "start",
       }}
         className="contact-grid"
@@ -245,7 +242,7 @@ export default function ContactSection() {
             flexDirection: "column",
             gap: 14,
           }}>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+            <div className="grid-2">
               <div>
                 <label style={labelStyle}>Name</label>
                 <input

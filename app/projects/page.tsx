@@ -5,39 +5,56 @@ import ProjectList from "@/components/ProjectList";
 import ContactSection from "@/components/ContactSection";
 import Reveal from "@/components/Reveal";
 import { projects } from "@/lib/data";
-import { safeJsonLd, itemListSchema } from "@/lib/jsonld";
+import { safeJsonLd, itemListSchema, breadcrumbSchema } from "@/lib/jsonld";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
 
 export const metadata: Metadata = {
-  title: "Projects",
+  title: "Projects — Full-Stack, AI & Mobile Apps",
   description:
-    "Production systems I've designed, built, and shipped — from ERP platforms to AI-powered applications. Each includes architecture decisions, deployment strategy, and real engineering challenges.",
+    "Production systems built by Jaspreet Singh — multi-tenant ERP, AI-powered SaaS, Flutter mobile apps, and Next.js web platforms. Real architecture decisions, deployment strategies, and engineering challenges.",
+  keywords: [
+    "full-stack developer portfolio",
+    "Next.js projects",
+    "Flutter app portfolio",
+    "AI SaaS projects",
+    "ERP development",
+    "React developer portfolio",
+    "TypeScript projects",
+    "production web apps",
+    "Jaspreet Singh projects",
+  ],
   alternates: { canonical: "/projects" },
   openGraph: {
     type: "website",
-    title: "Projects | Jaspreet Singh",
+    title: "Projects — Full-Stack, AI & Mobile Apps | Jaspreet Singh",
     description:
-      "Production systems I've designed, built, and shipped — from ERP platforms to AI-powered applications.",
+      "Production systems built by Jaspreet Singh — multi-tenant ERP, AI-powered SaaS, Flutter mobile apps, and Next.js web platforms.",
     url: "/projects",
+    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Jaspreet Singh Projects" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Projects | Jaspreet Singh",
+    title: "Projects — Full-Stack, AI & Mobile Apps | Jaspreet Singh",
     description:
-      "Production systems I've designed, built, and shipped — from ERP platforms to AI-powered applications.",
+      "Production systems built by Jaspreet Singh — multi-tenant ERP, AI-powered SaaS, Flutter mobile apps, and Next.js web platforms.",
+    images: [`${SITE_URL}/jaspreetsingh.jpeg`],
   },
 };
 
 export default function ProjectsPage() {
   const jsonLd = safeJsonLd(itemListSchema(SITE_URL, projects));
+  const breadcrumb = safeJsonLd(
+    breadcrumbSchema(SITE_URL, [
+      { name: "Home", path: "/" },
+      { name: "Projects", path: "/projects" },
+    ])
+  );
 
   return (
     <main style={{ background: "var(--bg)", minHeight: "100vh" }}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumb }} />
       <Nav />
 
       <div className="page-wrap">
