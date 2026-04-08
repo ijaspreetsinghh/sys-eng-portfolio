@@ -99,23 +99,19 @@ export default function Hero() {
     marginBottom: 28,
   }}
 >
-  Full-stack systems engineer specializing in{" "}
+  I&apos;ve shipped{" "}
   <strong style={{ color: "var(--fg)", fontWeight: 600 }}>
-    scalable architectures
-  </strong>
-  ,{" "}
-  <strong style={{ color: "var(--fg)", fontWeight: 600 }}>
-    CI/CD pipelines
-  </strong>
-  , and{" "}
-  <strong style={{ color: "var(--fg)", fontWeight: 600 }}>
-    AI integration
-  </strong>
-  . I design, deploy, and optimize{" "}
-  <strong style={{ color: "var(--fg)", fontWeight: 600 }}>
-    production-grade systems
+    12+ systems to production
   </strong>{" "}
-  — from ERP platforms to AI-driven applications.
+  — ERP platforms,{" "}
+  <strong style={{ color: "var(--fg)", fontWeight: 600 }}>
+    AI-powered SaaS
+  </strong>
+  , and Flutter apps across{" "}
+  <strong style={{ color: "var(--fg)", fontWeight: 600 }}>
+    iOS, Android, and web
+  </strong>
+  .
 </p>
 
       {/* Tags */}

@@ -20,7 +20,8 @@ export default function Mindset() {
             fill
             sizes="(max-width: 768px) 100vw, 420px"
             style={{ objectFit: "cover", objectPosition: "center" }}
-            priority={false}
+            priority
+            loading="eager"
           />
           {/* Overlay badge */}
           <div className="mindset-badge">

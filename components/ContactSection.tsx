@@ -213,8 +213,7 @@ function ContactInner() {
             fontSize: "0.84rem", color: "var(--fg-dim)",
             lineHeight: 1.75, marginBottom: 32, maxWidth: 360,
           }}>
-            Open to full-time remote roles, freelance projects, and interesting
-            collaborations. I&apos;ll get back within 24 hours.
+            Open to full-time remote roles globally. I&apos;ll respond within 24 hours.
           </p>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {[

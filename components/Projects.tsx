@@ -23,7 +23,7 @@ export default function Projects() {
 
       {/* Cards */}
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        {projects.slice(0, 3).map((p, i) => (
+        {projects.slice(0, 5).map((p, i) => (
           <Reveal key={p.id} delay={i * 80}>
             <a href={`/projects/${p.id}`} className="project-card">
             <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
