@@ -112,7 +112,7 @@ export const projects = [
       { text: "User (Browser)", highlight: true },
       { text: "  └─ Next.js App Router (UI + API routes)" },
       { text: "       ├─ OpenAI API → quiz generation" },
-      { text: "       ├─ PostgreSQL → user progress + scores" },
+      { text: "       ├─ Database → user progress + scores" },
       { text: "       └─ Leaderboard service → ranked results" },
     ],
     problem:
@@ -121,8 +121,8 @@ export const projects = [
       "An AI-powered platform that generates contextual quiz questions, adapts difficulty based on performance, and adds a gamified public leaderboard to drive engagement. Built for the UK market with future expansion to other countries in mind.",
     architecture:
       "Next.js App Router for the full-stack application. AI-generated quiz content via OpenAI API with prompt templates tuned for UK Highway Code accuracy. PostgreSQL for user progress, scores, and leaderboard data. Internationalisation-ready routing structure for future country expansion.",
-    deployment: "Vercel",
-    cicd: "GitHub Actions — automated build and deploy pipeline",
+    deployment: "Cloud infrastructure — details under NDA",
+    cicd: "Automated build and deploy pipeline",
     challenges:
       "Ensuring AI-generated questions are accurate and aligned with the official UK Highway Code. Built a review layer with confidence scoring and flagging for human review before questions go live.",
     learnings:

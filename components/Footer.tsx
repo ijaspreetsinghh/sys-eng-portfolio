@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import { SOCIAL_LINKS } from "@/lib/data";
 import Reveal from "@/components/Reveal";
+import CalButton from "@/components/CalButton";
 
 const YEAR = new Date().getFullYear();
 
@@ -152,8 +153,10 @@ export default function Footer() {
             <p style={{ fontSize: "0.8rem", color: "var(--fg-dim)", maxWidth: 240, lineHeight: 1.6, marginBottom: 16 }}>
               Building production-grade systems with a focus on reliability, performance, and clean architecture.
             </p>
+            {/* Schedule CTA */}
+            <CalButton />
             {/* Mini terminal — hidden on small screens */}
-            <div className="footer-terminal" style={{
+            {/* <div className="footer-terminal" style={{
               fontFamily: "var(--font-geist-mono)",
               fontSize: "0.65rem",
               color: "var(--fg-dim)",
@@ -163,16 +166,14 @@ export default function Footer() {
               padding: "10px 12px",
               lineHeight: 1.9,
               maxWidth: 220,
-            }}>
-              <p><span style={{ color: "var(--green)" }}>$</span> whoami</p>
-              <p style={{ color: "var(--fg)" }}>jaspreet@fullstack</p>
+            }}> 
               <p><span style={{ color: "var(--green)" }}>$</span> status</p>
               <p style={{ color: "#00cfff" }}>open_to_work=true</p>
               <p>
                 <span style={{ color: "var(--green)" }}>$</span>{" "}
                 <span className="cursor" aria-hidden="true" />
               </p>
-            </div>
+            </div> */}
           </div>
         </Reveal>
 

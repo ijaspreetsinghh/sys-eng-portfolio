@@ -369,8 +369,8 @@ hr.term {
 /* ── Footer grid ── */
 .footer-grid {
   display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: 24px 64px;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 24px 48px;
 }
 @media (max-width: 768px) {
   .footer-grid {
