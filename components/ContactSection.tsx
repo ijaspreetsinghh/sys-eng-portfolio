@@ -4,10 +4,9 @@ import { GoogleReCaptchaProvider, useGoogleReCaptcha } from "react-google-recapt
 import { SOCIAL_LINKS } from "@/lib/data";
 import Reveal from "@/components/Reveal";
 
-/* ── Aurora beam — fills as you scroll toward bottom of page ── */
+/* ── Aurora beam ── */
 function AuroraBeam() {
   const [progress, setProgress] = useState(0);
-
   useEffect(() => {
     const onScroll = () => {
       const scrollTop = window.scrollY;
@@ -47,7 +46,7 @@ function AuroraBeam() {
   );
 }
 
-/* ── Inner form — uses reCAPTCHA v3 hook ── */
+/* ── Contact form — uses reCAPTCHA v3 hook ── */
 type FormStatus = "idle" | "sending" | "success" | "error";
 
 function ContactForm() {
@@ -113,28 +112,22 @@ function ContactForm() {
 
   return (
     <form ref={formRef} onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-      {/* Terminal window */}
       <div>
-        {/* Header bar */}
+        {/* Terminal header */}
         <div style={{
           background: "#0d0d0d",
           border: "1px solid var(--border)",
           borderRadius: "8px 8px 0 0",
           padding: "8px 14px",
-          display: "flex",
-          alignItems: "center",
-          gap: 6,
+          display: "flex", alignItems: "center", gap: 6,
           borderBottom: "none",
         }}>
           {["#ff5f57", "#febc2e", "#28c840"].map((c) => (
             <span key={c} style={{ width: 10, height: 10, borderRadius: "50%", background: c, flexShrink: 0 }} />
           ))}
           <span style={{
-            fontFamily: "var(--font-geist-mono)",
-            fontSize: "0.65rem",
-            color: "var(--muted)",
-            marginLeft: 8,
-            letterSpacing: "0.04em",
+            fontFamily: "var(--font-geist-mono)", fontSize: "0.65rem",
+            color: "var(--muted)", marginLeft: 8, letterSpacing: "0.04em",
           }}>
             new-message.md
           </span>
@@ -146,55 +139,42 @@ function ContactForm() {
           border: "1px solid var(--border)",
           borderRadius: "0 0 8px 8px",
           padding: "20px",
-          display: "flex",
-          flexDirection: "column",
-          gap: 14,
+          display: "flex", flexDirection: "column", gap: 14,
           overflow: "hidden",
         }} className="form-body">
           <div className="grid-2">
             <div>
               <label style={labelStyle}>Name</label>
-              <input
-                required name="name" type="text" placeholder="your name"
-                style={inputStyle}
+              <input required name="name" type="text" placeholder="your name" style={inputStyle}
                 onFocus={(e) => (e.target.style.borderColor = "rgba(0,255,136,0.35)")}
-                onBlur={(e) => (e.target.style.borderColor = "var(--border-bright)")}
-              />
+                onBlur={(e) => (e.target.style.borderColor = "var(--border-bright)")} />
             </div>
             <div>
               <label style={labelStyle}>Email</label>
-              <input
-                required name="email" type="email" placeholder="you@company.com"
-                style={inputStyle}
+              <input required name="email" type="email" placeholder="you@company.com" style={inputStyle}
                 onFocus={(e) => (e.target.style.borderColor = "rgba(0,255,136,0.35)")}
-                onBlur={(e) => (e.target.style.borderColor = "var(--border-bright)")}
-              />
+                onBlur={(e) => (e.target.style.borderColor = "var(--border-bright)")} />
             </div>
           </div>
 
           <div>
             <label style={labelStyle}>Message</label>
-            <textarea
-              required name="message" rows={5} placeholder="tell me about your project..."
+            <textarea required name="message" rows={5} placeholder="tell me about your project..."
               style={{ ...inputStyle, resize: "vertical", lineHeight: 1.65 }}
               onFocus={(e) => (e.target.style.borderColor = "rgba(0,255,136,0.35)")}
-              onBlur={(e) => (e.target.style.borderColor = "var(--border-bright)")}
-            />
+              onBlur={(e) => (e.target.style.borderColor = "var(--border-bright)")} />
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
-            <button
-              type="submit"
+            <button type="submit"
               disabled={status === "sending" || status === "success"}
               className="btn-primary"
-              style={{ opacity: status === "success" ? 0.7 : 1 }}
-            >
+              style={{ opacity: status === "success" ? 0.7 : 1 }}>
               {status === "sending" ? "sending…" : status === "success" ? "✓ sent" : "send message →"}
             </button>
             {statusMsg && (
               <span style={{
-                fontFamily: "var(--font-geist-mono)",
-                fontSize: "0.7rem",
+                fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem",
                 color: status === "success" ? "var(--green)" : "#ff6b6b",
               }}>
                 {statusMsg}
@@ -207,82 +187,92 @@ function ContactForm() {
   );
 }
 
-/* ── Section wrapper — provides reCAPTCHA context ── */
+/* ── Inner grid — left copy + right form ── */
+function ContactInner() {
+  return (
+    <div style={{
+      maxWidth: "var(--max-w)",
+      margin: "0 auto",
+      padding: "56px var(--px) 72px",
+      alignItems: "start",
+    }} className="contact-grid">
+
+      {/* Left — copy */}
+      <Reveal direction="left">
+        <div>
+          <p className="section-label" style={{ marginBottom: 16 }}>Get in touch</p>
+          <h2 style={{
+            fontSize: "clamp(1.3rem, 2.2vw, 1.75rem)", fontWeight: 700,
+            color: "var(--fg)", letterSpacing: "-0.02em",
+            lineHeight: 1.25, marginBottom: 14,
+          }}>
+            Have a project in mind?{" "}
+            <span style={{ color: "var(--green)" }}>Let&apos;s talk.</span>
+          </h2>
+          <p style={{
+            fontSize: "0.84rem", color: "var(--fg-dim)",
+            lineHeight: 1.75, marginBottom: 32, maxWidth: 360,
+          }}>
+            Open to full-time remote roles, freelance projects, and interesting
+            collaborations. I&apos;ll get back within 24 hours.
+          </p>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            {[
+              { label: "email",    href: `mailto:${SOCIAL_LINKS.email}`,  value: SOCIAL_LINKS.email },
+              { label: "linkedin", href: SOCIAL_LINKS.linkedin,            value: "linkedin.com/in/ijaspreetsinghh" },
+              { label: "github",   href: SOCIAL_LINKS.github,              value: "github.com/ijaspreetsinghh" },
+            ].map((l) => (
+              <div key={l.label} style={{
+                fontFamily: "var(--font-geist-mono)", fontSize: "0.75rem",
+                display: "flex", gap: 14,
+              }}>
+                <span style={{ color: "var(--muted)", minWidth: 60 }}>{l.label}</span>
+                <a href={l.href}
+                  target={l.href.startsWith("http") ? "_blank" : undefined}
+                  rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  className="nav-link">
+                  {l.value}
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Reveal>
+
+      {/* Right — form */}
+      <Reveal direction="right" delay={100}>
+        <ContactForm />
+      </Reveal>
+    </div>
+  );
+}
+
+/* ── Section wrapper — reCAPTCHA loads lazily when section enters viewport ── */
 export default function ContactSection() {
-  const inputStyle: React.CSSProperties = { width: "100%" };
-  void inputStyle;
+  const [mounted, setMounted] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) { setMounted(true); return; }
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { setMounted(true); observer.disconnect(); } },
+      { rootMargin: "200px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section id="contact" style={{ background: "var(--bg)" }}>
+    <section ref={sectionRef} id="contact" style={{ background: "var(--bg)" }}>
       <AuroraBeam />
-
-      <GoogleReCaptchaProvider reCaptchaKey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!}>
-        <div style={{
-          maxWidth: "var(--max-w)",
-          margin: "0 auto",
-          padding: "56px var(--px) 72px",
-          alignItems: "start",
-        }} className="contact-grid">
-
-          {/* Left — copy */}
-          <Reveal direction="left">
-          <div>
-            <p className="section-label" style={{ marginBottom: 16 }}>Get in touch</p>
-            <h2 style={{
-              fontSize: "clamp(1.3rem, 2.2vw, 1.75rem)",
-              fontWeight: 700,
-              color: "var(--fg)",
-              letterSpacing: "-0.02em",
-              lineHeight: 1.25,
-              marginBottom: 14,
-            }}>
-              Have a project in mind?{" "}
-              <span style={{ color: "var(--green)" }}>Let&apos;s talk.</span>
-            </h2>
-            <p style={{
-              fontSize: "0.84rem",
-              color: "var(--fg-dim)",
-              lineHeight: 1.75,
-              marginBottom: 32,
-              maxWidth: 360,
-            }}>
-              Open to full-time remote roles, freelance projects, and interesting
-              collaborations. I&apos;ll get back within 24 hours.
-            </p>
-
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              {[
-                { label: "email",    href: `mailto:${SOCIAL_LINKS.email}`,  value: SOCIAL_LINKS.email },
-                { label: "linkedin", href: SOCIAL_LINKS.linkedin,            value: "linkedin.com/in/ijaspreetsinghh" },
-                { label: "github",   href: SOCIAL_LINKS.github,              value: "github.com/ijaspreetsinghh" },
-              ].map((l) => (
-                <div key={l.label} style={{
-                  fontFamily: "var(--font-geist-mono)",
-                  fontSize: "0.75rem",
-                  display: "flex",
-                  gap: 14,
-                }}>
-                  <span style={{ color: "var(--muted)", minWidth: 60 }}>{l.label}</span>
-                  <a
-                    href={l.href}
-                    target={l.href.startsWith("http") ? "_blank" : undefined}
-                    rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="nav-link"
-                  >
-                    {l.value}
-                  </a>
-                </div>
-              ))}
-            </div>
-          </div>
-          </Reveal>
-
-          {/* Right — form */}
-          <Reveal direction="right" delay={100}>
-          <ContactForm />
-          </Reveal>
-        </div>
-      </GoogleReCaptchaProvider>
+      {mounted ? (
+        <GoogleReCaptchaProvider reCaptchaKey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!}>
+          <ContactInner />
+        </GoogleReCaptchaProvider>
+      ) : (
+        <ContactInner />
+      )}
     </section>
   );
 }

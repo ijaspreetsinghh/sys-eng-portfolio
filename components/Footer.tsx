@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import { SOCIAL_LINKS } from "@/lib/data";
 import Reveal from "@/components/Reveal";
-import CalButton from "@/components/CalButton";
+
+const CalButton = dynamic(() => import("@/components/CalButton"), { ssr: false });
 
 const YEAR = new Date().getFullYear();
 
@@ -248,71 +250,58 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar — full width border, content constrained */}
-      <Reveal direction="up" delay={240}>
+      <div style={{
+        borderTop: "1px solid var(--border)",
+        position: "relative",
+        zIndex: 1,
+      }}>
         <div style={{
-          borderTop: "1px solid var(--border)",
-          position: "relative",
-          zIndex: 1,
+          maxWidth: "var(--max-w)",
+          margin: "0 auto",
+          padding: "14px var(--px)",
+          display: "flex",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: 8,
         }}>
-          <div style={{
-            maxWidth: "var(--max-w)",
-            margin: "0 auto",
-            padding: "14px var(--px)",
-            display: "flex",
-            justifyContent: "space-between",
-            flexWrap: "wrap",
+          <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.68rem", color: "var(--muted)" }}>
+            © {YEAR} Jaspreet Singh
+          </span>
+          <span style={{
+            display: "inline-flex",
+            alignItems: "center",
             gap: 8,
+            fontFamily: "var(--font-geist-mono)",
+            fontSize: "0.72rem",
+            color: "var(--fg)",
+            background: "rgba(0,255,136,0.07)",
+            border: "1px solid rgba(0,255,136,0.25)",
+            padding: "5px 12px",
+            borderRadius: 20,
+            letterSpacing: "0.02em",
           }}>
-            <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.68rem", color: "var(--muted)" }}>
-              © {YEAR} Jaspreet Singh · Built with <span style={{ color: "#e25555" }}>♥</span>
-            </span>
-            <span style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              fontFamily: "var(--font-geist-mono)",
-              fontSize: "0.72rem",
-              color: "var(--fg)",
-              background: "rgba(0,255,136,0.07)",
-              border: "1px solid rgba(0,255,136,0.25)",
-              padding: "5px 12px",
-              borderRadius: 20,
-              letterSpacing: "0.02em",
-            }}>
-              <span className="pulse-dot" aria-hidden="true" />
-              available for high impact projects
-            </span>
-          </div>
+            <span className="pulse-dot" aria-hidden="true" />
+            available for high impact projects
+          </span>
         </div>
-      </Reveal>
+      </div>
 
-      {/* Large display word — decorative, fills full width */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: "relative",
-          zIndex: 1,
-          userSelect: "none",
-          marginTop: 8,
-          overflow: "hidden",
-        }}
-      >
-        <Reveal direction="left">
-        <p style={{
-          fontFamily: "var(--font-geist-mono), monospace",
-          fontSize: "14.2vw",
-          fontWeight: 800,
-          color: "transparent",
-          WebkitTextStroke: "1px rgba(0,255,136,0.35)",
-          letterSpacing: "-0.03em",
-          whiteSpace: "nowrap",
-          margin: 0,
-          lineHeight: 0.9,
-          paddingLeft: "var(--px)",
+      {/* heartbeat footer sign-off */}
+      <div style={{
+        position: "relative",
+        zIndex: 1,
+        textAlign: "center",
+        paddingBottom: 24,
+        paddingTop: 4,
+      }}>
+        <span style={{
+          fontFamily: "var(--font-geist-mono)",
+          fontSize: "0.7rem",
+          color: "var(--muted)",
+          letterSpacing: "0.1em",
         }}>
-          let&apos;s build.
-        </p>
-        </Reveal>
+          made with <span className="heart" aria-label="love">♥</span>&nbsp;&amp; too much coffee
+        </span>
       </div>
     </footer>
   );
