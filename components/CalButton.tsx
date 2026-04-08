@@ -9,7 +9,11 @@ export default function CalButton() {
       cal("ui", {
         cssVarsPerTheme: {
           light: { "cal-brand": "#fefeff" },
-          dark:  { "cal-brand": "#00ff88" },
+          dark:  {
+            "cal-brand": "#00ff88",
+            "cal-brand-text": "#000000",
+            "cal-brand-emphasis": "#00cc6a",
+          },
         },
         hideEventTypeDetails: false,
         layout: "month_view",
