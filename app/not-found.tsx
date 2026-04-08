@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -27,6 +27,92 @@ function useGlitch(text: string, active: boolean) {
     return () => clearInterval(id);
   }, [active, text]);
   return output;
+}
+
+/* ── Binary rain canvas ── */
+function BinaryRain() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const FONT_SIZE = 13;
+    const CHARS = "01";
+
+    let W = window.innerWidth;
+    let H = window.innerHeight;
+    canvas.width = W;
+    canvas.height = H;
+
+    let cols = Math.floor(W / FONT_SIZE);
+    let drops: number[] = Array.from({ length: cols }, () => Math.random() * -50);
+
+    const onResize = () => {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W;
+      canvas.height = H;
+      cols = Math.floor(W / FONT_SIZE);
+      drops = Array.from({ length: cols }, () => Math.random() * -50);
+    };
+    window.addEventListener("resize", onResize);
+
+    let raf: number;
+    const draw = () => {
+      // Fade trail — slower fade = longer trails
+      ctx.fillStyle = "rgba(0,0,0,0.03)";
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.font = `${FONT_SIZE}px monospace`;
+
+      for (let i = 0; i < drops.length; i++) {
+        const ch = CHARS[Math.floor(Math.random() * CHARS.length)];
+        const x = i * FONT_SIZE;
+        const y = drops[i] * FONT_SIZE;
+
+        // Head char — bright
+        ctx.fillStyle = "rgba(0,255,136,0.9)";
+        ctx.fillText(ch, x, y);
+
+        // Trail chars — dim (drawn by fade)
+        ctx.fillStyle = "rgba(0,180,80,0.35)";
+        ctx.fillText(ch, x, y - FONT_SIZE);
+
+        // Reset column randomly
+        if (y > H && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i] += 0.18;
+      }
+
+      raf = requestAnimationFrame(draw);
+    };
+
+    draw();
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      style={{
+        position: "fixed",
+        inset: 0,
+        width: "100%",
+        height: "100%",
+        pointerEvents: "none",
+        opacity: 0.11 ,
+        zIndex: 0,
+      }}
+    />
+  );
 }
 
 const SUGGESTIONS = [
@@ -94,12 +180,8 @@ export default function NotFound() {
           .nf-grid { grid-template-columns: repeat(2, 1fr) !important; }
         }
       `}</style>
-      {/* scanline overlay */}
-      <div aria-hidden style={{
-        position: "fixed", inset: 0, pointerEvents: "none",
-        background: "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px)",
-        zIndex: 0,
-      }} />
+      {/* Binary rain background */}
+      <BinaryRain />
 
       {/* ambient glow */}
       <div aria-hidden style={{
@@ -108,6 +190,7 @@ export default function NotFound() {
         width: 480, height: 480,
         background: "radial-gradient(circle, rgba(0,255,136,0.06) 0%, transparent 70%)",
         pointerEvents: "none",
+        zIndex: 0,
       }} />
 
       <div className="nf-inner" style={{ position: "relative", zIndex: 1, textAlign: "center" }}>
