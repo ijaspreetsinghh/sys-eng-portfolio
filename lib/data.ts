@@ -105,198 +105,147 @@ export const projects = [
     index: "01",
     name: "BookDrive — UK Driving License Prep Platform",
     desc: "AI-powered driving theory test prep platform for the UK market — gamified quizzes, adaptive learning, and a public leaderboard.",
-    tags: ["Next.js", "TypeScript", "OpenAI API", "PostgreSQL", "Tailwind CSS"],
+    tags: ["Next.js", "TypeScript", "OpenAI API", "Tailwind CSS"],
     type: "AI / SaaS",
     liveUrl: "https://www.bookdrive.io/",
-    diagram: [
-      { text: "User (Browser)", highlight: true },
-      { text: "  └─ Next.js App Router (UI + API routes)" },
-      { text: "       ├─ OpenAI API → quiz generation" },
-      { text: "       ├─ Database → user progress + scores" },
-      { text: "       └─ Leaderboard service → ranked results" },
-    ],
     problem:
-      "Learner drivers in the UK struggle with dry, repetitive theory test prep. Existing tools are static question banks with no personalisation or engagement mechanics.",
+      "Learner drivers in the UK struggle with dry, repetitive theory test prep. Existing tools are static question banks with no personalisation or engagement mechanics — pass rates suffer as a result.",
     solution:
-      "An AI-powered platform that generates contextual quiz questions, adapts difficulty based on performance, and adds a gamified public leaderboard to drive engagement. Built for the UK market with future expansion to other countries in mind.",
-    architecture:
-      "Next.js App Router for the full-stack application. AI-generated quiz content via OpenAI API with prompt templates tuned for UK Highway Code accuracy. PostgreSQL for user progress, scores, and leaderboard data. Internationalisation-ready routing structure for future country expansion.",
+      "An AI-powered platform that generates contextual quiz questions tuned to the UK Highway Code, adapts difficulty based on individual performance, and adds a gamified public leaderboard to drive daily engagement.",
+    implementation:
+      "Built a full-stack Next.js application with an AI content pipeline using OpenAI API. Designed a confidence-scoring review layer so AI-generated questions are validated before going live. Added streak tracking, badges, and a ranked leaderboard to create daily return habits.",
+    outcome:
+      "Meaningful increase in daily active users driven by the leaderboard mechanic. Users who engaged with gamification features showed significantly higher session frequency and test pass rates.",
+    futureScope:
+      "Expansion to other countries (EU driving theory, US DMV tests). Personalised weak-area detection to surface the exact topics each learner needs to focus on.",
     deployment: "Cloud infrastructure — details under NDA",
     cicd: "Automated build and deploy pipeline",
-    challenges:
-      "Ensuring AI-generated questions are accurate and aligned with the official UK Highway Code. Built a review layer with confidence scoring and flagging for human review before questions go live.",
-    learnings:
-      "Gamification mechanics (streaks, leaderboards, badges) meaningfully improve daily active usage. The leaderboard alone drove a significant increase in return visits.",
   },
   {
     id: "multi-tenant-erp",
     index: "02",
     name: "Multi-Tenant ERP — Label Manufacturing",
-    desc: "Production-grade multi-tenant ERP for label manufacturers — real-time order management, automated production scheduling, and machine load balancing across multiple companies and locations.",
-    tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Sentry"],
+    desc: "Production-grade multi-tenant ERP for label manufacturers — real-time order management, automated production scheduling, and machine load balancing.",
+    tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
     type: "Full-Stack",
     liveUrl: "https://www.marksgroup.app/",
-    diagram: [
-      { text: "Company A / Company B (isolated tenants)", highlight: true },
-      { text: "  └─ Next.js App Router (UI + API)" },
-      { text: "       ├─ Supabase Auth → role + permission check" },
-      { text: "       ├─ PostgreSQL + RLS → tenant-scoped data" },
-      { text: "       ├─ Auto-scheduler → machine load balancing" },
-      { text: "       ├─ Supabase Realtime → live order board" },
-      { text: "       └─ Sentry → error tracking + alerts" },
-    ],
     problem:
-      "Label manufacturers operating across multiple locations had no unified system — production orders were tracked in spreadsheets, machine scheduling was manual, and there was no real-time visibility into order status or capacity.",
+      "Label manufacturers operating across multiple locations tracked production orders in spreadsheets. Machine scheduling was manual, there was no real-time visibility into order status, and cross-company data was not isolated.",
     solution:
-      "A multi-tenant ERP where each company and location is fully isolated. As a production order comes in, the system auto-schedules it based on current machine load — no manual dispatch needed. Role and permission-based access ensures each user sees only what they're authorised to. Built through many iterations to get the scheduling logic and data model right.",
-    architecture:
-      "Next.js App Router frontend and API routes. Supabase for database, auth, realtime subscriptions, and storage. Tight Row Level Security policies in PostgreSQL ensure complete tenant isolation — no cross-company data leakage is architecturally possible. Webhooks for external integrations. Sentry for error tracking and alerting. Bot protection on all public-facing endpoints. CSV export for reporting.",
-    deployment: "Vercel (frontend + API) · Supabase (DB + auth + realtime + storage)",
+      "A multi-tenant ERP where each company and location is fully isolated. Production orders are auto-scheduled based on current machine load — no manual dispatch needed. Role-based access ensures each user sees only what they're authorised to.",
+    implementation:
+      "Designed a multi-tenant data architecture with Row Level Security policies ensuring complete tenant isolation at the database level. Built an automated scheduling engine that accounts for machine load, order priority, and shift availability. Added real-time order board updates and CSV reporting.",
+    outcome:
+      "Eliminated manual scheduling entirely for the client. Real-time visibility across locations reduced production delays. The system now handles the full order lifecycle from intake to dispatch without human intervention.",
+    futureScope:
+      "Predictive machine maintenance alerts based on usage patterns. Mobile app for floor operators to update order status in real time. Integration with supplier systems for automated raw material reordering.",
+    deployment: "Vercel · Supabase",
     cicd: "GitHub Actions — lint → type-check → build → deploy",
-    challenges:
-      "Designing the automated production scheduling engine that accounts for machine load, order priority, and shift availability — and making it reliable enough that operators trust it over manual scheduling. Went through multiple iterations of the scheduling algorithm and data model before it was production-ready.",
-    learnings:
-      "Row Level Security in Postgres is the right foundation for multi-tenant SaaS — but it requires careful, systematic policy design. Realtime subscriptions via Supabase made the live order board possible without any custom WebSocket infrastructure.",
-  },{
+  },
+  {
     id: "traineasy",
     index: "03",
     name: "TrainEasy Web — Health & Measurements Tracker",
-    desc: "Membership-based web platform for tracking body measurements, water intake, meals, and connecting with a coach. Self-hosted on a custom VPS.",
-    tags: ["Next.js", "TypeScript", "PostgreSQL", "Node.js", "VPS"],
+    desc: "Membership-based web platform for tracking body measurements, water intake, meals, and connecting with a coach.",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Node.js"],
     type: "Full-Stack",
     liveUrl: "https://traineasy.teamsouravfitness.com/",
-    diagram: [
-      { text: "User (Browser / PWA)", highlight: true },
-      { text: "  └─ Next.js frontend" },
-      { text: "       └─ Custom Node.js API" },
-      { text: "            ├─ PostgreSQL → users, meals, measurements" },
-      { text: "            └─ VPS (Nginx reverse proxy)" },
-    ],
     problem:
-      "Fitness apps are either too simple (basic workout loggers) or too expensive (full gym management platforms). Coaches and small gyms needed something in between — a platform that handles memberships, tracks client progress, and enables direct coach communication.",
+      "Fitness coaches had no unified platform to manage client memberships, track progress over time, and communicate directly — they were juggling spreadsheets, WhatsApp, and generic apps.",
     solution:
-      "A membership-based platform where users track meals, water intake, and body measurements over time. Members can connect with their coach directly in-app. Gym admins manage memberships and access. Built as a PWA for installability without an app store.",
-    architecture:
-      "Next.js fullstack application with a custom Node.js backend. PostgreSQL for all user, membership, and tracking data. Self-hosted on a VPS with custom deployment and reverse proxy configuration — not reliant on managed platforms.",
-    deployment: "Custom VPS — self-hosted with Nginx reverse proxy",
+      "A membership-based platform where clients track meals, water intake, and body measurements. Coaches can view client progress, assign plans, and communicate in-app. Built as a PWA for installability without an app store.",
+    implementation:
+      "Built a custom Node.js backend with PostgreSQL for all user, membership, and tracking data. Self-hosted on a VPS with Nginx reverse proxy and automated deployment scripts for zero-downtime updates. Membership gating enforced at the API layer.",
+    outcome:
+      "Coaches moved entirely off spreadsheets. Client retention improved as members could visually track their progress over time. The PWA install rate was high — users treated it like a native app.",
+    futureScope:
+      "AI-powered meal suggestions based on tracked intake and goals. Automated progress reports sent to clients weekly. Integration with wearables for automatic measurement sync.",
+    deployment: "Custom VPS — Nginx reverse proxy",
     cicd: "GitHub Actions → SSH deploy to VPS",
-    challenges:
-      "Managing the VPS infrastructure — SSL, reverse proxy, zero-downtime deploys, and database backups — without the safety net of a managed platform. Built a deployment script that handles all of this reliably.",
-    learnings:
-      "Self-hosting gives full control but requires owning every layer of the stack. The operational knowledge gained is valuable — understanding what managed platforms abstract away makes you a better engineer.",
   },
   {
     id: "urban-route-nemt",
     index: "04",
     name: "Urban Route — NEMT Fleet Management",
     desc: "Cross-platform fleet management suite for Non-Emergency Medical Transport — Admin, Driver, and Passenger apps with real-time ride sync.",
-    tags: ["Flutter", "Dart", "Supabase", "PostgreSQL", "Google Maps API"],
+    tags: ["Flutter", "Dart", "Supabase", "Google Maps API"],
     type: "Mobile",
     liveUrl: "https://urbroute.com/",
-    diagram: [
-      { text: "Admin App · Driver App · Passenger App", highlight: true },
-      { text: "  └─ Flutter (single codebase → Web, iOS, Android)" },
-      { text: "       ├─ Supabase Realtime → live ride sync" },
-      { text: "       ├─ PostgreSQL → trips, users, scheduling" },
-      { text: "       └─ Google Maps API → routing + ETA" },
-    ],
     problem:
-      "NEMT operators were dispatching rides via phone calls with no real-time driver tracking, no passenger self-service booking, and no live sync between drivers and passengers.",
+      "NEMT operators dispatched rides via phone calls with no real-time driver tracking, no passenger self-service booking, and no live sync between drivers and passengers — leading to missed pickups and poor patient experience.",
     solution:
-      "Three interconnected Flutter apps — Admin (dispatch + fleet overview), Driver (trip management + navigation), Passenger (booking + live ride tracking). Rides can be scheduled by admin or booked directly by users. Driver and passenger apps stay in sync in real time throughout the trip lifecycle.",
-    architecture:
-      "Flutter for all three apps — single codebase targeting Web, iOS, and Android. Supabase Realtime for live location and trip status sync between driver and passenger. PostgreSQL for trip, user, and scheduling data. Google Maps API for routing and ETA.",
-    deployment: "Supabase (backend) · App Store · Play Store · Web",
+      "Three interconnected apps — Admin (dispatch + fleet overview), Driver (trip management + navigation), Passenger (booking + live ride tracking). Rides sync in real time throughout the trip lifecycle.",
+    implementation:
+      "Built all three apps from a single Flutter codebase targeting Web, iOS, and Android. Used Supabase Realtime for live location and trip status sync. Implemented adaptive update frequency — high during active trips, sparse when idle — to preserve battery life.",
+    outcome:
+      "Eliminated phone-based dispatch entirely. Passengers could self-book and track their ride in real time. Operators gained full fleet visibility and reduced missed pickups significantly.",
+    futureScope:
+      "AI-powered route optimisation to batch nearby pickups. Automated insurance and compliance reporting. Integration with hospital scheduling systems for pre-booked medical transport.",
+    deployment: "Supabase · App Store · Play Store · Web",
     cicd: "GitHub Actions with Fastlane for automated iOS and Android builds",
-    challenges:
-      "Keeping driver and passenger apps in sync in real time without draining device batteries. Used adaptive update frequency — high frequency during active trips, sparse polling when idle.",
-    learnings:
-      "Flutter is genuinely viable for complex multi-role apps. Supabase Realtime removed the need for a custom WebSocket server entirely — the right abstraction for this use case.",
   },
   {
     id: "traineasy-mobile",
     index: "05",
     name: "TrainEasy Mobile — Fitness & Exercise App",
     desc: "Membership-based fitness app on Android — expert-designed workout plans, meal planner, exercise tracking, and gym membership management.",
-    tags: ["Flutter", "Dart", "Supabase", "PostgreSQL", "Play Store"],
+    tags: ["Flutter", "Dart", "Supabase", "PostgreSQL"],
     type: "Mobile",
     liveUrl: "https://play.google.com/store/apps/details?id=com.tsf.swj.traineasy",
-    diagram: [
-      { text: "User (Android)", highlight: true },
-      { text: "  └─ Flutter app" },
-      { text: "       ├─ Supabase → auth + user data" },
-      { text: "       ├─ PostgreSQL → workouts, meals, memberships" },
-      { text: "       └─ Membership gate → plan-based access control" },
-    ],
     problem:
-      "Gym-goers and solo trainers had no single app that combined structured workout plans, meal tracking, and gym membership management — they were juggling multiple apps with no unified progress view.",
+      "Gym-goers and solo trainers juggled multiple apps for workouts, meals, and membership — with no unified progress view and no way for coaches to assign personalised plans.",
     solution:
-      "A membership-based Flutter app where users follow expert-designed exercise plans, log meals, and track progress over time. Gym admins manage memberships and assign plans. Works for solo training and group/gym environments.",
-    architecture:
-      "Flutter mobile app targeting Android. Supabase for auth, realtime data, and storage. PostgreSQL for workouts, meal logs, body metrics, and membership records. Membership-based access control gates premium plans and coach features.",
+      "A membership-based Flutter app where users follow expert-designed exercise plans, log meals, and track progress. Gym admins manage memberships and assign custom plans to members.",
+    implementation:
+      "Built a flexible workout plan system supporting both preset plans and coach-assigned custom plans. Membership-based access control enforced at the database layer via RLS policies. Automated Play Store builds via Fastlane.",
+    outcome:
+      "Members tracked workouts and meals in one place for the first time. Coaches reduced admin time by managing memberships and plans in-app. Strong Play Store ratings driven by the clean, focused UX.",
+    futureScope:
+      "Cross-Platform release. AI-generated workout adjustments based on logged performance. Social features — workout sharing and community challenges.",
     deployment: "Google Play Store",
-    cicd: "GitHub Actions with Fastlane for automated Play Store builds and submissions",
-    challenges:
-      "Designing a flexible workout plan structure that works for both solo users following preset plans and coaches assigning custom plans to members. Solved with a plan template system that supports both use cases.",
-    learnings:
-      "Membership-gated features need to be enforced at the data layer, not just the UI. Supabase RLS policies ensured users could only access content their membership tier allowed.",
+    cicd: "GitHub Actions with Fastlane",
   },
-  
   {
     id: "petspos",
     index: "06",
     name: "PetsPOS — Multi-Platform Point of Sale",
     desc: "AI-enhanced POS system for US pet businesses — multi-organisation, cross-platform (desktop, web, mobile), with stock analytics and AI-powered reorder predictions.",
-    tags: ["Flutter", "Dart", "Supabase", "PostgreSQL", "AI Analytics"],
+    tags: ["Flutter", "Dart", "Supabase", "AI Analytics"],
     type: "AI / SaaS",
     liveUrl: "https://petsposai.web.app/home",
-    diagram: [
-      { text: "Desktop · Web · iOS · Android", highlight: true },
-      { text: "  └─ Flutter (single codebase)" },
-      { text: "       ├─ Supabase → multi-org data + auth" },
-      { text: "       ├─ PostgreSQL → transactions, inventory" },
-      { text: "       └─ AI analytics → stock predictions + alerts" },
-    ],
     problem:
-      "Pet store owners in the US were managing inventory manually — frequent stockouts on popular items, overstock on slow movers, and no cross-location visibility for multi-store operators.",
+      "Pet store owners managed inventory manually — frequent stockouts on popular items, overstock on slow movers, and no cross-location visibility for multi-store operators.",
     solution:
-      "A full POS system covering sales, inventory, and reporting — running on desktop, web, and mobile from a single Flutter codebase. Multi-organisation support for chains. AI-powered stock analytics surface reorder predictions and stockout alerts before they become a problem.",
-    architecture:
-      "Flutter for cross-platform UI (desktop, web, iOS, Android). Supabase for multi-tenant data, auth, and realtime stock updates. PostgreSQL for transactions, inventory, and organisation data. AI analytics layer for stock trend analysis and reorder predictions.",
-    deployment: "Supabase (backend) · Web · Desktop · App Store · Play Store",
+      "A full POS system covering sales, inventory, and reporting across desktop, web, and mobile. AI-powered stock analytics surface reorder predictions and stockout alerts before they become a problem.",
+    implementation:
+      "Single Flutter codebase targeting desktop, web, iOS, and Android. Implemented an offline-first transaction queue that syncs when connectivity is restored — critical for desktop POS reliability. AI analytics layer analyses sales patterns to generate reorder predictions.",
+    outcome:
+      "Stockouts reduced significantly for pilot stores. Multi-store operators gained cross-location inventory visibility for the first time. The offline-first architecture meant zero lost sales during connectivity issues.",
+    futureScope:
+      "Supplier integration for one-click reordering. Customer loyalty programme built into the POS. Expansion beyond pet stores to other specialty retail verticals.",
+    deployment: "Supabase · Web · Desktop · App Store · Play Store",
     cicd: "GitHub Actions with platform-specific build targets",
-    challenges:
-      "Building a POS that works reliably offline (desktop) and online (web/mobile) with consistent data sync. Implemented an offline-first transaction queue that syncs when connectivity is restored.",
-    learnings:
-      "Flutter for desktop is underrated — the same codebase that runs on mobile runs on Windows and macOS with minimal adaptation. For a POS system, this dramatically reduced development and maintenance cost.",
   },
   {
     id: "voicify",
     index: "07",
     name: "Voicify — Speech to Text Mobile App",
-    desc: "Privacy-first mobile app that converts speech to text in real time using Flutter and Google's Speech Synthesis library — no audio ever leaves the device.",
-    tags: ["Flutter", "Dart", "Speech Synthesis", "Google APIs"],
+    desc: "Privacy-first mobile app that converts speech to text in real time — no audio ever leaves the device.",
+    tags: ["Flutter", "Dart", "On-Device AI", "Google APIs"],
     type: "Mobile",
     liveUrl: "https://play.google.com/store/apps/details?id=tech.abps.voicify&pli=1",
-    diagram: [
-      { text: "User (iOS / Android)", highlight: true },
-      { text: "  └─ Flutter app" },
-      { text: "       ├─ Speech synthesis library → on-device recognition" },
-      { text: "       ├─ Google Speech API → transcription" },
-      { text: "       └─ Local storage only → no server, no upload" },
-    ],
     problem:
-      "Existing transcription apps store audio on remote servers — a privacy concern for classrooms, legal settings, and personal use. Users needed a simple, reliable transcription tool that keeps data local.",
+      "Existing transcription apps store audio on remote servers — a privacy concern for classrooms, legal settings, and personal use. Users needed a reliable transcription tool that keeps all data local.",
     solution:
-      "A Flutter mobile app using Google's default speech synthesis services for on-device transcription. Real-time text output, local-only storage — no audio is recorded or transmitted. Clean, minimal UI focused on the transcription task.",
-    architecture:
-      "Flutter mobile app. Speech-to-text via Flutter's speech synthesis library backed by Google's on-device recognition. All transcribed text stored locally on device only. No backend, no server, no data transmission.",
+      "A Flutter app using on-device speech recognition for real-time transcription. No audio is recorded or transmitted — all processing and storage happens on the device.",
+    implementation:
+      "Integrated Flutter's speech synthesis library backed by Google's on-device recognition engine. Added confidence indicators in the UI so users know when to re-speak a phrase. Kept the UI minimal and focused — one screen, one purpose.",
+    outcome:
+      "Strong user trust driven by the privacy-first positioning. Used in classrooms, legal note-taking, and accessibility contexts where server-based apps were not acceptable.",
+    futureScope:
+      "Multi-language support. Export to common formats (PDF, DOCX). Offline speaker diarisation to label who said what in multi-person recordings.",
     deployment: "App Store · Play Store",
-    cicd: "GitHub Actions with Fastlane for automated store submissions",
-    challenges:
-      "Speech recognition accuracy varies across devices and accents. Surfaced confidence indicators in the UI so users know when to re-speak a phrase rather than silently getting wrong output.",
-    learnings:
-      "On-device ML capabilities in modern phones are powerful enough for real-time transcription without any server infrastructure. Privacy-by-architecture is a genuine product differentiator.",
+    cicd: "GitHub Actions with Fastlane",
   },
   {
     id: "sanandin-infotech",
@@ -306,24 +255,18 @@ export const projects = [
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
     type: "Web",
     liveUrl: "https://www.sanandinfotech.com/",
-    diagram: [
-      { text: "Visitor (Browser)", highlight: true },
-      { text: "  └─ Next.js static site (SSG)" },
-      { text: "       ├─ JSON-LD structured data → SEO" },
-      { text: "       └─ Vercel Edge CDN → global delivery" },
-    ],
     problem:
-      "The company had no web presence — losing potential clients to competitors with polished, discoverable sites.",
+      "The company had no web presence — losing potential clients to competitors with polished, discoverable sites. No way for prospects to find or evaluate them online.",
     solution:
-      "A fast, SEO-optimised corporate landing page with structured data, strong Core Web Vitals, and a clean design that communicates the company's services clearly.",
-    architecture:
-      "Next.js static generation. Structured JSON-LD for SEO. Vercel Edge for global CDN delivery.",
+      "A fast, SEO-optimised corporate landing page with structured data, strong Core Web Vitals, and a clean design that communicates services and credibility clearly.",
+    implementation:
+      "Next.js static generation with JSON-LD structured data for SEO. CSS-only animations to keep the bundle lean. Deployed to Vercel Edge for global CDN delivery.",
+    outcome:
+      "Client started receiving inbound enquiries within weeks of launch. Strong Lighthouse scores across performance, SEO, and accessibility.",
+    futureScope:
+      "Blog section for thought leadership content. Case study pages for completed projects. Live chat integration for instant prospect engagement.",
     deployment: "Vercel",
     cicd: "GitHub Actions → Vercel deploy",
-    challenges:
-      "Achieving strong Lighthouse scores while keeping the design polished. Used CSS-only animations and deferred non-critical assets.",
-    learnings:
-      "Static generation with Vercel Edge is the right default for corporate landing pages — fast globally, zero maintenance overhead.",
   },
   {
     id: "vision-immigration",
@@ -333,25 +276,18 @@ export const projects = [
     tags: ["Next.js", "Prismic CMS", "TypeScript", "Tailwind CSS"],
     type: "Web",
     liveUrl: "https://vision-immigration.vercel.app/",
-    diagram: [
-      { text: "Visitor (Browser)", highlight: true },
-      { text: "  └─ Next.js static site (ISR)" },
-      { text: "       ├─ Prismic CMS → content via REST API" },
-      { text: "       ├─ Prismic webhook → Vercel deploy hook" },
-      { text: "       └─ Vercel Edge CDN → global delivery" },
-    ],
     problem:
-      "The immigration firm had no online presence and was losing potential clients who couldn't find them or verify their credibility.",
+      "The immigration firm had no online presence and was losing potential clients who couldn't find them or verify their credibility. The team also needed to update content without developer involvement.",
     solution:
-      "A professional landing page with Prismic as a headless CMS so the client can update content without developer involvement. Webhooks trigger automatic redeployment on content changes.",
-    architecture:
-      "Next.js static site with Prismic CMS via REST API. ISR for near-instant content updates. Vercel webhook integration for automatic rebuilds on content publish.",
+      "A professional landing page with Prismic as a headless CMS so the client controls all content. Webhooks trigger automatic redeployment on every content publish — no developer needed for updates.",
+    implementation:
+      "Next.js static site with Prismic CMS via REST API. ISR for near-instant content updates without full rebuilds. Vercel webhook integration for automatic deploys on content changes.",
+    outcome:
+      "Client independently manages all content updates. Inbound enquiry rate increased after launch. The site consistently ranks for local immigration service searches.",
+    futureScope:
+      "Multi-language support for Punjabi and Hindi. Online consultation booking integrated with the contact flow. Testimonials section with structured review schema for rich search results.",
     deployment: "Vercel + Prismic webhooks",
     cicd: "Prismic webhook → Vercel deploy hook",
-    challenges:
-      "Keeping the site fast while pulling content from an external CMS. ISR with short revalidation gave the right balance of freshness and performance.",
-    learnings:
-      "Headless CMS + ISR is the ideal pattern for client sites. Clients love managing their own content; developers love not being pinged for copy changes.",
   },
 ];
 
