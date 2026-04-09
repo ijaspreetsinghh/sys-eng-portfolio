@@ -125,6 +125,14 @@ export default function Hero() {
       <div className="fade-in-4" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
         <a href="/projects" className="btn-primary">View Projects ↓</a>
         <a href="/stack" className="btn-secondary">Infrastructure</a>
+        <a
+          href="/Jaspreet Resume.pdf"
+          download
+          className="btn-secondary"
+          style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
+        >
+          ↓ Resume
+        </a>
       </div>
 
       {/* Status chips */}

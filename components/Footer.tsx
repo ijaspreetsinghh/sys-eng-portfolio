@@ -155,10 +155,8 @@ export default function Footer() {
             <p style={{ fontSize: "0.8rem", color: "var(--fg-dim)", maxWidth: 240, lineHeight: 1.6, marginBottom: 16 }}>
               Building production-grade systems with a focus on reliability, performance, and clean architecture.
             </p>
-            {/* Schedule CTA */}
-            <CalButton />
             {/* Mini terminal — hidden on small screens */}
-            {/* <div className="footer-terminal" style={{
+            <div className="footer-terminal" style={{
               fontFamily: "var(--font-geist-mono)",
               fontSize: "0.65rem",
               color: "var(--fg-dim)",
@@ -168,14 +166,19 @@ export default function Footer() {
               padding: "10px 12px",
               lineHeight: 1.9,
               maxWidth: 220,
+              marginBottom:20,
             }}> 
+              <p><span style={{ color: "var(--green)" }}>$</span> whoami</p>
+              <p style={{ color: "#00cfff" }}>full_stack_systems_engineer</p>
               <p><span style={{ color: "var(--green)" }}>$</span> status</p>
               <p style={{ color: "#00cfff" }}>open_to_work=true</p>
               <p>
                 <span style={{ color: "var(--green)" }}>$</span>{" "}
                 <span className="cursor" aria-hidden="true" />
               </p>
-            </div> */}
+            </div>
+            {/* Schedule CTA */}
+            <CalButton />
           </div>
         </Reveal>
 
@@ -244,6 +247,30 @@ export default function Footer() {
                   {l.label}
                 </a>
               ))}
+              <a
+                href="/Jaspreet Resume.pdf"
+                download
+                className="nav-link"
+                style={{ fontSize: "0.82rem", display: "flex", alignItems: "center", gap: 6 }}
+              >
+                <span style={{
+                  fontFamily: "var(--font-geist-mono)",
+                  fontSize: "0.6rem",
+                  color: "var(--green)",
+                  background: "rgba(0,255,136,0.08)",
+                  border: "1px solid rgba(0,255,136,0.15)",
+                  width: 18,
+                  height: 18,
+                  borderRadius: 3,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
+                }}>
+                  ↓
+                </span>
+                resume
+              </a>
             </div>
           </div>
         </Reveal>

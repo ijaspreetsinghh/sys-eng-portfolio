@@ -307,6 +307,14 @@ export default function AboutPage() {
         {/* Contact */}
         <div style={{ marginBottom: 16 }}>
           <p className="section-label" style={{ marginBottom: 20 }}>contact</p>
+          <a
+            href="/Jaspreet Resume.pdf"
+            download
+            className="btn-primary"
+            style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 24 }}
+          >
+            ↓ Download Resume
+          </a>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {[
               { label: "email",    value: SOCIAL_LINKS.email,                    href: `mailto:${SOCIAL_LINKS.email}` },
