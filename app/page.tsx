@@ -13,32 +13,31 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev"
 
 export const metadata: Metadata = {
   title: {
-    absolute:
-      "Jaspreet Singh — Full-Stack Engineer for Hire | Next.js · Flutter · DevOps",
+    absolute: "Jaspreet Singh — Next.js & Flutter Developer | SaaS · ERP · Mobile Apps",
   },
   description:
-    "Jaspreet Singh — full-stack systems engineer with 6+ years building production-grade SaaS, ERP, and mobile apps. Available for remote roles. Expert in Next.js, Flutter, TypeScript, PostgreSQL, and AI integration.",
+    "Full-stack developer with 6+ years shipping multi-tenant SaaS, ERP platforms, and cross-platform Flutter apps. Next.js, TypeScript, PostgreSQL, Supabase. Available for remote work.",
   alternates: { canonical: SITE_URL },
   openGraph: {
     type: "website",
     url: "/",
-    title: "Jaspreet Singh — Full-Stack Engineer for Hire | Next.js · Flutter · DevOps",
+    title: "Jaspreet Singh — Next.js & Flutter Developer | SaaS · ERP · Mobile Apps",
     description:
-      "Full-stack systems engineer with 6+ years building production-grade SaaS, ERP, and mobile apps. Available for remote roles globally.",
+      "Full-stack developer shipping multi-tenant SaaS, ERP platforms, and Flutter apps. Next.js, TypeScript, PostgreSQL, Supabase. Available for remote work.",
     images: [
       {
         url: `${SITE_URL}/jaspreetsingh.jpeg`,
         width: 800,
         height: 800,
-        alt: "Jaspreet Singh — Full-Stack Systems Engineer",
+        alt: "Jaspreet Singh — Next.js & Flutter Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jaspreet Singh — Full-Stack Engineer for Hire",
+    title: "Jaspreet Singh — Next.js & Flutter Developer",
     description:
-      "Full-stack systems engineer with 6+ years building production-grade SaaS, ERP, and mobile apps. Available for remote roles globally.",
+      "Full-stack developer shipping multi-tenant SaaS, ERP platforms, and Flutter apps. Available for remote work.",
     images: [`${SITE_URL}/jaspreetsingh.jpeg`],
   },
 };

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { safeJsonLd, personSchema, websiteSchema } from "@/lib/jsonld";
@@ -17,39 +17,45 @@ const geistMono = Geist_Mono({
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Jaspreet Singh — Full-Stack Engineer for Hire | Next.js · Flutter · DevOps",
+    default: "Jaspreet Singh — Next.js & Flutter Developer | SaaS · ERP · Mobile Apps",
     template: "%s | Jaspreet Singh",
   },
   description:
-    "Jaspreet Singh — full-stack systems engineer with 6+ years building production-grade SaaS, ERP, and mobile apps. Available for remote roles. Expert in Next.js, Flutter, TypeScript, PostgreSQL, and AI integration.",
+    "Full-stack developer with 6+ years shipping multi-tenant SaaS, ERP platforms, and cross-platform Flutter apps. Next.js, TypeScript, PostgreSQL, Supabase. Available for remote work.",
   keywords: [
-    // Job-intent queries
-    "hire full-stack developer India",
-    "full-stack engineer for hire",
-    "remote full-stack developer",
-    "freelance Next.js developer",
-    "freelance Flutter developer",
-    // Technology-specific
-    "Next.js developer India",
-    "Flutter developer India",
-    "React developer India",
-    "TypeScript developer",
-    "Node.js developer",
-    "PostgreSQL developer",
+    // What he's built — most specific, highest intent
+    "multi-tenant SaaS developer",
+    "ERP developer Next.js",
+    "Flutter cross-platform app developer",
+    "Next.js PostgreSQL developer",
+    "Flutter Supabase developer",
+    "AI-powered SaaS developer",
+    // Problem-space searches
+    "full-stack developer SaaS",
+    "full-stack developer ERP system",
+    "mobile app developer Flutter",
+    "cross-platform app developer",
+    "Next.js developer remote",
+    "Flutter developer remote",
+    // Stack-specific hire searches
+    "Next.js TypeScript developer",
     "Supabase developer",
-    // Role-specific
-    "full-stack systems engineer",
-    "SaaS developer",
-    "ERP developer",
-    "mobile app developer India",
-    "DevOps engineer India",
-    "AI integration developer",
+    "PostgreSQL developer",
+    "React developer India",
+    "Flutter developer India",
     // Name
     "Jaspreet Singh developer",
-    "Jaspreet Singh engineer",
+    "Jaspreet Singh Next.js",
+    "Jaspreet Singh Flutter",
   ],
   authors: [{ name: "Jaspreet Singh", url: SITE_URL }],
   creator: "Jaspreet Singh",
@@ -62,7 +68,7 @@ export const metadata: Metadata = {
     siteName: "Jaspreet Singh — Full-Stack Systems Engineer",
     locale: "en_US",
     url: "/",
-    title: "Jaspreet Singh — Full-Stack Engineer for Hire | Next.js · Flutter · DevOps",
+    title: "Jaspreet Singh — Full-Stack Engineer | Next.js · Flutter · DevOps",
     description:
       "Full-stack systems engineer with 6+ years building production-grade SaaS, ERP, and mobile apps. Available for remote roles globally.",
     images: [

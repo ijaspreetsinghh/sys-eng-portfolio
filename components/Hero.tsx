@@ -47,7 +47,7 @@ export default function Hero() {
       {/* Terminal prompt */}
       <div className="fade-in" style={{ marginBottom: 20 }}>
         <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.82rem", color: "var(--green)" }}>
-          ~/portfolio
+          ~/jaspreetsingh
         </span>
         <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.82rem", color: "var(--muted)" }}>
           {" $ whoami"}
@@ -99,19 +99,19 @@ export default function Hero() {
     marginBottom: 28,
   }}
 >
-  I&apos;ve shipped{" "}
+  I&apos;m{" "}
   <strong style={{ color: "var(--fg)", fontWeight: 600 }}>
-    12+ systems to production
+    Jaspreet Singh
+  </strong>
+  . I build{" "}
+  <strong style={{ color: "var(--fg)", fontWeight: 600 }}>
+    multi-tenant SaaS platforms
+  </strong>
+  , ERP systems, and{" "}
+  <strong style={{ color: "var(--fg)", fontWeight: 600 }}>
+    cross-platform Flutter apps
   </strong>{" "}
-  — ERP platforms,{" "}
-  <strong style={{ color: "var(--fg)", fontWeight: 600 }}>
-    AI-powered SaaS
-  </strong>
-  , and Flutter apps across{" "}
-  <strong style={{ color: "var(--fg)", fontWeight: 600 }}>
-    iOS, Android, and web
-  </strong>
-  .
+  — 12+ shipped to production across iOS, Android, and web.
 </p>
 
       {/* Tags */}

@@ -1,31 +1,36 @@
 "use client";
 import { getCalApi } from "@calcom/embed-react";
-import { useEffect } from "react";
+import { useRef } from "react";
 
 export default function CalButton() {
-  useEffect(() => {
-    (async () => {
-      const cal = await getCalApi({ namespace: "discovery" });
-      cal("ui", {
-        cssVarsPerTheme: {
-          light: { "cal-brand": "#fefeff" },
-          dark:  {
-            "cal-brand": "#00ff88",
-            "cal-brand-text": "#000000",
-            "cal-brand-emphasis": "#00cc6a",
-          },
+  const initialized = useRef(false);
+
+  async function initCal() {
+    if (initialized.current) return;
+    initialized.current = true;
+    const cal = await getCalApi({ namespace: "discovery" });
+    cal("ui", {
+      cssVarsPerTheme: {
+        light: { "cal-brand": "#fefeff" },
+        dark: {
+          "cal-brand": "#00ff88",
+          "cal-brand-text": "#000000",
+          "cal-brand-emphasis": "#00cc6a",
         },
-        hideEventTypeDetails: false,
-        layout: "month_view",
-      });
-    })();
-  }, []);
+      },
+      hideEventTypeDetails: false,
+      layout: "month_view",
+    });
+  }
 
   return (
     <button
       data-cal-namespace="discovery"
       data-cal-link="jsx8ra1/discovery"
       data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
+      onMouseEnter={initCal}
+      onFocus={initCal}
+      onClick={initCal}
       style={{
         display: "inline-flex",
         alignItems: "center",
@@ -35,7 +40,8 @@ export default function CalButton() {
         color: "var(--green)",
         background: "rgba(0,255,136,0.07)",
         border: "1px solid rgba(0,255,136,0.25)",
-        padding: "6px 12px",
+        padding: "10px 16px",
+        minHeight: 44,
         borderRadius: 6,
         cursor: "pointer",
         letterSpacing: "0.02em",

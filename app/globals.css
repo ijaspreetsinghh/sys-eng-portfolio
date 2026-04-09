@@ -214,6 +214,10 @@ hr.term {
   text-decoration: none;
   letter-spacing: 0.04em;
   transition: color 0.15s;
+  padding: 8px 4px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
 }
 .nav-link:hover { color: var(--green); }
 
@@ -226,6 +230,7 @@ hr.term {
   background: var(--green);
   border: 1px solid var(--green);
   padding: 10px 24px;
+  min-height: 44px;
   border-radius: 6px;
   cursor: pointer;
   text-decoration: none;
@@ -244,6 +249,7 @@ hr.term {
   background: transparent;
   border: 1px solid var(--border-bright);
   padding: 10px 24px;
+  min-height: 44px;
   border-radius: 6px;
   cursor: pointer;
   text-decoration: none;
@@ -550,4 +556,25 @@ hr.term {
 /* ── Footer terminal — hide on small screens ── */
 @media (max-width: 480px) {
   .footer-terminal { display: none; }
+}
+
+/* ── Responsive font size bumps on mobile ── */
+@media (max-width: 640px) {
+  .tag { font-size: 0.72rem; }
+  .nav-link { font-size: 0.82rem; }
+  .section-label { font-size: 0.72rem; }
+  .list-item { font-size: 0.875rem; }
+}
+
+/* ── Respect prefers-reduced-motion for continuous animations ── */
+@media (prefers-reduced-motion: reduce) {
+  .scanline { animation: none; }
+  .pulse-dot::before { animation: none; }
+  .heart { animation: none; }
+  .cursor { animation: none; opacity: 1; }
+  .fade-in, .fade-in-1, .fade-in-2, .fade-in-3, .fade-in-4, .fade-in-5 {
+    animation: none;
+    opacity: 1;
+  }
+  .reveal-hidden { opacity: 1; transform: none; }
 }
