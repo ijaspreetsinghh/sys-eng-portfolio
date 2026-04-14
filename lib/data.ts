@@ -10,10 +10,21 @@ export const about = {
   pronunciation: "Jus-preet",
   tagline: "Full-Stack Engineer · Next.js · Flutter · Python · DevOps · AI Systems",
   location: "Hoshiarpur, Punjab, India",
-  bio: [
-    "I'm Jaspreet — an independent full-stack systems engineer based in Punjab, India. I specialize in building production-grade systems that scale reliably under real-world constraints.",
-  "Over the past 6+ years, I’ve worked with global clients to design and ship AI-powered SaaS platforms, enterprise systems, and cross-platform applications. I focus on ownership — taking systems from idea to production with clean architecture, automation, and long-term reliability.",
-  "My stack spans Flutter, Next.js, React, TypeScript, PostgreSQL, Supabase, and Node.js. I handle systems end-to-end — from architecture and data modeling to CI/CD, deployment, and observability."],
+  bio:[
+  "I’m Jaspreet Singh, a full-stack engineer focused on building scalable systems that solve real operational problems.",
+  
+  "Over the past 6+ years, I’ve designed and shipped production-grade software across web, mobile, and backend — including multi-tenant SaaS platforms, real-time systems, and workflow automation tools. My work has replaced manual, spreadsheet-driven operations with reliable systems that improve efficiency, visibility, and decision-making.",
+  
+  "I work end-to-end — from system design and architecture to development and deployment — with a focus on building software that is clean, maintainable, and built to scale.",
+  
+  "While I’ve worked across domains like manufacturing, logistics, marketplaces, and SaaS, the core remains the same: designing systems that handle real-world complexity without breaking.",
+  
+  "I also integrate AI-driven automation where it adds real value — reducing manual effort, improving workflows, and enabling smarter systems.",
+  
+  "If you’re looking to build a system from scratch, improve an existing one, or bring structure to complex operations, I can help design and deliver a solution that works reliably in production.",
+  
+  "Currently exploring distributed systems and deeper AI integration in production environments."
+],
   mindset: {
     heading: "The Mindset Behind the Code.",
     accent: "Code.",

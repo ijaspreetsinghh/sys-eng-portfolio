@@ -89,7 +89,7 @@ export default function Hero() {
       </h1>
 
       {/* Subtext */}
- <p
+<p
   className="fade-in-2"
   style={{
     fontSize: "0.95rem",
@@ -105,13 +105,11 @@ export default function Hero() {
   </strong>
   . I build{" "}
   <strong style={{ color: "var(--fg)", fontWeight: 600 }}>
-    multi-tenant SaaS platforms
-  </strong>
-  , ERP systems, and{" "}
-  <strong style={{ color: "var(--fg)", fontWeight: 600 }}>
-    cross-platform Flutter apps
+    scalable, reliable systems
   </strong>{" "}
-  — 12+ shipped to production across iOS, Android, and web.
+  that replace manual workflows and handle real-world complexity — from
+  multi-tenant platforms and ERP systems to real-time applications,
+  deployed across web, mobile, and backend.
 </p>
 
       {/* Tags */}
