@@ -1,5 +1,5 @@
 export const SOCIAL_LINKS = {
-  linkedin:  "https://www.linkedin.com/in/ijaspreetsinghh/",
+  linkedin:  "https://www.linkedin.com/in/jaspreetsinghdev/",
   email:     "hi@jaspreetsingh.dev",
   github:    "https://github.com/ijaspreetsinghh",
   instagram: "https://instagram.com/jaspr0789",

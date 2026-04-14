@@ -9,6 +9,7 @@ const navLinks = [
   { href: "/stack", label: "stack" },
   { href: "/about", label: "about" },
   { href: SOCIAL_LINKS.github, label: "github", external: true },
+  { href: SOCIAL_LINKS.linkedin, label: "linkedin", external: true },
 ];
 
 export default function Nav() {
