@@ -111,27 +111,32 @@ export const about = {
 };
 
 export const projects = [
-  {
-    id: "bookdrive",
-    index: "01",
-    name: "BookDrive — UK Driving License Prep Platform",
-    desc: "AI-powered driving theory test prep platform for the UK market — gamified quizzes, adaptive learning, and a public leaderboard.",
-    tags: ["Next.js", "TypeScript", "OpenAI API", "Tailwind CSS"],
-    type: "AI / SaaS",
-    liveUrl: "https://www.bookdrive.io/",
-    problem:
-      "Learner drivers in the UK struggle with dry, repetitive theory test prep. Existing tools are static question banks with no personalisation or engagement mechanics — pass rates suffer as a result.",
-    solution:
-      "An AI-powered platform that generates contextual quiz questions tuned to the UK Highway Code, adapts difficulty based on individual performance, and adds a gamified public leaderboard to drive daily engagement.",
-    implementation:
-      "Built a full-stack Next.js application with an AI content pipeline using OpenAI API. Designed a confidence-scoring review layer so AI-generated questions are validated before going live. Added streak tracking, badges, and a ranked leaderboard to create daily return habits.",
-    outcome:
-      "Meaningful increase in daily active users driven by the leaderboard mechanic. Users who engaged with gamification features showed significantly higher session frequency and test pass rates.",
-    futureScope:
-      "Expansion to other countries (EU driving theory, US DMV tests). Personalised weak-area detection to surface the exact topics each learner needs to focus on.",
-    deployment: "Cloud infrastructure — details under NDA",
-    cicd: "Automated build and deploy pipeline",
-  },
+{
+  id: "uk-driving-saas",
+  index: "01",
+  name: "UK-Based Driving Theory Test SaaS Platform",
+  desc: "AI-powered driving theory test preparation platform built for the UK market — featuring adaptive quizzes, gamification, and competitive learning mechanics.",
+  tags: ["Next.js", "TypeScript", "OpenAI API", "Tailwind CSS"],
+  type: "AI / SaaS",
+  liveUrl: "Under NDA",
+  problem:
+    "Learner drivers in the UK often struggle with repetitive and outdated theory test preparation methods. Most existing platforms rely on static question banks with minimal engagement or personalised learning paths, leading to reduced retention and inconsistent pass rates.",
+
+  solution:
+    "Developed an AI-powered learning platform that dynamically generates contextual driving theory questions aligned with UK Highway Code standards. The system adapts quiz difficulty based on user performance and introduces gamified engagement through streaks, achievements, and public leaderboards.",
+
+  implementation:
+    "Built a scalable full-stack application using Next.js and TypeScript with an AI-driven content pipeline powered by OpenAI APIs. Implemented validation and confidence-scoring layers to review AI-generated content before publication. Designed gamification systems including rankings, streak tracking, badges, and adaptive learning flows to improve user retention.",
+
+  outcome:
+    "Increased daily engagement and returning user activity through competitive leaderboard mechanics and personalised quiz experiences. Users actively participating in gamified learning flows demonstrated significantly higher consistency and improved mock test performance.",
+
+  futureScope:
+    "Planned expansion into additional regions including EU driving theory systems and US DMV preparation. Future roadmap includes AI-driven weak-area detection, personalised revision plans, and predictive readiness scoring.",
+
+  deployment: "Cloud infrastructure — details under NDA",
+  cicd: "Automated CI/CD pipeline with production deployment workflows",
+},
   {
     id: "multi-tenant-erp",
     index: "02",
