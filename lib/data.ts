@@ -137,11 +137,11 @@ export const projects = [
 {
     id: "multi-tenant-erp",
     index: "02",
-    name: "Multi-Tenant ERP — Label Manufacturing",
+    name: "Flexograpphy SaaS — Label Manufacturing",
     desc: "The multi-tenant ERP for label manufacturers, which offers real-time order management, automated production scheduling and machine load balancing, is production-ready.",
     tags: [ "Next.js", "TypeScript", "Supabase", "PostgreSQL" ],
     type: "Full-Stack",
-    liveUrl: "https://www.marksgroup.app/",
+    liveUrl: "https://flexograpphy.qooperlabs.com/",
     problem:
       "Label manufacturers had multiple office locations with production orders tracked in spreadsheets, no real-time visibility into the production order status and cross-company data was not isolated.",
     solution:
