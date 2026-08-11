@@ -124,7 +124,7 @@ export default function Hero() {
         <a href="/projects" className="btn-primary">View Projects ↓</a>
         <a href="/stack" className="btn-secondary">Infrastructure</a>
         <a
-          href="/Jaspreet Resume.pdf"
+          href="/jaspreetcv.pdf"
           download
           className="btn-secondary"
           style={{ display: "inline-flex", alignItems: "center", gap: 6 }}

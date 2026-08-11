@@ -308,7 +308,7 @@ export default function AboutPage() {
         <div style={{ marginBottom: 16 }}>
           <p className="section-label" style={{ marginBottom: 20 }}>contact</p>
           <a
-            href="/Jaspreet Resume.pdf"
+            href="/jaspreetcv.pdf"
             download
             className="btn-primary"
             style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 24 }}

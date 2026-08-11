@@ -248,7 +248,7 @@ export default function Footer() {
                 </a>
               ))}
               <a
-                href="/Jaspreet Resume.pdf"
+                href="/jaspreetcv.pdf"
                 download
                 className="nav-link"
                 style={{ fontSize: "0.82rem", display: "flex", alignItems: "center", gap: 6 }}
