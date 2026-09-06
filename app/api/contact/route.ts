@@ -37,8 +37,8 @@ export async function POST(req: NextRequest) {
 
   try {
     await getResend().emails.send({
-      from: "Portfolio Contact <hi@looppack.in>",
-      to: "hi@looppack.in",
+      from: "Portfolio Contact <hi@jaspreetsingh.dev>",
+      to: "hi@jaspreetsingh.dev",
       replyTo: email,
       subject: `Portfolio enquiry from ${name}`,
       text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
