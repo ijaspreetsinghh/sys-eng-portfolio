@@ -1,9 +1,9 @@
 import AI from "@/components/AI";
 
 export const SOCIAL_LINKS = {
-  linkedin:  "https://www.linkedin.com/in/jaspreetsinghdev/",
-  email:     "hi@jaspreetsingh.dev",
-  github:    "https://github.com/ijaspreetsinghh",
+  linkedin: "https://www.linkedin.com/in/jaspreetsinghdev/",
+  email: "hi@jaspreetsingh.dev",
+  github: "https://github.com/ijaspreetsinghh",
   instagram: "https://instagram.com/jaspr0789",
 };
 
@@ -12,32 +12,74 @@ export const about = {
   pronunciation: "Jus-preet",
   tagline: "Full-Stack Engineer · Next.js · Flutter · Python · DevOps · AI Systems",
   location: "Hoshiarpur, Punjab, India",
-  bio:[
-"My name is Jaspreet Singh, and I am a full stack engineer, specializing in the construction of scalable systems, addressing real operational issues.",
-"In the last 6+ years, I have designed and shipped production-grade software from web, mobile, and backend, from multi-tenant SaaS-based platforms, to real-time systems, to workflow automation tools, replacing manual, spreadsheet-driven processes with reliable software systems that increase efficiency, visibility, and decision-making.",
-"I am a full stack developer, focusing on creating scalable, maintainable and clean software, from the design and architecture phase to the development and deployment phase.",
-"I’ve been involved in various areas from manufacturing to logistics to marketplaces to SaaS, but the principle is the same; you have to build a system that works with the real world and doesn't explode.",
-"I also leverage AI-driven automation where it has a real impact, saving time, optimizing processes, and creating more intelligent systems.",
-"Whether you want to build a system from scratch, enhance an existing system, or put together a structure when you have complex operations, I can design and deliver a solution that reliably works in production.",
-"Active working on distributed systems and further integration of AI in production."
-],
-mindset: {
-    heading:"The attitude behind the code:",
+  bio: [
+    "I'm Jaspreet Singh, a full-stack engineer who builds scalable systems that solve real operational problems.",
+    "Over the last 7+ years, I've designed and shipped production-grade software across web, mobile, and backend - multi-tenant SaaS platforms, real-time systems, and workflow automation tools that replace manual, spreadsheet-driven processes with software that improves efficiency, visibility, and decision-making.",
+    "I work end-to-end: architecture and design through development and deployment, with a focus on systems that stay clean and maintainable as they scale.",
+    "I've worked across manufacturing, logistics, marketplaces, and SaaS - different industries, same principle: build something that works with the real world and doesn't break under it.",
+    "I use AI-driven automation where it has a real impact - saving time, streamlining processes, and making systems smarter, not just adding AI for its own sake.",
+    "Whether you're starting from scratch, improving an existing system, or need structure for complex operations, I can design and deliver something that holds up in production.",
+    "Currently focused on distributed systems and deeper AI integration in production environments."
+  ],
+  mindset: {
+    heading: "The attitude behind the code:",
     accent: "Code.",
     paragraphs: [
-      "My first passion was to understand how complex systems work together, and then it became my passion to learn how to get from a business goal to the best technical solution.",
-      "I think great software is invisible. It should be so easy to use and so well designed that the user doesn't realize that he's using a machine. That's what I believe and that's all my architecture is based on.",
-      "Otherwise, you'll see me architecting systems, adding to open source, or finding my footing in the next generation of engineers.",
+      "My first passion was understanding how complex systems work together - that grew into a passion for finding the shortest path from a business goal to the right technical solution.",
+      "Great software is invisible. It should be so easy to use that the person using it forgets there's a machine behind it. That's the standard I hold my architecture to.",
+      "Outside of that, you'll find me architecting systems, contributing to open source, or mentoring the next generation of engineers.",
     ],
   },
   experience: [
     {
-      company: "Marks Emballage",
-      url: "http://marksgroup.in/",
-      role: "Full Stack Developer — Automation & Scalable Systems",
+      id: "looppack",
+      index: "10",
+      name: "LoopPack - Packaging Vendor Marketplace",
+      desc: "B2B marketplace connecting packaging vendors, business customers, and certified auditors - paired with a customer portal and sustainability/emissions traceability tooling.",
+      tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
+      type: "Marketplace / SaaS",
+      liveUrl: "https://looppack.in/",
+      problem:
+        "Brands sourcing sustainable packaging faced weeks of back-and-forth with vendors, no standardised way to compare certifications or capacity, and no visibility into CO2/plastic emissions across suppliers.",
+      solution:
+        "A marketplace that matches structured customer specifications against vetted, certified packaging vendors, with a customer portal for order tracking, proof approvals, and reorder history - plus sustainability tracking built into every transaction.",
+      implementation:
+        "Building a founder-led platform from the ground up: vendor vetting and matching engine, customer-facing portal for order lifecycle management, and a CO2/plastic-emission traceability layer integrated into the vendor and order data model.",
+      outcome:
+        "Early-stage - actively building and onboarding pilot vendors and customers.",
+      futureScope:
+        "AI-driven route optimisation for consolidating close-in pickups, automated insurance and compliance reporting, and hospital integration for pre-booked medical transport.",
+      deployment: "Vercel · Supabase",
+      cicd: "GitHub Actions → Vercel deploy",
+    },
+    {
+      id: "proofcheck",
+      index: "11",
+      name: "ProofCheck - Automated Pre-Press Verification",
+      desc: "Standalone software that automates pre-press artwork verification for packaging manufacturers, catching artwork errors before they reach the plate.",
+      tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
+      type: "AI / SaaS",
+      liveUrl: "https://proofcheck.in/",
+      problem:
+        "Packaging manufacturers rely on manual proof-checking before plate production, where small artwork errors (text, colour, barcode, regulatory copy) slip through and become expensive once plates are cut or print runs start.",
+      solution:
+        "Automated pre-press verification software that checks artwork against specification before it reaches the plate - reducing costly reprints and production delays.",
+      implementation:
+        "Building the verification pipeline and manufacturer-facing workflow as a standalone product, independent of the LoopPack marketplace.",
+      outcome:
+        "Early-stage - in active development.",
+      futureScope:
+        "Expanding verification coverage (regulatory/compliance copy, barcode/serialisation checks) and offering it as a licensable module to manufacturers outside the LoopPack network.",
+      deployment: "Vercel · Supabase",
+      cicd: "GitHub Actions → Vercel deploy",
+    },
+    {
+      company: "Confidential Client",
+      url: "",
+      role: "Full Stack Developer - Automation & Scalable Systems",
       period: "Jul 2024 to Present",
       location: "Baddi, India",
-    bullets: [
+      bullets: [
         "Installed and implemented a multi-tenant ERP system for production manufacturing environment, inventory, workflow and reporting for multiple business units.",
         "Automated backups and cloud storage data sync pipelines using GitHub Actions, without manual work needed.",
         "Built all the systems using production-grade architecture: CI/CD pipelines, Vercel deployments, and Supabase backends",
@@ -81,24 +123,24 @@ mindset: {
   education: [
     {
       institution: "I. K. Gujral Punjab Technical University",
-      degree: "MBA — Management Information Systems",
+      degree: "MBA - Management Information Systems",
       period: "2021 to 2023",
     },
     {
       institution: "I. K. Gujral Punjab Technical University",
-      degree: "B.Tech — Computer Science",
+      degree: "B.Tech - Computer Science",
       period: "2017 to 2021",
     },
     {
       institution: "C-DAC Mohali",
-      degree: "PHP Technologies — Information Technology",
+      degree: "PHP Technologies - Information Technology",
       period: "2019",
     },
   ],
   certifications: [
-    "JavaScript Algorithms and Data Structures — freeCodeCamp",
-    "Front-End Development Libraries — freeCodeCamp",
-    "Back-End Development and APIs — freeCodeCamp",
+    "JavaScript Algorithms and Data Structures - freeCodeCamp",
+    "Front-End Development Libraries - freeCodeCamp",
+    "Back-End Development and APIs - freeCodeCamp",
   ],
   honors: [
     "Master of the Known Flutter Universe",
@@ -107,39 +149,39 @@ mindset: {
 };
 
 export const projects = [
-{
-  id: "uk-driving-saas",
-  index: "01",
-  name: "UK-Based Driving Theory Test SaaS Platform",
-  desc: "AI-powered driving theory test preparation platform built for the UK market — featuring adaptive quizzes, gamification, and competitive learning mechanics.",
-  tags: ["Next.js", "TypeScript", "OpenAI API", "Tailwind CSS"],
-  type: "AI / SaaS",
-  liveUrl: "Under NDA",
-  problem:
-    "Learner drivers in the UK often struggle with repetitive and outdated theory test preparation methods. Most existing platforms rely on static question banks with minimal engagement or personalised learning paths, leading to reduced retention and inconsistent pass rates.",
+  {
+    id: "uk-driving-saas",
+    index: "01",
+    name: "UK-Based Driving Theory Test SaaS Platform",
+    desc: "AI-powered driving theory test preparation platform built for the UK market - featuring adaptive quizzes, gamification, and competitive learning mechanics.",
+    tags: ["Next.js", "TypeScript", "OpenAI API", "Tailwind CSS"],
+    type: "AI / SaaS",
+    liveUrl: "Under NDA",
+    problem:
+      "Learner drivers in the UK often struggle with repetitive and outdated theory test preparation methods. Most existing platforms rely on static question banks with minimal engagement or personalised learning paths, leading to reduced retention and inconsistent pass rates.",
 
-  solution:
-    "Developed an AI-powered learning platform that dynamically generates contextual driving theory questions aligned with UK Highway Code standards. The system adapts quiz difficulty based on user performance and introduces gamified engagement through streaks, achievements, and public leaderboards.",
+    solution:
+      "Developed an AI-powered learning platform that dynamically generates contextual driving theory questions aligned with UK Highway Code standards. The system adapts quiz difficulty based on user performance and introduces gamified engagement through streaks, achievements, and public leaderboards.",
 
-  implementation:
-    "Built a scalable full-stack application using Next.js and TypeScript with an AI-driven content pipeline powered by OpenAI APIs. Implemented validation and confidence-scoring layers to review AI-generated content before publication. Designed gamification systems including rankings, streak tracking, badges, and adaptive learning flows to improve user retention.",
+    implementation:
+      "Built a scalable full-stack application using Next.js and TypeScript with an AI-driven content pipeline powered by OpenAI APIs. Implemented validation and confidence-scoring layers to review AI-generated content before publication. Designed gamification systems including rankings, streak tracking, badges, and adaptive learning flows to improve user retention.",
 
-  outcome:
-    "Increased daily engagement and returning user activity through competitive leaderboard mechanics and personalised quiz experiences. Users actively participating in gamified learning flows demonstrated significantly higher consistency and improved mock test performance.",
+    outcome:
+      "Increased daily engagement and returning user activity through competitive leaderboard mechanics and personalised quiz experiences. Users actively participating in gamified learning flows demonstrated significantly higher consistency and improved mock test performance.",
 
-  futureScope:
-    "Planned expansion into additional regions including EU driving theory systems and US DMV preparation. Future roadmap includes AI-driven weak-area detection, personalised revision plans, and predictive readiness scoring.",
+    futureScope:
+      "Planned expansion into additional regions including EU driving theory systems and US DMV preparation. Future roadmap includes AI-driven weak-area detection, personalised revision plans, and predictive readiness scoring.",
 
-  deployment: "Cloud infrastructure — details under NDA",
-  cicd: "Automated CI/CD pipeline with production deployment workflows",
-},
- 
-{
+    deployment: "Cloud infrastructure - details under NDA",
+    cicd: "Automated CI/CD pipeline with production deployment workflows",
+  },
+
+  {
     id: "multi-tenant-erp",
     index: "02",
-    name: "Flexograpphy SaaS — Label Manufacturing",
+    name: "Flexograpphy SaaS - Label Manufacturing",
     desc: "The multi-tenant ERP for label manufacturers, which offers real-time order management, automated production scheduling and machine load balancing, is production-ready.",
-    tags: [ "Next.js", "TypeScript", "Supabase", "PostgreSQL" ],
+    tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
     type: "Full-Stack",
     liveUrl: "https://flexograpphy.qooperlabs.com/",
     problem:
@@ -153,14 +195,14 @@ export const projects = [
     futureScope:
       "Machine maintenance alerts based on usage patterns, mobile application to update order status in real time, integration with supplier systems for automatic raw material re-ordering.",
     deployment: "Vercel · Supabase",
-    cicd: "GitHub Actions — lint → type-check → build → deploy",
+    cicd: "GitHub Actions - lint → type-check → build → deploy",
   },
- {
+  {
     id: "traineasy",
     index: "03",
-    name: "TrainEasy Web — Health & Measurements Tracker",
+    name: "TrainEasy Web - Health & Measurements Tracker",
     desc: "Web based membership solution for monitoring body measurements, drinking fluids, meals, and communicating with a coach.",
-    tags: [ 'Next.js', 'TypeScript', 'PostgreSQL', 'Node.js' ],
+    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Node.js'],
     type: "Full-Stack",
     liveUrl: "https://traineasy.teamsouravfitness.com/",
     problem:
@@ -173,7 +215,7 @@ export const projects = [
       "Client retention increased because members were able to see their progress over time, and the PWA install rate was noteworthy as members regarded it as a native app.",
     futureScope:
       "AI driven meal recommendations based on tracked consumption and objectives. Automated progress reporting to clients on a weekly basis. Wearables integration for automatic measurement synchronisation.",
-    deployment: "Custom VPS — Nginx reverse proxy",
+    deployment: "Custom VPS - Nginx reverse proxy",
     cicd: "GitHub Actions → SSH deploy to VPS",
   },
 
@@ -188,16 +230,16 @@ export const projects = [
 
 
 
-{
+  {
     id: "urban-route-nemt",
     index: "04",
-    name: "Urban Route — NEMT Fleet Management",
+    name: "Urban Route - NEMT Fleet Management",
     desc: "Non-Emergency Medical Transport (EMT) Cross-platform fleet management suite for Admin, Driver & Passenger apps with real-time ride sync.",
     tags: ["React Native", "TypeScript", "Supabase", "PostgreSQL"],
     type: "Mobile",
     liveUrl: "https://urbroute.com/",
     problem:
-      "NEMT operators rely on phone calls for dispatch with no live tracking of NEMT drivers, no self-service booking of patients, and no automatic updates from drivers to patients — resulting in missed pickups and a poor patient experience.",
+      "NEMT operators rely on phone calls for dispatch with no live tracking of NEMT drivers, no self-service booking of patients, and no automatic updates from drivers to patients - resulting in missed pickups and a poor patient experience.",
     solution:
       "Three interconnected apps – Admin (dispatch + fleet overview), Driver (trip management + navigation), Passenger (booking + live ride tracking). Rides sync in real time throughout the lifecycle.",
     implementation:
@@ -210,13 +252,13 @@ export const projects = [
   {
     id: "traineasy-mobile",
     index: "05",
-    name: "App for Fitness & Exercise — TrainEasy Mobile",
+    name: "App for Fitness & Exercise - TrainEasy Mobile",
     desc: "Expert-created health and fitness plans, meal planner, exercise tracking and gym membership managing with membership-based fitness application for Android.",
-  tags: ["Flutter", "Dart", "Supabase", "PostgreSQL"],
+    tags: ["Flutter", "Dart", "Supabase", "PostgreSQL"],
     type: "Mobile",
     liveUrl: "https://play.google.com/store/apps/details?id=com.tsf.swj.traineasy",
     problem:
-      "Gym members and individual trainers used several apps to track exercise, nutrition and membership — but these had no one map, and no way to track individual progress.",
+      "Gym members and individual trainers used several apps to track exercise, nutrition and membership - but these had no one map, and no way to track individual progress.",
     solution:
       "A membership-based Flutter application that enables users to follow a set of workout plans made by experts, record their food intake and monitor their progress. Admins of the gym can create and manage a list of all members and assign individual plans to each member.",
     implementation:
@@ -224,17 +266,17 @@ export const projects = [
     outcome:
       "Strong Play Store ratings, thanks to a clean, focused UX, and members tracked workouts and meals in one place for the first time, while coaches cut admin time as they managed memberships and plans right on the app.",
     futureScope:
-      "Ride-sharing, community challenges and AI workout adjustments based on logged performance.Cross-Platform release, AI workout adjustments based on logged performance, workout sharing and community challenges.",
+      "Cross-platform release, AI-driven workout adjustments based on logged performance, and community challenges.",
     Installation: "Google Play Store",
     cicd: "GitHub Actions with Fastlane",
   },
 
 
-  
-{
+
+  {
     id: "petspos",
     index: "06",
-    name: "PetsPOS — Multi-Platform Point of Sale",
+    name: "PetsPOS - Multi-Platform Point of Sale",
     desc: "Designed for US Pet Businesses, an AI-enhanced, multi-organisation, cross-platform (desktop, web and mobile) Point of Sale system, with stock analytics and AI powered re-order predictions.",
     tags: ["AI", "SaaS", "Cross-Platform"],
     type: "AI / SaaS",
@@ -244,12 +286,12 @@ export const projects = [
     solution:
       "POS system integration that spans both sales and inventory, and reporting, on desktop, web and mobile – with AI capabilities that reveal stock-outs and reorder suggestions before they affect business.",
     implementation:
-      "Single codebase for desktop, web, iOS and Android, implemented an offline-first transaction queue that synchronizes when the connection is restored — very important for the reliability of the desktop POS system, AI analytics layer analyze sales patterns to generate reorder predictions.",
+      "Single codebase for desktop, web, iOS and Android, implemented an offline-first transaction queue that synchronizes when the connection is restored - very important for the reliability of the desktop POS system, AI analytics layer analyze sales patterns to generate reorder predictions.",
     outcome:
       "For pilot stores, stockouts decreased dramatically, and for multi-store operators, they now have the ability to see inventory from all stores, for the first time, offline-first architecture ensured no lost sales during connectivity problems.",
     futureScope:
       "Suppliers integration for one-click reordering to Customer loyalty programme integrated in the POS to expansion to other specialty retail verticals.",
-    deployment: "Supabase · Web · Desktop · App Store · Play Store",
+    deployment: "Supabase · Web · Desktop · Play Store",
 
     cicd: "GitHub Actions with platform-specific build targets"
   },
@@ -262,11 +304,11 @@ export const projects = [
     type: "Mobile",
     liveUrl: "https://play.google.com/store/apps/details?id=tech.abps.voicify&pli=1",
     problem:
-      "There were privacy issues with existing transcription apps that store audio on remote servers, which were not suitable in the classroom, legal environments or personal settings, “Existing transcription apps store audio on remote servers — a privacy concern for classrooms, legal settings, and personal use. Users needed a reliable transcription tool that keeps all data local.",
+      "Existing transcription apps store audio on remote servers - a privacy concern for classrooms, legal settings, and personal use. Users needed a reliable transcription tool that keeps all data local.",
     solution:
       "An app that lets you transcribe audio using on-device speech recognition and does not record or send audio, everything is processed and stored on the device.",
     implementation:
-      "Introduced confidence indicators in the UI to indicate the appropriate time for re-speaking a phrase, minimized the UI to one screen, one purpose, and added Google's on-device recognition engine to the Flutter's speech synthesis library.",
+      "Minimized the UI to one screen, one purpose, and added Google's on-device recognition engine to the Flutter's speech synthesis library.",
     outcome:
       "Strong user trust as a result of positioning as privacy-focused: utilized in classrooms, legal note-taking, accessibility settings where server-based apps not acceptable.",
     futureScope:
@@ -282,25 +324,25 @@ export const projects = [
 
 
 
-{
+  {
     id: "sanandin-infotech",
     index: "08",
-    name: "Sanandin Infotech — Corporate Website",
-    Description: "Performance oriented corporate website for an IT services company from Dehradun.",
+    name: "Sanandin Infotech - Corporate Website",
+    desc: "Performance-oriented corporate website for an IT services company based in Dehradun.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
     type: "Web",
     liveUrl: "https://www.sanandinfotech.com/",
     problem:
-      "No internet presence — customers weren't coming across the internet to the company's site and they weren't finding the company's site.No possibility to find them on the internet, or to evaluate them on the internet — the company had no web presence — so that customers could go elsewhere to find and evaluate other websites."
-    ,solution:
+      "The company had no web presence, making it hard for prospective customers to find or evaluate them online - leaving them to discover competitors instead."
+    , solution:
       "A fast, seo optimized corporate landing page with structured data, good core web vitals and clear services and credibility communication."
-    ,implementation:
+    , implementation:
       "Global CDN delivery with Vercel Edge and CSS-only animations for a lean bundle. Static generation with JSON-LD structured data for SEO."
-    ,outcome:
+    , outcome:
       "Within weeks of launch, “client began to get inbound inquiries,” according to good Lighthouse scores in performance, accessibility, and SEO."
-    ,futureScope:
+    , futureScope:
       "Thought leadership section of the blog, Case study pages for finished projects, Live chat integration for immediate contact with prospects."
-    ,deployment: "Vercel",
+    , deployment: "Vercel",
     cicd: "GitHub Actions → Vercel deploy"
   },
   {
@@ -319,16 +361,16 @@ export const projects = [
       "This is a near-instant static site with Prismic CMS that you can build with REST API and deploy automatically when your content changes with Vercel webhook integration.",
     outcome:
       "Content is managed by the client and continuous improvements of the site have resulted in an increase in inbound enquiry rate since launch. The site continues to appear in local searches for immigration services."
-    ,futureScope:
+    , futureScope:
       "Multi-language support for Punjabi and Hindi. Online consultation booking integrated with the contact flow. Testimonials section with structured review schema for rich search results.",
     deployment: "Vercel · Prismic CMS",
     cicd: "GitHub Actions → Vercel deploy on content publish",
-   
+
   },
 ];
 
 export const infraItems = [
- {
+  {
     label: "Deployment",
     value: "Vercel · VPS (Nginx) · Supabase",
     detail: "Zero downtime deploy, edge function, managed Postgres, custom architecture"
@@ -341,12 +383,12 @@ export const infraItems = [
   {
     label: "Automation",
     value: "Webhooks · Cron jobs · Realtime subscriptions",
-      detail: "Auto-scheduling, background sync, Supabase Realtime for live data",
+    detail: "Auto-scheduling, background sync, Supabase Realtime for live data",
   },
   {
     label: "Observability",
-    name:"Error Tracking · Logs · Uptime · Alerts",
-    detail: "Full observability stack: error tracking with source maps, structured logging, uptime checking, and real-time alerts – every production system is instrumented from day one",
+    value: "Error Tracking · Logs · Uptime · Alerts",
+    detail: "Full observability stack: error tracking with source maps, structured logging, uptime checking, and real-time alerts - every production system is instrumented from day one",
   },
   {
     label: "Security",
@@ -412,8 +454,8 @@ export const skills = [
 
 // Grouped stack sections for the /stack page
 export const stackSections = [
- 
-{
+
+  {
     id: "ai-engineering",
     label: "AI-Accelerated Engineering",
     heading: "Ship faster with AI",
@@ -461,7 +503,7 @@ export const stackSections = [
       {
         icon: "◉",
         title: "Error Tracking & Alerting",
-        desc: "Sentry, Bugsnag, and custom webhook alerts. Source-mapped stack traces, release tracking, and alert rules that page on critical errors — not noise.",
+        desc: "Sentry, Bugsnag, and custom webhook alerts. Source-mapped stack traces, release tracking, and alert rules that page on critical errors - not noise.",
       },
       {
         icon: "↑",
@@ -471,7 +513,7 @@ export const stackSections = [
       {
         icon: "≡",
         title: "Structured Logging",
-        desc: "JSON-structured request logs, slow query detection, and audit trails. Queryable logs via Logtail, Axiom, or Cloudwatch — not just terminal noise.",
+        desc: "JSON-structured request logs, slow query detection, and audit trails. Queryable logs via Logtail, Axiom, or Cloudwatch - not just terminal noise.",
       },
       {
         icon: "⚡",
@@ -492,12 +534,12 @@ export const stackSections = [
   },
 
 
-  
+
   {
     id: "cms",
     label: "CMS & Content",
     heading: "Headless Content Architecture",
-    desc: "I build content-driven sites with headless CMS platforms that give clients full editorial control without touching code — and give developers clean APIs.",
+    desc: "I build content-driven sites with headless CMS platforms that give clients full editorial control without touching code - and give developers clean APIs.",
     items: [
       {
         icon: "P",
@@ -512,7 +554,7 @@ export const stackSections = [
       {
         icon: "W",
         title: "WordPress (Headless)",
-        desc: "WP as a backend CMS with Next.js frontend via REST or WPGraphQL. Best of both worlds — familiar editor, modern frontend performance.",
+        desc: "WP as a backend CMS with Next.js frontend via REST or WPGraphQL. Best of both worlds - familiar editor, modern frontend performance.",
       },
       {
         icon: "S",
@@ -535,7 +577,7 @@ export const stackSections = [
       {
         icon: "◎",
         title: "Edge Functions",
-        desc: "Vercel Edge Runtime for auth middleware, A/B testing, and geo-routing. Runs at the CDN edge — sub-10ms response times globally.",
+        desc: "Vercel Edge Runtime for auth middleware, A/B testing, and geo-routing. Runs at the CDN edge - sub-10ms response times globally.",
       },
       {
         icon: "□",

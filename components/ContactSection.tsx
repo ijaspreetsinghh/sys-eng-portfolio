@@ -111,7 +111,7 @@ function ContactForm() {
   };
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+    <form ref={formRef} onSubmit={handleSubmit} suppressHydrationWarning style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       <div>
         {/* Terminal header */}
         <div style={{
@@ -145,13 +145,13 @@ function ContactForm() {
           <div className="grid-2">
             <div>
               <label style={labelStyle}>Name</label>
-              <input required name="name" type="text" placeholder="your name" style={inputStyle}
+              <input required name="name" type="text" placeholder="your name" style={inputStyle} suppressHydrationWarning
                 onFocus={(e) => (e.target.style.borderColor = "rgba(0,255,136,0.35)")}
                 onBlur={(e) => (e.target.style.borderColor = "var(--border-bright)")} />
             </div>
             <div>
               <label style={labelStyle}>Email</label>
-              <input required name="email" type="email" placeholder="you@company.com" style={inputStyle}
+              <input required name="email" type="email" placeholder="you@company.com" style={inputStyle} suppressHydrationWarning
                 onFocus={(e) => (e.target.style.borderColor = "rgba(0,255,136,0.35)")}
                 onBlur={(e) => (e.target.style.borderColor = "var(--border-bright)")} />
             </div>
@@ -159,7 +159,7 @@ function ContactForm() {
 
           <div>
             <label style={labelStyle}>Message</label>
-            <textarea required name="message" rows={5} placeholder="tell me about your project..."
+            <textarea required name="message" rows={5} placeholder="tell me about your project..." suppressHydrationWarning
               style={{ ...inputStyle, resize: "vertical", lineHeight: 1.65 }}
               onFocus={(e) => (e.target.style.borderColor = "rgba(0,255,136,0.35)")}
               onBlur={(e) => (e.target.style.borderColor = "var(--border-bright)")} />
