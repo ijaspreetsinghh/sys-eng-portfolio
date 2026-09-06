@@ -1,5 +1,3 @@
-import AI from "@/components/AI";
-
 export const SOCIAL_LINKS = {
   linkedin: "https://www.linkedin.com/in/jaspreetsinghdev/",
   email: "hi@jaspreetsingh.dev",
@@ -35,7 +33,7 @@ export const about = {
       company: "LoopPack - Packaging Vendor Marketplace",
       url: "https://looppack.in/",
       role: "Founder & Full Stack Engineer",
-      period: "2024 to Present",
+      period: "2026 to Present",
       location: "Remote",
       bullets: [
         "Building a B2B marketplace connecting packaging vendors, business customers, and certified auditors - paired with a customer portal and sustainability/emissions traceability tooling.",
@@ -48,7 +46,7 @@ export const about = {
       company: "ProofCheck - Automated Pre-Press Verification",
       url: "https://proofcheck.in/",
       role: "Founder & Full Stack Engineer",
-      period: "2024 to Present",
+      period: "2026 to Present",
       location: "Remote",
       bullets: [
         "Building standalone software that automates pre-press artwork verification for packaging manufacturers, catching artwork errors before they reach the plate.",
