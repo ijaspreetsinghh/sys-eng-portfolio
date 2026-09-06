@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-const RECAPTCHA_SECRET = process.env.RECAPTCHA_SECRET_KEY!;
-const TO_EMAIL = "hi@jaspreetsingh.dev";
+let _resend: Resend | null = null;
+function getResend() {
+  if (!_resend) _resend = new Resend(process.env.RESEND_API_KEY);
+  return _resend;
+}
+const RECAPTCHA_SECRET = process.env.RECAPTCHA_SECRET_KEY ?? "";
 
 async function verifyCaptcha(token: string): Promise<boolean> {
   const res = await fetch("https://www.google.com/recaptcha/api/siteverify", {
@@ -33,9 +36,9 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    await resend.emails.send({
-      from: "Portfolio Contact <noreply@jaspreetsingh.dev>",
-      to: TO_EMAIL,
+    await getResend().emails.send({
+      from: "Portfolio Contact <hi@looppack.in>",
+      to: "hi@looppack.in",
       replyTo: email,
       subject: `Portfolio enquiry from ${name}`,
       text: `Name: ${name}\nEmail: ${email}\n\n${message}`,

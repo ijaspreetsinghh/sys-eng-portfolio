@@ -104,60 +104,60 @@ export default function AboutPage() {
           {/* Name + meta */}
           <Reveal direction="left">
             <div style={{ paddingBottom: 32 }}>
-            <p style={{
-              fontFamily: "var(--font-geist-mono)",
-              fontSize: "0.68rem",
-              color: "var(--muted)",
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              marginBottom: 10,
-            }}>
-              ~/about
-            </p>
-            <h1 style={{
-              fontSize: "clamp(1.8rem, 4vw, 2.6rem)",
-              fontWeight: 700,
-              color: "#fff",
-              letterSpacing: "-0.03em",
-              marginBottom: 8,
-              lineHeight: 1.1,
-            }}>
-              {about.name}
-            </h1>
-            <p style={{
-              fontFamily: "var(--font-geist-mono)",
-              fontSize: "0.72rem",
-              color: "var(--green)",
-              letterSpacing: "0.04em",
-              marginBottom: 6,
-            }}>
-              pronounced &ldquo;{about.pronunciation}&rdquo;
-            </p>
-            <p style={{
-              fontFamily: "var(--font-geist-mono)",
-              fontSize: "0.7rem",
-              color: "var(--muted)",
-              marginBottom: 20,
-            }}>
-              📍 {about.location}
-            </p>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              {["Full-Stack Engineer", "6+ yrs", "Open to remote"].map((chip) => (
-                <span key={chip} style={{
-                  fontFamily: "var(--font-geist-mono)",
-                  fontSize: "0.65rem",
-                  color: "var(--fg-dim)",
-                  background: "rgba(255,255,255,0.05)",
-                  border: "1px solid var(--border-bright)",
-                  padding: "3px 10px",
-                  borderRadius: 20,
-                  letterSpacing: "0.03em",
-                }}>
-                  {chip}
-                </span>
-              ))}
+              <p style={{
+                fontFamily: "var(--font-geist-mono)",
+                fontSize: "0.68rem",
+                color: "var(--muted)",
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+                marginBottom: 10,
+              }}>
+                ~/about
+              </p>
+              <h1 style={{
+                fontSize: "clamp(1.8rem, 4vw, 2.6rem)",
+                fontWeight: 700,
+                color: "#fff",
+                letterSpacing: "-0.03em",
+                marginBottom: 8,
+                lineHeight: 1.1,
+              }}>
+                {about.name}
+              </h1>
+              <p style={{
+                fontFamily: "var(--font-geist-mono)",
+                fontSize: "0.72rem",
+                color: "var(--green)",
+                letterSpacing: "0.04em",
+                marginBottom: 6,
+              }}>
+                pronounced &ldquo;{about.pronunciation}&rdquo;
+              </p>
+              <p style={{
+                fontFamily: "var(--font-geist-mono)",
+                fontSize: "0.7rem",
+                color: "var(--muted)",
+                marginBottom: 20,
+              }}>
+                📍 {about.location}
+              </p>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                {["Full-Stack Engineer", "6+ yrs", "Open to remote"].map((chip) => (
+                  <span key={chip} style={{
+                    fontFamily: "var(--font-geist-mono)",
+                    fontSize: "0.65rem",
+                    color: "var(--fg-dim)",
+                    background: "rgba(255,255,255,0.05)",
+                    border: "1px solid var(--border-bright)",
+                    padding: "3px 10px",
+                    borderRadius: 20,
+                    letterSpacing: "0.03em",
+                  }}>
+                    {chip}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
           </Reveal>
         </div>
       </div>
@@ -166,13 +166,13 @@ export default function AboutPage() {
 
         {/* Bio */}
         <Reveal direction="up">
-        <div style={{ display: "flex", flexDirection: "column", gap: 16, marginBottom: 56 }}>
-          {about.bio.map((para, i) => (
-            <p key={i} style={{ fontSize: "0.92rem", color: "var(--fg-dim)", lineHeight: 1.8, maxWidth: 600 }}>
-              {para}
-            </p>
-          ))}
-        </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 16, marginBottom: 56 }}>
+            {about.bio.map((para, i) => (
+              <p key={i} style={{ fontSize: "0.92rem", color: "var(--fg-dim)", lineHeight: 1.8, maxWidth: 600 }}>
+                {para}
+              </p>
+            ))}
+          </div>
         </Reveal>
 
         <hr className="term" style={{ marginBottom: 48 }} />
@@ -183,67 +183,67 @@ export default function AboutPage() {
           <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
             {about.experience.map((job, i) => (
               <Reveal key={i} delay={i * 60}>
-              <div style={{ borderTop: "1px solid var(--border)", padding: "24px 0" }}>
-                {/* Header row */}
-                <div style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "flex-start",
-                  flexWrap: "wrap",
-                  gap: 8,
-                  marginBottom: job.bullets.length > 0 ? 14 : 0,
-                }}>
-                  <div>
-                    <p style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--fg)", marginBottom: 3 }}>
-                      {job.role}
-                    </p>
-                    <p style={{ fontSize: "0.82rem", color: "var(--green)", fontFamily: "var(--font-geist-mono)" }}>
-                      <a
-                        href={job.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{ color: "var(--green)", textDecoration: "none" }}
-                      >
-                        {job.company} ↗
-                      </a>
-                    </p>
-                    <p style={{ fontSize: "0.75rem", color: "var(--muted)", marginTop: 2 }}>
-                      {job.location}
-                    </p>
-                  </div>
-                  <span style={{
-                    fontFamily: "var(--font-geist-mono)",
-                    fontSize: "0.68rem",
-                    color: "var(--muted)",
-                    background: "rgba(255,255,255,0.04)",
-                    border: "1px solid var(--border-bright)",
-                    padding: "3px 10px",
-                    borderRadius: 20,
-                    whiteSpace: "nowrap",
-                    flexShrink: 0,
+                <div style={{ borderTop: "1px solid var(--border)", padding: "24px 0" }}>
+                  {/* Header row */}
+                  <div style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "flex-start",
+                    flexWrap: "wrap",
+                    gap: 8,
+                    marginBottom: (job.bullets?.length ?? 0) > 0 ? 14 : 0,
                   }}>
-                    {job.period}
-                  </span>
+                    <div>
+                      <p style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--fg)", marginBottom: 3 }}>
+                        {job.role}
+                      </p>
+                      <p style={{ fontSize: "0.82rem", color: "var(--green)", fontFamily: "var(--font-geist-mono)" }}>
+                        <a
+                          href={job.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ color: "var(--green)", textDecoration: "none" }}
+                        >
+                          {job.company} ↗
+                        </a>
+                      </p>
+                      <p style={{ fontSize: "0.75rem", color: "var(--muted)", marginTop: 2 }}>
+                        {job.location}
+                      </p>
+                    </div>
+                    <span style={{
+                      fontFamily: "var(--font-geist-mono)",
+                      fontSize: "0.68rem",
+                      color: "var(--muted)",
+                      background: "rgba(255,255,255,0.04)",
+                      border: "1px solid var(--border-bright)",
+                      padding: "3px 10px",
+                      borderRadius: 20,
+                      whiteSpace: "nowrap",
+                      flexShrink: 0,
+                    }}>
+                      {job.period}
+                    </span>
+                  </div>
+
+                  {/* Bullets */}
+                  {job.bullets && job.bullets.length > 0 && (
+                    <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 14 }}>
+                      {job.bullets.map((b, j) => (
+                        <p key={j} className="list-item" style={{ fontSize: "0.83rem" }}>{b}</p>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Stack tags */}
+                  {job.stack && job.stack.length > 0 && (
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10 }}>
+                      {job.stack.map((t) => (
+                        <span key={t} className="tag">{t}</span>
+                      ))}
+                    </div>
+                  )}
                 </div>
-
-                {/* Bullets */}
-                {job.bullets.length > 0 && (
-                  <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 14 }}>
-                    {job.bullets.map((b, j) => (
-                      <p key={j} className="list-item" style={{ fontSize: "0.83rem" }}>{b}</p>
-                    ))}
-                  </div>
-                )}
-
-                {/* Stack tags */}
-                {job.stack.length > 0 && (
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10 }}>
-                    {job.stack.map((t) => (
-                      <span key={t} className="tag">{t}</span>
-                    ))}
-                  </div>
-                )}
-              </div>
               </Reveal>
             ))}
             <div style={{ borderTop: "1px solid var(--border)" }} />
@@ -258,30 +258,30 @@ export default function AboutPage() {
           <div style={{ display: "flex", flexDirection: "column" }}>
             {about.education.map((edu, i) => (
               <Reveal key={i} delay={i * 60}>
-              <div style={{
-                borderTop: "1px solid var(--border)",
-                padding: "18px 0",
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "flex-start",
-                flexWrap: "wrap",
-                gap: 8,
-              }}>
-                <div>
-                  <p style={{ fontSize: "0.88rem", fontWeight: 500, color: "var(--fg)", marginBottom: 3 }}>
-                    {edu.degree}
-                  </p>
-                  <p style={{ fontSize: "0.78rem", color: "var(--muted)" }}>{edu.institution}</p>
-                </div>
-                <span style={{
-                  fontFamily: "var(--font-geist-mono)",
-                  fontSize: "0.68rem",
-                  color: "var(--muted)",
-                  flexShrink: 0,
+                <div style={{
+                  borderTop: "1px solid var(--border)",
+                  padding: "18px 0",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "flex-start",
+                  flexWrap: "wrap",
+                  gap: 8,
                 }}>
-                  {edu.period}
-                </span>
-              </div>
+                  <div>
+                    <p style={{ fontSize: "0.88rem", fontWeight: 500, color: "var(--fg)", marginBottom: 3 }}>
+                      {edu.degree}
+                    </p>
+                    <p style={{ fontSize: "0.78rem", color: "var(--muted)" }}>{edu.institution}</p>
+                  </div>
+                  <span style={{
+                    fontFamily: "var(--font-geist-mono)",
+                    fontSize: "0.68rem",
+                    color: "var(--muted)",
+                    flexShrink: 0,
+                  }}>
+                    {edu.period}
+                  </span>
+                </div>
               </Reveal>
             ))}
             <div style={{ borderTop: "1px solid var(--border)" }} />
@@ -317,9 +317,9 @@ export default function AboutPage() {
           </a>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {[
-              { label: "email",    value: SOCIAL_LINKS.email,                    href: `mailto:${SOCIAL_LINKS.email}` },
-              { label: "github",   value: "github.com/ijaspreetsinghh",          href: SOCIAL_LINKS.github },
-              { label: "linkedin", value: "linkedin.com/in/ijaspreetsinghh",     href: SOCIAL_LINKS.linkedin },
+              { label: "email", value: SOCIAL_LINKS.email, href: `mailto:${SOCIAL_LINKS.email}` },
+              { label: "github", value: "github.com/ijaspreetsinghh", href: SOCIAL_LINKS.github },
+              { label: "linkedin", value: "linkedin.com/in/ijaspreetsinghh", href: SOCIAL_LINKS.linkedin },
             ].map((c) => (
               <div key={c.label} style={{
                 fontFamily: "var(--font-geist-mono), monospace",
