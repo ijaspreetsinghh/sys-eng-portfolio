@@ -32,46 +32,30 @@ export const about = {
   },
   experience: [
     {
-      id: "looppack",
-      index: "10",
-      name: "LoopPack - Packaging Vendor Marketplace",
-      desc: "B2B marketplace connecting packaging vendors, business customers, and certified auditors - paired with a customer portal and sustainability/emissions traceability tooling.",
-      tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
-      type: "Marketplace / SaaS",
-      liveUrl: "https://looppack.in/",
-      problem:
-        "Brands sourcing sustainable packaging faced weeks of back-and-forth with vendors, no standardised way to compare certifications or capacity, and no visibility into CO2/plastic emissions across suppliers.",
-      solution:
-        "A marketplace that matches structured customer specifications against vetted, certified packaging vendors, with a customer portal for order tracking, proof approvals, and reorder history - plus sustainability tracking built into every transaction.",
-      implementation:
-        "Building a founder-led platform from the ground up: vendor vetting and matching engine, customer-facing portal for order lifecycle management, and a CO2/plastic-emission traceability layer integrated into the vendor and order data model.",
-      outcome:
-        "Early-stage - actively building and onboarding pilot vendors and customers.",
-      futureScope:
-        "AI-driven route optimisation for consolidating close-in pickups, automated insurance and compliance reporting, and hospital integration for pre-booked medical transport.",
-      deployment: "Vercel · Supabase",
-      cicd: "GitHub Actions → Vercel deploy",
+      company: "LoopPack - Packaging Vendor Marketplace",
+      url: "https://looppack.in/",
+      role: "Founder & Full Stack Engineer",
+      period: "2024 to Present",
+      location: "Remote",
+      bullets: [
+        "Building a B2B marketplace connecting packaging vendors, business customers, and certified auditors - paired with a customer portal and sustainability/emissions traceability tooling.",
+        "Designed the vendor vetting and matching engine against structured customer specifications, with a customer portal for order tracking, proof approvals, and reorder history.",
+        "Integrated CO2/plastic-emission traceability into the vendor and order data model. Early-stage - actively onboarding pilot vendors and customers.",
+      ],
+      stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
     },
     {
-      id: "proofcheck",
-      index: "11",
-      name: "ProofCheck - Automated Pre-Press Verification",
-      desc: "Standalone software that automates pre-press artwork verification for packaging manufacturers, catching artwork errors before they reach the plate.",
-      tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
-      type: "AI / SaaS",
-      liveUrl: "https://proofcheck.in/",
-      problem:
-        "Packaging manufacturers rely on manual proof-checking before plate production, where small artwork errors (text, colour, barcode, regulatory copy) slip through and become expensive once plates are cut or print runs start.",
-      solution:
-        "Automated pre-press verification software that checks artwork against specification before it reaches the plate - reducing costly reprints and production delays.",
-      implementation:
-        "Building the verification pipeline and manufacturer-facing workflow as a standalone product, independent of the LoopPack marketplace.",
-      outcome:
-        "Early-stage - in active development.",
-      futureScope:
-        "Expanding verification coverage (regulatory/compliance copy, barcode/serialisation checks) and offering it as a licensable module to manufacturers outside the LoopPack network.",
-      deployment: "Vercel · Supabase",
-      cicd: "GitHub Actions → Vercel deploy",
+      company: "ProofCheck - Automated Pre-Press Verification",
+      url: "https://proofcheck.in/",
+      role: "Founder & Full Stack Engineer",
+      period: "2024 to Present",
+      location: "Remote",
+      bullets: [
+        "Building standalone software that automates pre-press artwork verification for packaging manufacturers, catching artwork errors before they reach the plate.",
+        "Designed the verification pipeline and manufacturer-facing workflow as a standalone product, independent of the LoopPack marketplace.",
+        "Targeting text, colour, barcode, and regulatory copy checks - reducing costly reprints and production delays. Early-stage - in active development.",
+      ],
+      stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
     },
     {
       company: "Confidential Client",
