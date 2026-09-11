@@ -193,7 +193,7 @@ function ContactInner() {
     <div style={{
       maxWidth: "var(--max-w)",
       margin: "0 auto",
-      padding: "56px var(--px) 72px",
+      padding: "var(--py-section) var(--px)",
       alignItems: "start",
     }} className="contact-grid">
 
@@ -218,18 +218,30 @@ function ContactInner() {
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {[
               { label: "email",    href: `mailto:${SOCIAL_LINKS.email}`,  value: SOCIAL_LINKS.email },
-              { label: "linkedin", href: SOCIAL_LINKS.linkedin,            value: "linkedin.com/in/ijaspreetsinghh" },
-              { label: "github",   href: SOCIAL_LINKS.github,              value: "github.com/ijaspreetsinghh" },
+              { label: "linkedin", href: SOCIAL_LINKS.linkedin,            value: "jaspreetsinghdev" },
+              { label: "github",   href: SOCIAL_LINKS.github,              value: "ijaspreetsinghh" },
             ].map((l) => (
               <div key={l.label} style={{
                 fontFamily: "var(--font-geist-mono)", fontSize: "0.75rem",
-                display: "flex", gap: 14,
+                display: "flex", alignItems: "center", gap: 14,
               }}>
-                <span style={{ color: "var(--muted)", minWidth: 60 }}>{l.label}</span>
+                <span style={{ color: "var(--muted)", minWidth: 60, flexShrink: 0 }}>{l.label}</span>
                 <a href={l.href}
                   target={l.href.startsWith("http") ? "_blank" : undefined}
                   rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="nav-link">
+                  style={{
+                    color: "var(--green)",
+                    textDecoration: "none",
+                    fontFamily: "var(--font-geist-mono)",
+                    fontSize: "0.75rem",
+                    transition: "opacity 0.15s",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.75")}
+                  onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
+                >
                   {l.value}
                 </a>
               </div>

@@ -596,24 +596,67 @@ hr.term {
   .reveal-hidden { opacity: 1; transform: none; }
 }
 
-/* ── Credibility bar grid ── */
+/* ── Credibility bar ── */
 .credibility-grid {
+  display: grid;
   grid-template-columns: repeat(4, 1fr);
 }
+
+.credibility-item {
+  padding: 24px 12px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+/* last item: no right border */
+.credibility-item:last-child {
+  border-right: none;
+}
+
+.credibility-value {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: clamp(1.05rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 5px;
+  word-break: break-word;
+}
+
+.credibility-label {
+  font-size: 0.72rem;
+  color: var(--fg-dim);
+  line-height: 1.4;
+  max-width: 120px;
+  margin: 0 auto;
+}
+
+/* 2-col on tablet */
 @media (max-width: 720px) {
   .credibility-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .credibility-item:nth-child(2) {
+  /* remove right border from even items (right column) */
+  .credibility-item:nth-child(2n) {
     border-right: none;
   }
-  .credibility-item:nth-child(3) {
+  /* add top border to bottom row */
+  .credibility-item:nth-child(3),
+  .credibility-item:nth-child(4) {
     border-top: 1px solid var(--border);
   }
+  .credibility-item {
+    padding: 20px 10px;
+  }
 }
+
+/* tighter on small phones */
 @media (max-width: 400px) {
-  .credibility-grid {
-    grid-template-columns: 1fr 1fr;
+  .credibility-item {
+    padding: 16px 8px;
+  }
+  .credibility-label {
+    font-size: 0.68rem;
   }
 }
 
