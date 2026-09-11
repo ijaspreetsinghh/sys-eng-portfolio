@@ -3,23 +3,35 @@ import { useState } from "react";
 import { projects } from "@/lib/data";
 import Reveal from "@/components/Reveal";
 
-const FILTERS = ["All", "Full-Stack", "AI / SaaS", "Mobile", "Web"];
+const FILTERS = ["All", "ERP / SaaS", "AI / SaaS", "SaaS", "Mobile", "Web", "Full-Stack"];
 
-export default function ProjectList() {
+interface Props {
+  /** e.g. "/work" or "/projects" — defaults to "/work" */
+  basePath?: string;
+}
+
+export default function ProjectList({ basePath = "/work" }: Props) {
   const [active, setActive] = useState("All");
 
+  // Normalise filter: "All" shows everything; otherwise match type exactly
   const filtered = active === "All"
     ? projects
     : projects.filter((p) => p.type === active);
+
+  // Only show filter pills that actually have results
+  const activeFilters = FILTERS.filter(
+    (f) => f === "All" || projects.some((p) => p.type === f)
+  );
 
   return (
     <>
       {/* Filter pills */}
       <div style={{ display: "flex", gap: 8, marginBottom: 32, flexWrap: "wrap" }}>
-        {FILTERS.map((f) => (
+        {activeFilters.map((f) => (
           <button
             key={f}
             onClick={() => setActive(f)}
+            aria-pressed={active === f}
             style={{
               fontFamily: "var(--font-geist-mono), monospace",
               fontSize: "0.72rem",
@@ -51,55 +63,60 @@ export default function ProjectList() {
         )}
         {filtered.map((p, i) => (
           <Reveal key={`${active}-${p.id}`} delay={i * 60}>
-          <a href={`/projects/${p.id}`} className="project-card">
-            <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
-              <div style={{ flex: 1 }}>
-                <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap" }}>
-                  <span style={{
-                    fontFamily: "var(--font-geist-mono)",
-                    fontSize: "0.65rem",
-                    color: "var(--green)",
-                    background: "rgba(0,255,136,0.08)",
-                    border: "1px solid rgba(0,255,136,0.2)",
-                    padding: "2px 8px",
-                    borderRadius: 4,
-                    letterSpacing: "0.04em",
-                  }}>
-                    {p.type}
-                  </span>
-                  {(p.index === "01" ||p.index === "02" ||p.index === "03" )&& (
+            <a href={`${basePath}/${p.id}`} className="project-card">
+              <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
+                <div style={{ flex: 1 }}>
+                  {/* Type + flagship badges */}
+                  <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap" }}>
                     <span style={{
                       fontFamily: "var(--font-geist-mono)",
                       fontSize: "0.65rem",
-                      color: "#f59e0b",
-                      background: "rgba(245,158,11,0.08)",
-                      border: "1px solid rgba(245,158,11,0.2)",
+                      color: "var(--green)",
+                      background: "rgba(0,255,136,0.08)",
+                      border: "1px solid rgba(0,255,136,0.2)",
                       padding: "2px 8px",
                       borderRadius: 4,
+                      letterSpacing: "0.04em",
                     }}>
-                      ★ Flagship
+                      {p.type}
                     </span>
-                  )}
+                    {(p.index === "01" || p.index === "02" || p.index === "03") && (
+                      <span style={{
+                        fontFamily: "var(--font-geist-mono)",
+                        fontSize: "0.65rem",
+                        color: "#f59e0b",
+                        background: "rgba(245,158,11,0.08)",
+                        border: "1px solid rgba(245,158,11,0.2)",
+                        padding: "2px 8px",
+                        borderRadius: 4,
+                      }}>
+                        ★ Flagship
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "var(--fg)", marginBottom: 6 }}>
+                    {p.name}
+                  </h3>
+                  <p style={{ fontSize: "0.83rem", color: "var(--fg-dim)", lineHeight: 1.6, marginBottom: 12 }}>
+                    {p.desc}
+                  </p>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                    {p.tags.map((t) => <span key={t} className="tag">{t}</span>)}
+                  </div>
                 </div>
-                <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "var(--fg)", marginBottom: 6 }}>
-                  {p.name}
-                </h3>
-                <p style={{ fontSize: "0.83rem", color: "var(--fg-dim)", lineHeight: 1.6, marginBottom: 12 }}>
-                  {p.desc}
-                </p>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                  {p.tags.map((t) => <span key={t} className="tag">{t}</span>)}
-                </div>
+
+                <span style={{
+                  fontFamily: "var(--font-geist-mono)",
+                  fontSize: "0.9rem",
+                  color: "var(--muted)",
+                  flexShrink: 0,
+                  marginTop: 2,
+                }}>
+                  ↗
+                </span>
               </div>
-              <span style={{
-                fontFamily: "var(--font-geist-mono)",
-                fontSize: "0.9rem",
-                color: "var(--muted)",
-                flexShrink: 0,
-                marginTop: 2,
-              }}>↗</span>
-            </div>
-          </a>
+            </a>
           </Reveal>
         ))}
       </div>

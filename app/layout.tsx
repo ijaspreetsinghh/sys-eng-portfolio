@@ -26,65 +26,52 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Jaspreet Singh — Next.js & Flutter Developer | SaaS · ERP · Mobile Apps",
+    default: "Jaspreet Singh — Full-Stack Developer & Founder",
     template: "%s | Jaspreet Singh",
   },
   description:
-    "Full-stack developer with 6+ years shipping multi-tenant SaaS, ERP platforms, and cross-platform Flutter apps. Next.js, TypeScript, PostgreSQL, Supabase. Available for remote work.",
+    "Full-stack developer and founder with 7+ years building production-grade SaaS, ERP systems, mobile apps, and AI-powered software. Available for remote roles and technology partnerships.",
   keywords: [
-    // What he's built — most specific, highest intent
-    "multi-tenant SaaS developer",
-    "ERP developer Next.js",
-    "Flutter cross-platform app developer",
-    "Next.js PostgreSQL developer",
-    "Flutter Supabase developer",
-    "AI-powered SaaS developer",
-    // Problem-space searches
-    "full-stack developer SaaS",
-    "full-stack developer ERP system",
-    "mobile app developer Flutter",
-    "cross-platform app developer",
-    "Next.js developer remote",
-    "Flutter developer remote",
-    // Stack-specific hire searches
-    "Next.js TypeScript developer",
-    "Supabase developer",
-    "PostgreSQL developer",
-    "React developer India",
-    "Flutter developer India",
-    // Name
-    "Jaspreet Singh developer",
-    "Jaspreet Singh Next.js",
-    "Jaspreet Singh Flutter",
+    // Identity
+    "Jaspreet Singh", "Jaspreet Singh developer", "Jaspreet Singh full-stack",
+    // Role
+    "full-stack developer India", "software developer India",
+    "full-stack developer Punjab", "software developer Punjab",
+    "full-stack developer Hoshiarpur",
+    // Capabilities
+    "SaaS developer India", "ERP developer India", "mobile app developer India",
+    "AI developer India", "Flutter developer India", "Next.js developer India",
+    "business automation developer India",
+    // Hire intent
+    "hire full-stack developer India", "remote software developer India",
+    "technology partner India",
   ],
   authors: [{ name: "Jaspreet Singh", url: SITE_URL }],
   creator: "Jaspreet Singh",
   robots: { index: true, follow: true },
   alternates: { canonical: SITE_URL },
-  // Add your Google Search Console verification token here once you have it:
-  // verification: { google: "YOUR_GOOGLE_VERIFICATION_TOKEN" },
   openGraph: {
     type: "website",
-    siteName: "Jaspreet Singh — Full-Stack Systems Engineer",
+    siteName: "Jaspreet Singh — Full-Stack Developer & Founder",
     locale: "en_US",
     url: "/",
-    title: "Jaspreet Singh — Full-Stack Engineer | Next.js · Flutter · DevOps",
+    title: "Jaspreet Singh — Full-Stack Developer & Founder",
     description:
-      "Full-stack systems engineer with 6+ years building production-grade SaaS, ERP, and mobile apps. Available for remote roles globally.",
+      "Full-stack developer and founder building production-grade web, mobile, SaaS, and business systems for companies in India and worldwide.",
     images: [
       {
         url: "/jaspreetsingh.jpeg",
         width: 800,
         height: 800,
-        alt: "Jaspreet Singh — Full-Stack Systems Engineer",
+        alt: "Jaspreet Singh — Full-Stack Developer & Founder",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jaspreet Singh — Full-Stack Engineer for Hire",
+    title: "Jaspreet Singh — Full-Stack Developer & Founder",
     description:
-      "Full-stack systems engineer with 6+ years building production-grade SaaS, ERP, and mobile apps. Available for remote roles globally.",
+      "Full-stack developer and founder with 7+ years building SaaS, ERP, mobile apps, and AI software.",
     images: ["/jaspreetsingh.jpeg"],
   },
 };

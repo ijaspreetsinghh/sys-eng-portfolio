@@ -578,3 +578,166 @@ hr.term {
   }
   .reveal-hidden { opacity: 1; transform: none; }
 }
+
+/* ── Credibility bar grid ── */
+.credibility-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (max-width: 720px) {
+  .credibility-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .credibility-item:nth-child(2) {
+    border-right: none;
+  }
+  .credibility-item:nth-child(3) {
+    border-top: 1px solid var(--border);
+  }
+}
+@media (max-width: 400px) {
+  .credibility-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ── Tech partner cards ── */
+.tech-partner-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+@supports (backdrop-filter: blur(1px)) {
+  .tech-partner-card {
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+  }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .tech-partner-card { background: var(--card); }
+}
+.tech-partner-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,255,136,0.4), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.tech-partner-card:hover::before { opacity: 1; }
+.tech-partner-card:hover {
+  border-color: rgba(0,255,136,0.2);
+  background: var(--card-hover);
+  transform: translateY(-2px);
+}
+.tech-partner-card:hover .card-arrow {
+  opacity: 1 !important;
+}
+
+/* ── Service cards ── */
+.service-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  text-decoration: none;
+  display: block;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+@supports (backdrop-filter: blur(1px)) {
+  .service-card {
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+  }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .service-card { background: var(--card); }
+}
+.service-card:hover {
+  border-color: rgba(0,255,136,0.2);
+  background: var(--card-hover);
+  transform: translateY(-1px);
+}
+
+/* Large service card (services index page) */
+.service-card-lg {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+}
+
+/* ── Grid auto-320 ── */
+.grid-auto-320 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+@media (max-width: 480px) {
+  .grid-auto-320 { grid-template-columns: 1fr; }
+}
+
+/* ── Service detail 2-col (main + sidebar) ── */
+.service-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 48px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .service-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .service-detail-grid aside {
+    order: -1;
+  }
+}
+
+/* ── Studio card responsive ── */
+.studio-card {
+  grid-template-columns: 1fr auto;
+}
+@media (max-width: 600px) {
+  .studio-card {
+    grid-template-columns: 1fr;
+  }
+  .studio-meta { display: none; }
+}
+
+/* ── Studio distinction grid ── */
+.studio-distinction-grid {
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 600px) {
+  .studio-distinction-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Process step responsive ── */
+.process-step {
+  grid-template-columns: 56px 1fr;
+  gap: 0 24px;
+}
+@media (max-width: 480px) {
+  .process-step {
+    grid-template-columns: 40px 1fr;
+    gap: 0 12px;
+  }
+}
+
+/* ── Project card meta grid (problem/outcome) ── */
+.project-card-meta {
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 540px) {
+  .project-card-meta {
+    grid-template-columns: 1fr;
+  }
+}

@@ -2,48 +2,34 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import CTASection from "@/components/CTASection";
 import Reveal from "@/components/Reveal";
-import { about, SOCIAL_LINKS } from "@/lib/data";
-import ContactSection from "@/components/ContactSection";
+import { about, SOCIAL_LINKS, studio } from "@/lib/data";
 import { safeJsonLd, profilePageSchema, breadcrumbSchema } from "@/lib/jsonld";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
 
 export const metadata: Metadata = {
-  title: "About Jaspreet Singh — Hire a Full-Stack Engineer",
+  title: "About — Jaspreet Singh, Full-Stack Developer & Founder",
   description:
-    "Jaspreet Singh — full-stack systems engineer with 6+ years experience. Available for remote full-time roles and freelance projects. Expert in Next.js, Flutter, Python, DevOps, and AI integration. Based in Punjab, India.",
+    "Jaspreet Singh — full-stack developer and founder with 7+ years building production-grade SaaS, ERP systems, mobile apps, and AI-powered software. Available for remote roles and technology partnerships.",
   keywords: [
-    "hire full-stack developer",
-    "full-stack engineer available for hire",
-    "remote software engineer India",
-    "Next.js developer available",
-    "Flutter developer for hire",
-    "Jaspreet Singh",
-    "full-stack developer Punjab India",
-    "software engineer 6 years experience",
+    "Jaspreet Singh developer", "full-stack developer Punjab India",
+    "software developer founder India", "hire full-stack developer",
+    "remote software engineer India", "Next.js Flutter developer",
   ],
   alternates: { canonical: `${SITE_URL}/about` },
   openGraph: {
     type: "profile",
-    title: "About Jaspreet Singh — Hire a Full-Stack Engineer",
-    description:
-      "Full-stack systems engineer with 6+ years experience. Available for remote roles. Expert in Next.js, Flutter, Python, DevOps, and AI integration.",
+    title: "About Jaspreet Singh — Full-Stack Developer & Founder",
+    description: "Full-stack developer and founder with 7+ years building production-grade software.",
     url: "/about",
-    images: [
-      {
-        url: `${SITE_URL}/jaspreetsingh.jpeg`,
-        width: 800,
-        height: 800,
-        alt: "Jaspreet Singh — Full-Stack Systems Engineer",
-      },
-    ],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Jaspreet Singh" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Jaspreet Singh — Hire a Full-Stack Engineer",
-    description:
-      "Full-stack systems engineer with 6+ years experience. Available for remote roles. Expert in Next.js, Flutter, Python, DevOps, and AI integration.",
+    title: "About Jaspreet Singh — Full-Stack Developer & Founder",
+    description: "Full-stack developer and founder with 7+ years building production-grade software.",
     images: [`${SITE_URL}/jaspreetsingh.jpeg`],
   },
 };
@@ -58,17 +44,15 @@ export default function AboutPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: safeJsonLd(
-            breadcrumbSchema(SITE_URL, [
-              { name: "Home", path: "/" },
-              { name: "About", path: "/about" },
-            ])
-          ),
+          __html: safeJsonLd(breadcrumbSchema(SITE_URL, [
+            { name: "Home", path: "/" },
+            { name: "About", path: "/about" },
+          ])),
         }}
       />
       <Nav />
 
-      {/* ── Profile hero — black bg ── */}
+      {/* Profile hero */}
       <div style={{ background: "#000", borderBottom: "1px solid var(--border)" }}>
         <div style={{
           maxWidth: "var(--max-w-prose)",
@@ -93,7 +77,7 @@ export default function AboutPage() {
           }}>
             <Image
               src="/jaspreetsingh.jpeg"
-              alt="Jaspreet Singh"
+              alt="Jaspreet Singh — Full-Stack Developer & Founder"
               fill
               sizes="200px"
               style={{ objectFit: "cover", objectPosition: "top center" }}
@@ -126,23 +110,23 @@ export default function AboutPage() {
               </h1>
               <p style={{
                 fontFamily: "var(--font-geist-mono)",
-                fontSize: "0.72rem",
+                fontSize: "0.78rem",
                 color: "var(--green)",
                 letterSpacing: "0.04em",
                 marginBottom: 6,
               }}>
-                pronounced &ldquo;{about.pronunciation}&rdquo;
+                Full-Stack Developer · Founder
               </p>
               <p style={{
                 fontFamily: "var(--font-geist-mono)",
                 fontSize: "0.7rem",
                 color: "var(--muted)",
-                marginBottom: 20,
+                marginBottom: 16,
               }}>
                 📍 {about.location}
               </p>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                {["Full-Stack Engineer", "6+ yrs", "Open to remote"].map((chip) => (
+                {["Full-Stack Developer", "7+ yrs", "Open to remote", "Founder"].map((chip) => (
                   <span key={chip} style={{
                     fontFamily: "var(--font-geist-mono)",
                     fontSize: "0.65rem",
@@ -164,6 +148,26 @@ export default function AboutPage() {
 
       <div className="page-wrap-prose">
 
+        {/* Dual positioning statement */}
+        <Reveal direction="up">
+          <div style={{ marginBottom: 48 }}>
+            <div className="grid-2" style={{ marginBottom: 24 }}>
+              <div style={{ padding: "20px", background: "var(--card)", border: "1px solid var(--border)", borderRadius: 8 }}>
+                <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", color: "var(--muted)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 8 }}>For recruiters & teams</p>
+                <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.7 }}>Senior full-stack developer with 7+ years across web, mobile, and backend. Available for remote full-time roles globally. Experienced with Next.js, Flutter, TypeScript, PostgreSQL, and production DevOps.</p>
+                <a href="/jaspreetcv.pdf" download className="btn-secondary" style={{ marginTop: 14, fontSize: "0.75rem" }}>↓ Download Resume</a>
+              </div>
+              <div style={{ padding: "20px", background: "rgba(0,255,136,0.03)", border: "1px solid rgba(0,255,136,0.12)", borderRadius: 8 }}>
+                <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", color: "var(--green)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 8 }}>For businesses</p>
+                <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.7 }}>I take projects from idea to production — architecture, development, deployment, and maintenance. Available as a technology partner for businesses that need custom software built and maintained properly.</p>
+                <a href="/contact" className="btn-primary" style={{ marginTop: 14, fontSize: "0.75rem" }}>Start a conversation</a>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        <hr className="term" style={{ marginBottom: 48 }} />
+
         {/* Bio */}
         <Reveal direction="up">
           <div style={{ display: "flex", flexDirection: "column", gap: 16, marginBottom: 56 }}>
@@ -179,12 +183,13 @@ export default function AboutPage() {
 
         {/* Experience */}
         <div style={{ marginBottom: 56 }}>
-          <Reveal direction="up"><p className="section-label" style={{ marginBottom: 28 }}>experience</p></Reveal>
+          <Reveal direction="up">
+            <p className="section-label" style={{ marginBottom: 28 }}>Experience</p>
+          </Reveal>
           <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
             {about.experience.map((job, i) => (
               <Reveal key={i} delay={i * 60}>
                 <div style={{ borderTop: "1px solid var(--border)", padding: "24px 0" }}>
-                  {/* Header row */}
                   <div style={{
                     display: "flex",
                     justifyContent: "space-between",
@@ -198,18 +203,14 @@ export default function AboutPage() {
                         {job.role}
                       </p>
                       <p style={{ fontSize: "0.82rem", color: "var(--green)", fontFamily: "var(--font-geist-mono)" }}>
-                        <a
-                          href={job.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{ color: "var(--green)", textDecoration: "none" }}
-                        >
-                          {job.company} ↗
-                        </a>
+                        {job.url ? (
+                          <a href={job.url} target="_blank" rel="noopener noreferrer"
+                            style={{ color: "var(--green)", textDecoration: "none" }}>
+                            {job.company} ↗
+                          </a>
+                        ) : job.company}
                       </p>
-                      <p style={{ fontSize: "0.75rem", color: "var(--muted)", marginTop: 2 }}>
-                        {job.location}
-                      </p>
+                      <p style={{ fontSize: "0.75rem", color: "var(--muted)", marginTop: 2 }}>{job.location}</p>
                     </div>
                     <span style={{
                       fontFamily: "var(--font-geist-mono)",
@@ -226,21 +227,17 @@ export default function AboutPage() {
                     </span>
                   </div>
 
-                  {/* Bullets */}
                   {job.bullets && job.bullets.length > 0 && (
-                    <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 14 }}>
+                    <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 12 }}>
                       {job.bullets.map((b, j) => (
                         <p key={j} className="list-item" style={{ fontSize: "0.83rem" }}>{b}</p>
                       ))}
                     </div>
                   )}
 
-                  {/* Stack tags */}
                   {job.stack && job.stack.length > 0 && (
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10 }}>
-                      {job.stack.map((t) => (
-                        <span key={t} className="tag">{t}</span>
-                      ))}
+                      {job.stack.map((t) => <span key={t} className="tag">{t}</span>)}
                     </div>
                   )}
                 </div>
@@ -254,7 +251,9 @@ export default function AboutPage() {
 
         {/* Education */}
         <div style={{ marginBottom: 56 }}>
-          <Reveal direction="up"><p className="section-label" style={{ marginBottom: 28 }}>education</p></Reveal>
+          <Reveal direction="up">
+            <p className="section-label" style={{ marginBottom: 28 }}>Education</p>
+          </Reveal>
           <div style={{ display: "flex", flexDirection: "column" }}>
             {about.education.map((edu, i) => (
               <Reveal key={i} delay={i * 60}>
@@ -268,9 +267,7 @@ export default function AboutPage() {
                   gap: 8,
                 }}>
                   <div>
-                    <p style={{ fontSize: "0.88rem", fontWeight: 500, color: "var(--fg)", marginBottom: 3 }}>
-                      {edu.degree}
-                    </p>
+                    <p style={{ fontSize: "0.88rem", fontWeight: 500, color: "var(--fg)", marginBottom: 3 }}>{edu.degree}</p>
                     <p style={{ fontSize: "0.78rem", color: "var(--muted)" }}>{edu.institution}</p>
                   </div>
                   <span style={{
@@ -290,36 +287,42 @@ export default function AboutPage() {
 
         <hr className="term" style={{ marginBottom: 48 }} />
 
-        {/* Certifications */}
+        {/* Studio */}
         <div style={{ marginBottom: 56 }}>
-          <Reveal direction="up"><p className="section-label" style={{ marginBottom: 20 }}>certifications</p></Reveal>
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            {about.certifications.map((cert, i) => (
-              <Reveal key={cert} delay={i * 50}>
-                <p className="list-item">{cert}</p>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal direction="up">
+            <p className="section-label" style={{ marginBottom: 20 }}>Studio</p>
+            <div style={{
+              background: "var(--card)",
+              border: "1px solid var(--border)",
+              borderRadius: 8,
+              padding: "24px",
+            }}>
+              <h2 style={{ fontSize: "1.05rem", fontWeight: 600, color: "var(--fg)", marginBottom: 6 }}>
+                {studio.name}
+              </h2>
+              <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.72rem", color: "var(--green)", marginBottom: 12 }}>
+                {studio.tagline}
+              </p>
+              <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.7, marginBottom: 16, maxWidth: 480 }}>
+                {studio.description}
+              </p>
+              <a href={studio.url} target="_blank" rel="noopener noreferrer" className="btn-secondary" style={{ fontSize: "0.78rem" }}>
+                Visit {studio.name} ↗
+              </a>
+            </div>
+          </Reveal>
         </div>
 
         <hr className="term" style={{ marginBottom: 48 }} />
 
         {/* Contact */}
         <div style={{ marginBottom: 16 }}>
-          <p className="section-label" style={{ marginBottom: 20 }}>contact</p>
-          <a
-            href="/jaspreetcv.pdf"
-            download
-            className="btn-primary"
-            style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 24 }}
-          >
-            ↓ Download Resume
-          </a>
+          <p className="section-label" style={{ marginBottom: 20 }}>Contact</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {[
               { label: "email", value: SOCIAL_LINKS.email, href: `mailto:${SOCIAL_LINKS.email}` },
               { label: "github", value: "github.com/ijaspreetsinghh", href: SOCIAL_LINKS.github },
-              { label: "linkedin", value: "linkedin.com/in/ijaspreetsinghh", href: SOCIAL_LINKS.linkedin },
+              { label: "linkedin", value: "linkedin.com/in/jaspreetsinghdev", href: SOCIAL_LINKS.linkedin },
             ].map((c) => (
               <div key={c.label} style={{
                 fontFamily: "var(--font-geist-mono), monospace",
@@ -329,12 +332,10 @@ export default function AboutPage() {
                 flexWrap: "wrap",
               }}>
                 <span style={{ color: "var(--muted)", minWidth: 72 }}>{c.label}</span>
-                <a
-                  href={c.href}
+                <a href={c.href}
                   target={c.href.startsWith("http") ? "_blank" : undefined}
                   rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  style={{ color: "var(--green)", textDecoration: "none" }}
-                >
+                  style={{ color: "var(--green)", textDecoration: "none" }}>
                   {c.value}
                 </a>
               </div>
@@ -345,7 +346,7 @@ export default function AboutPage() {
       </div>
 
       <hr className="term" />
-      <ContactSection />
+      <CTASection />
       <hr className="term" />
       <Footer />
     </main>

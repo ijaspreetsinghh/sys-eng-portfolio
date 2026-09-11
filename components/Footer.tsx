@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
-import { SOCIAL_LINKS } from "@/lib/data";
+import { SOCIAL_LINKS, studio } from "@/lib/data";
 import Reveal from "@/components/Reveal";
 
 const CalButton = dynamic(() => import("@/components/CalButton"), { ssr: false });
@@ -10,9 +10,12 @@ const YEAR = new Date().getFullYear();
 
 const navLinks = [
   { label: "Home",      href: "/" },
-  { label: "Projects",  href: "/projects" },
+  { label: "Work",      href: "/work" },
+  { label: "Services",  href: "/services" },
   { label: "Stack",     href: "/stack" },
   { label: "About",     href: "/about" },
+  { label: "Studio",    href: "/studio" },
+  { label: "Contact",   href: "/contact" },
 ];
 
 const connectLinks = [
@@ -150,7 +153,9 @@ export default function Footer() {
               color: "var(--fg)",
               marginBottom: 8,
             }}>
-              <span style={{ color: "var(--green)" }}>~/</span>dev.jaspreetsingh
+              <span style={{ color: "var(--green)" }}>JS</span>
+              <span style={{ color: "var(--border-bright)", margin: "0 4px" }}>·</span>
+              <span style={{ color: "var(--fg-dim)", fontSize: "0.78rem" }}>jaspreetsingh.dev</span>
             </p>
             <p style={{ fontSize: "0.8rem", color: "var(--fg-dim)", maxWidth: 240, lineHeight: 1.6, marginBottom: 16 }}>
               Building production-grade systems with a focus on reliability, performance, and clean architecture.
@@ -169,9 +174,9 @@ export default function Footer() {
               marginBottom:20,
             }}> 
               <p><span style={{ color: "var(--green)" }}>$</span> whoami</p>
-              <p style={{ color: "#00cfff" }}>full_stack_systems_engineer</p>
+              <p style={{ color: "#00cfff" }}>full_stack_developer_founder</p>
               <p><span style={{ color: "var(--green)" }}>$</span> status</p>
-              <p style={{ color: "#00cfff" }}>open_to_work=true</p>
+              <p style={{ color: "#00cfff" }}>available_for_projects=true</p>
               <p>
                 <span style={{ color: "var(--green)" }}>$</span>{" "}
                 <span className="cursor" aria-hidden="true" />
@@ -292,7 +297,11 @@ export default function Footer() {
           gap: 8,
         }}>
           <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.68rem", color: "var(--muted)" }}>
-            © {YEAR} Jaspreet Singh
+            © {YEAR} Jaspreet Singh ·{" "}
+            <a href={studio.url} target="_blank" rel="noopener noreferrer"
+              style={{ color: "var(--muted)", textDecoration: "none" }}>
+              {studio.name}
+            </a>
           </span>
           <span style={{
             display: "inline-flex",

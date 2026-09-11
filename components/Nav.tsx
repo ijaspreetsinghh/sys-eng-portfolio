@@ -4,12 +4,15 @@ import { useState, useEffect } from "react";
 import { SOCIAL_LINKS } from "@/lib/data";
 
 const navLinks = [
-  { href: "/", label: "~/" },
-  { href: "/projects", label: "projects" },
-  { href: "/stack", label: "stack" },
+  { href: "/", label: "home" },
+  { href: "/work", label: "work" },
+  { href: "/services", label: "services" },
   { href: "/about", label: "about" },
-  { href: SOCIAL_LINKS.github, label: "github", external: true },
-  { href: SOCIAL_LINKS.linkedin, label: "linkedin", external: true },
+  { href: "/contact", label: "contact" },
+];
+
+const externalLinks = [
+  { href: SOCIAL_LINKS.github, label: "github" },
 ];
 
 export default function Nav() {
@@ -23,16 +26,19 @@ export default function Nav() {
   }, []);
 
   return (
-    <header className={scrolled ? "nav-scrolled" : ""} style={{
-      borderBottom: "1px solid var(--border)",
-      position: "sticky",
-      top: 0,
-      zIndex: 50,
-      background: "rgba(10,10,10,0.92)",
-      backdropFilter: "blur(16px)",
-      WebkitBackdropFilter: "blur(16px)",
-      transition: "border-color 0.3s, box-shadow 0.3s",
-    }}>
+    <header
+      className={scrolled ? "nav-scrolled" : ""}
+      style={{
+        borderBottom: "1px solid var(--border)",
+        position: "sticky",
+        top: 0,
+        zIndex: 50,
+        background: "rgba(10,10,10,0.92)",
+        backdropFilter: "blur(16px)",
+        WebkitBackdropFilter: "blur(16px)",
+        transition: "border-color 0.3s, box-shadow 0.3s",
+      }}
+    >
       {/* Top bar */}
       <div style={{
         maxWidth: "var(--max-w)",
@@ -51,36 +57,43 @@ export default function Nav() {
           textDecoration: "none",
           letterSpacing: "0.02em",
           flexShrink: 0,
+          display: "flex",
+          alignItems: "center",
+          gap: 4,
         }}>
-          <span style={{ color: "var(--green)" }}>~/</span>dev.jaspreetsingh
+          <span style={{ color: "var(--green)" }}>JS</span>
+          <span style={{ color: "var(--border-bright)", margin: "0 2px" }}>·</span>
+          <span style={{ color: "var(--fg-dim)", fontSize: "0.78rem" }}>jaspreetsingh.dev</span>
         </Link>
 
-        {/* Desktop nav — hidden on mobile via CSS */}
-        <nav className="nav-desktop" style={{ gap: 28, alignItems: "center" }} aria-label="Main navigation">
-          {navLinks.map((l) =>
-            l.external ? (
-              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="nav-link">
-                {l.label}
-              </a>
-            ) : (
-              <a
-                key={l.href}
-                href={l.href}
-                className="nav-link"
-                style={l.label === "~/" ? {
-                  color: "var(--green)",
-                  paddingRight: 16,
-                  borderRight: "1px solid var(--border-bright)",
-                  marginRight: -4,
-                } : {}}
-              >
-                {l.label}
-              </a>
-            )
-          )}
+        {/* Desktop nav */}
+        <nav className="nav-desktop" style={{ gap: 24, alignItems: "center" }} aria-label="Main navigation">
+          {navLinks.map((l) => (
+            <Link key={l.href} href={l.href} className="nav-link">
+              {l.label}
+            </Link>
+          ))}
+          {externalLinks.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-link"
+            >
+              {l.label}
+            </a>
+          ))}
+          <a
+            href="/contact"
+            className="btn-primary"
+            style={{ fontSize: "0.76rem", padding: "7px 16px", minHeight: 36 }}
+          >
+            Hire Me
+          </a>
         </nav>
 
-        {/* Hamburger — visible on mobile via CSS */}
+        {/* Hamburger */}
         <button
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
@@ -105,11 +118,11 @@ export default function Nav() {
         </button>
       </div>
 
-      {/* Mobile dropdown — rendered in DOM, height animated via max-height */}
+      {/* Mobile dropdown */}
       <div
         aria-hidden={!open}
         style={{
-          maxHeight: open ? "400px" : "0px",
+          maxHeight: open ? "480px" : "0px",
           overflow: "hidden",
           transition: "max-height 0.25s ease",
           background: "rgba(10,10,10,0.98)",
@@ -125,15 +138,14 @@ export default function Nav() {
           }}
         >
           {navLinks.map((l) => (
-            <a
+            <Link
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               style={{
                 fontFamily: "var(--font-geist-mono), monospace",
                 fontSize: "0.88rem",
-                color: l.label === "~/" ? "var(--green)" : "var(--fg-dim)",
+                color: "var(--fg-dim)",
                 textDecoration: "none",
                 padding: "13px 0",
                 borderBottom: "1px solid var(--border)",
@@ -145,8 +157,40 @@ export default function Nav() {
             >
               {l.label}
               <span style={{ color: "var(--muted)", fontSize: "0.7rem" }}>→</span>
+            </Link>
+          ))}
+          {externalLinks.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              onClick={() => setOpen(false)}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                fontFamily: "var(--font-geist-mono), monospace",
+                fontSize: "0.88rem",
+                color: "var(--fg-dim)",
+                textDecoration: "none",
+                padding: "13px 0",
+                borderBottom: "1px solid var(--border)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                letterSpacing: "0.04em",
+              }}
+            >
+              {l.label} ↗
+              <span style={{ color: "var(--muted)", fontSize: "0.7rem" }}>→</span>
             </a>
           ))}
+          <a
+            href="/contact"
+            className="btn-primary"
+            style={{ marginTop: 16, textAlign: "center", justifyContent: "center" }}
+            onClick={() => setOpen(false)}
+          >
+            Hire Me
+          </a>
         </nav>
       </div>
     </header>
