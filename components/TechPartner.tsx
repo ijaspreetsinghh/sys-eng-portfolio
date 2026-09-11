@@ -6,24 +6,24 @@ export default function TechPartner() {
     <section id="partner" className="page-wrap">
       {/* Header */}
       <Reveal direction="up">
-        <div style={{ marginBottom: 48 }}>
+        <div style={{ marginBottom: 36 }}>
           <p className="section-label" style={{ marginBottom: 12 }}>Technology Partner</p>
           <h2 style={{
-            fontSize: "clamp(1.5rem, 3vw, 2.1rem)",
+            fontSize: "clamp(1.3rem, 3vw, 2rem)",
             fontWeight: 700,
             color: "var(--fg)",
             letterSpacing: "-0.03em",
             lineHeight: 1.2,
-            marginBottom: 16,
-            maxWidth: 560,
+            marginBottom: 12,
+            maxWidth: 520,
           }}>
             Technology partner for businesses
           </h2>
           <p style={{
-            fontSize: "0.92rem",
+            fontSize: "0.88rem",
             color: "var(--fg-dim)",
-            lineHeight: 1.75,
-            maxWidth: 560,
+            lineHeight: 1.7,
+            maxWidth: 520,
           }}>
             I&apos;m not just available to write code. I help businesses turn ideas, operational problems,
             and manual processes into reliable software — from initial architecture through to production
@@ -98,15 +98,15 @@ export default function TechPartner() {
       {/* Bottom CTA */}
       <Reveal direction="up" delay={100}>
         <div style={{
-          marginTop: 40,
-          padding: "28px 32px",
+          marginTop: 28,
+          padding: "20px 24px",
           background: "rgba(0,255,136,0.03)",
           border: "1px solid rgba(0,255,136,0.12)",
           borderRadius: 10,
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          gap: 24,
+          gap: 16,
           flexWrap: "wrap",
         }}>
           <div>

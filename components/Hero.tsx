@@ -52,20 +52,20 @@ export default function Hero() {
         </div>
 
         {/* Name + title */}
-        <div className="fade-in-1" style={{ marginBottom: 16 }}>
+        <div className="fade-in-1" style={{ marginBottom: 12 }}>
           <h1 style={{
-            fontSize: "clamp(2.2rem, 5.5vw, 3.6rem)",
+            fontSize: "clamp(2rem, 5.5vw, 3.6rem)",
             fontWeight: 700,
             color: "var(--fg)",
             letterSpacing: "-0.035em",
             lineHeight: 1.08,
-            marginBottom: 10,
+            marginBottom: 8,
           }}>
             Jaspreet Singh
           </h1>
           <p style={{
             fontFamily: "var(--font-geist-mono)",
-            fontSize: "clamp(0.78rem, 1.5vw, 0.92rem)",
+            fontSize: "clamp(0.72rem, 1.5vw, 0.88rem)",
             color: "var(--green)",
             letterSpacing: "0.06em",
             textTransform: "uppercase",
@@ -75,14 +75,14 @@ export default function Hero() {
         </div>
 
         {/* Animated headline */}
-        <div className="fade-in-2" style={{ marginBottom: 24, minHeight: "3.5em" }}>
+        <div className="fade-in-2" style={{ marginBottom: 16, minHeight: "2.8em" }}>
           <p style={{
-            fontSize: "clamp(1.15rem, 2.8vw, 1.6rem)",
+            fontSize: "clamp(1.05rem, 2.8vw, 1.55rem)",
             fontWeight: 600,
             color: "var(--fg)",
             letterSpacing: "-0.02em",
             lineHeight: 1.35,
-            maxWidth: 600,
+            maxWidth: 560,
           }}>
             {displayText}
             {!isDone && <span className="cursor" aria-hidden="true" />}
@@ -92,18 +92,18 @@ export default function Hero() {
 
         {/* Supporting copy */}
         <p className="fade-in-3" style={{
-          fontSize: "0.95rem",
+          fontSize: "0.9rem",
           color: "var(--fg-dim)",
-          maxWidth: 520,
-          lineHeight: 1.8,
-          marginBottom: 32,
+          maxWidth: 500,
+          lineHeight: 1.75,
+          marginBottom: 24,
         }}>
           Full-stack developer and founder building production-grade web, mobile, SaaS, and business
           systems for companies in India and worldwide.
         </p>
 
         {/* CTAs */}
-        <div className="fade-in-4" style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 40 }}>
+        <div className="fade-in-4" style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 28 }}>
           <a href="/work" className="btn-primary">View My Work →</a>
           <a href="/contact" className="btn-secondary">Work With Me</a>
           <a
@@ -119,7 +119,7 @@ export default function Hero() {
         {/* Status + studio row */}
         <div style={{
           display: "flex",
-          gap: 10,
+          gap: 8,
           flexWrap: "wrap",
           alignItems: "center",
         }}>
@@ -179,7 +179,7 @@ export default function Hero() {
 
         {/* Studio reference */}
         <Reveal delay={240}>
-          <div style={{ marginTop: 28 }}>
+          <div style={{ marginTop: 20 }}>
             <p style={{
               fontFamily: "var(--font-geist-mono)",
               fontSize: "0.72rem",

@@ -5,10 +5,10 @@ export default function ProcessSection() {
   return (
     <section id="process" className="page-wrap">
       <Reveal direction="up">
-        <div style={{ marginBottom: 40 }}>
+        <div style={{ marginBottom: 28 }}>
           <p className="section-label" style={{ marginBottom: 8 }}>Process</p>
           <h2 style={{
-            fontSize: "clamp(1.4rem, 3vw, 1.8rem)",
+            fontSize: "clamp(1.3rem, 3vw, 1.8rem)",
             fontWeight: 700,
             color: "var(--fg)",
             letterSpacing: "-0.02em",
@@ -17,7 +17,7 @@ export default function ProcessSection() {
             How I work
           </h2>
           <p style={{
-            fontSize: "0.85rem",
+            fontSize: "0.84rem",
             color: "var(--fg-dim)",
             maxWidth: 480,
             lineHeight: 1.6,
@@ -34,9 +34,9 @@ export default function ProcessSection() {
             <div style={{
               display: "grid",
               gridTemplateColumns: "56px 1fr",
-              gap: "0 24px",
+              gap: "0 20px",
               borderTop: "1px solid var(--border)",
-              padding: "28px 0",
+              padding: "22px 0",
               position: "relative",
             }} className="process-step">
               {/* Step number + vertical line */}

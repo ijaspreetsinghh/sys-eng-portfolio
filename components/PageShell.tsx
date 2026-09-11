@@ -35,8 +35,8 @@ export default function PageShell({
         <div style={{
           maxWidth: "var(--max-w)",
           margin: "0 auto",
-          padding: "48px var(--px) 40px",
-        }}>
+          padding: "40px var(--px) 32px",
+        }} className="page-shell-header">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" style={{ marginBottom: 24 }}>
             <ol style={{

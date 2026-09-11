@@ -4,36 +4,36 @@ export default function CTASection() {
   return (
     <section id="cta" className="page-wrap">
       <Reveal direction="up">
+        {/* No extra padding — page-wrap already provides vertical spacing */}
         <div style={{
           textAlign: "center",
-          padding: "56px var(--px)",
-          maxWidth: 640,
+          maxWidth: 580,
           margin: "0 auto",
         }}>
-          <p className="section-label" style={{ marginBottom: 16, justifyContent: "center" }}>
+          <p className="section-label" style={{ marginBottom: 12, justifyContent: "center" }}>
             Let&apos;s work together
           </p>
           <h2 style={{
-            fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
+            fontSize: "clamp(1.4rem, 3.5vw, 2.2rem)",
             fontWeight: 700,
             color: "var(--fg)",
             letterSpacing: "-0.03em",
             lineHeight: 1.2,
-            marginBottom: 16,
+            marginBottom: 12,
           }}>
             Have a software idea or a problem worth solving?
           </h2>
           <p style={{
-            fontSize: "0.95rem",
+            fontSize: "0.92rem",
             color: "var(--fg-dim)",
-            lineHeight: 1.75,
-            marginBottom: 36,
+            lineHeight: 1.7,
+            marginBottom: 28,
           }}>
             Let&apos;s talk about what you&apos;re trying to build.
           </p>
           <div style={{
             display: "flex",
-            gap: 12,
+            gap: 10,
             justifyContent: "center",
             flexWrap: "wrap",
           }}>

@@ -30,21 +30,27 @@ export default function Infra() {
 
       {/* ── How I Ship ── */}
       <Reveal direction="up">
-      <div style={{ marginBottom: 32 }}>
-        <p className="section-label" style={{ marginBottom: 8 }}>Infrastructure</p>
-        <h2 style={{ fontSize: "1.6rem", fontWeight: 700, color: "var(--fg)", letterSpacing: "-0.02em", marginBottom: 6 }}>
-          How I Ship
-        </h2>
-        <p style={{ fontSize: "0.85rem", color: "var(--fg-dim)", maxWidth: 480, lineHeight: 1.6 }}>
-          Systems thinking from local dev to production. Every project ships with a real deployment strategy.
-        </p>
-      </div>
+        <div style={{ marginBottom: 24 }}>
+          <p className="section-label" style={{ marginBottom: 8 }}>Infrastructure</p>
+          <h2 style={{
+            fontSize: "clamp(1.3rem, 3vw, 1.7rem)",
+            fontWeight: 700,
+            color: "var(--fg)",
+            letterSpacing: "-0.02em",
+            marginBottom: 6,
+          }}>
+            How I Ship
+          </h2>
+          <p style={{ fontSize: "0.85rem", color: "var(--fg-dim)", maxWidth: 480, lineHeight: 1.6 }}>
+            Systems thinking from local dev to production. Every project ships with a real deployment strategy.
+          </p>
+        </div>
       </Reveal>
 
       {/* Infra cards grid */}
       <div className="grid-auto-280" style={{ marginBottom: 16 }}>
         {infraItems.map((item, i) => (
-          <Reveal key={item.label} delay={i * 80}>
+          <Reveal key={item.label} delay={i * 70}>
             <div className="infra-item">
               <p style={{
                 fontFamily: "var(--font-geist-mono)",
@@ -56,10 +62,10 @@ export default function Infra() {
               }}>
                 {item.label}
               </p>
-              <p style={{ fontSize: "0.9rem", color: "var(--fg)", fontWeight: 600, marginBottom: 4 }}>
+              <p style={{ fontSize: "0.88rem", color: "var(--fg)", fontWeight: 600, marginBottom: 4 }}>
                 {item.value}
               </p>
-              <p style={{ fontSize: "0.8rem", color: "var(--fg-dim)", lineHeight: 1.55 }}>
+              <p style={{ fontSize: "0.79rem", color: "var(--fg-dim)", lineHeight: 1.55 }}>
                 {item.detail}
               </p>
             </div>
@@ -69,59 +75,65 @@ export default function Infra() {
 
       {/* Terminal deploy log */}
       <Reveal direction="up" delay={80}>
-      <div style={{
-        background: "#0d0d0d",
-        border: "1px solid var(--border)",
-        borderRadius: 8,
-        padding: "16px 20px",
-        fontFamily: "var(--font-geist-mono)",
-        fontSize: "0.72rem",
-        lineHeight: 1.9,
-        color: "var(--fg-dim)",
-        marginBottom: 64,
-      }} aria-label="Sample deployment log">
-        <p><span style={{ color: "var(--green)" }}>✓</span> Build completed in 23s</p>
-        <p><span style={{ color: "var(--green)" }}>✓</span> Tests passed (142 passing, 0 failing)</p>
-        <p><span style={{ color: "var(--green)" }}>✓</span> Docker image pushed → registry</p>
-        <p><span style={{ color: "var(--green)" }}>✓</span> Deployed to production · 0 downtime</p>
-        <p style={{ marginTop: 4 }}>
-          <span style={{ color: "var(--muted)" }}>$</span>{" "}
-          <span className="cursor" aria-hidden="true" />
-        </p>
-      </div>
+        <div style={{
+          background: "#0d0d0d",
+          border: "1px solid var(--border)",
+          borderRadius: 8,
+          padding: "14px 16px",
+          fontFamily: "var(--font-geist-mono)",
+          fontSize: "0.72rem",
+          lineHeight: 1.8,
+          color: "var(--fg-dim)",
+          marginBottom: 40,
+        }} aria-label="Sample deployment log">
+          <p><span style={{ color: "var(--green)" }}>✓</span> Build completed in 23s</p>
+          <p><span style={{ color: "var(--green)" }}>✓</span> Tests passed (142 passing, 0 failing)</p>
+          <p><span style={{ color: "var(--green)" }}>✓</span> Docker image pushed → registry</p>
+          <p><span style={{ color: "var(--green)" }}>✓</span> Deployed to production · 0 downtime</p>
+          <p style={{ marginTop: 4 }}>
+            <span style={{ color: "var(--muted)" }}>$</span>{" "}
+            <span className="cursor" aria-hidden="true" />
+          </p>
+        </div>
       </Reveal>
 
       {/* ── How I Think ── */}
       <Reveal direction="up">
-      <div style={{ marginBottom: 32 }}>
-        <p className="section-label" style={{ marginBottom: 8 }}>Engineering Philosophy</p>
-        <h2 style={{ fontSize: "1.6rem", fontWeight: 700, color: "var(--fg)", letterSpacing: "-0.02em", marginBottom: 6 }}>
-          How I Think
-        </h2>
-        <p style={{ fontSize: "0.85rem", color: "var(--fg-dim)", maxWidth: 480, lineHeight: 1.6 }}>
-          Engineering isn&apos;t just about writing code. It&apos;s about making the right decisions under constraints.
-        </p>
-      </div>
+        <div style={{ marginBottom: 24 }}>
+          <p className="section-label" style={{ marginBottom: 8 }}>Engineering Philosophy</p>
+          <h2 style={{
+            fontSize: "clamp(1.3rem, 3vw, 1.7rem)",
+            fontWeight: 700,
+            color: "var(--fg)",
+            letterSpacing: "-0.02em",
+            marginBottom: 6,
+          }}>
+            How I Think
+          </h2>
+          <p style={{ fontSize: "0.85rem", color: "var(--fg-dim)", maxWidth: 480, lineHeight: 1.6 }}>
+            Engineering isn&apos;t just about writing code. It&apos;s about making the right decisions under constraints.
+          </p>
+        </div>
       </Reveal>
 
       <div className="grid-auto-280">
         {principles.map((p, i) => (
-          <Reveal key={p.num} delay={i * 80}>
-            <div className="card" style={{ padding: "24px" }}>
+          <Reveal key={p.num} delay={i * 70}>
+            <div className="card" style={{ padding: "20px" }}>
               <p style={{
                 fontFamily: "var(--font-geist-mono)",
-                fontSize: "1.4rem",
+                fontSize: "1.2rem",
                 fontWeight: 700,
                 color: "var(--border-bright)",
-                marginBottom: 10,
+                marginBottom: 8,
                 letterSpacing: "-0.02em",
               }}>
                 {p.num}
               </p>
-              <p style={{ fontSize: "0.92rem", fontWeight: 600, color: "var(--fg)", marginBottom: 8 }}>
+              <p style={{ fontSize: "0.9rem", fontWeight: 600, color: "var(--fg)", marginBottom: 6 }}>
                 {p.title}
               </p>
-              <p style={{ fontSize: "0.82rem", color: "var(--fg-dim)", lineHeight: 1.65 }}>
+              <p style={{ fontSize: "0.81rem", color: "var(--fg-dim)", lineHeight: 1.6 }}>
                 {p.desc}
               </p>
             </div>

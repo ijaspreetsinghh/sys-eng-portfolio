@@ -12,14 +12,14 @@ export default function Projects() {
           display: "flex",
           alignItems: "flex-end",
           justifyContent: "space-between",
-          marginBottom: 40,
+          marginBottom: 28,
           flexWrap: "wrap",
-          gap: 12,
+          gap: 10,
         }}>
           <div>
-            <p className="section-label" style={{ marginBottom: 8 }}>Selected Work</p>
+            <p className="section-label" style={{ marginBottom: 6 }}>Selected Work</p>
             <h2 style={{
-              fontSize: "clamp(1.4rem, 3vw, 1.8rem)",
+              fontSize: "clamp(1.3rem, 3vw, 1.8rem)",
               fontWeight: 700,
               color: "var(--fg)",
               letterSpacing: "-0.02em",
@@ -27,9 +27,9 @@ export default function Projects() {
               Production systems
             </h2>
             <p style={{
-              fontSize: "0.85rem",
+              fontSize: "0.83rem",
               color: "var(--fg-dim)",
-              marginTop: 6,
+              marginTop: 5,
               maxWidth: 480,
               lineHeight: 1.6,
             }}>
@@ -91,9 +91,8 @@ export default function Projects() {
                   {/* Problem → Outcome inline summary */}
                   <div style={{
                     display: "grid",
-                    gridTemplateColumns: "1fr 1fr",
-                    gap: 10,
-                    marginBottom: 14,
+                    gap: 8,
+                    marginBottom: 12,
                   }} className="project-card-meta">
                     <div style={{
                       background: "rgba(255,255,255,0.02)",

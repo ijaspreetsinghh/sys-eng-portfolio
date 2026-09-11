@@ -13,7 +13,7 @@ export default function StudioSection() {
           background: "var(--card)",
           border: "1px solid var(--border)",
           borderRadius: 12,
-          padding: "36px 40px",
+          padding: "24px",
         }} className="studio-card">
           <div>
             <p className="section-label" style={{ marginBottom: 12 }}>Studio</p>

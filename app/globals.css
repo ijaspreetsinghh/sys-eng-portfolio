@@ -26,7 +26,13 @@
 @media (max-width: 768px) {
   :root {
     --px: 20px;
-    --py-section: 48px;
+    --py-section: 40px;
+  }
+}
+@media (max-width: 480px) {
+  :root {
+    --px: 16px;
+    --py-section: 32px;
   }
 }
 
@@ -397,10 +403,13 @@ hr.term {
 .hero-section {
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 88px var(--px) 80px;
+  padding: 80px var(--px) 64px;
 }
 @media (max-width: 768px) {
-  .hero-section { padding-top: 60px; padding-bottom: 56px; }
+  .hero-section { padding-top: 48px; padding-bottom: 40px; }
+}
+@media (max-width: 480px) {
+  .hero-section { padding-top: 36px; padding-bottom: 32px; }
 }
 
 /* ── Case study 2-col on tablet+ ── */
@@ -420,7 +429,7 @@ hr.term {
 /* ── Mindset card ── */
 .mindset-card {
   display: grid;
-  grid-template-columns: 420px 1fr;
+  grid-template-columns: 380px 1fr;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
@@ -429,13 +438,13 @@ hr.term {
 
 .mindset-image-wrap {
   position: relative;
-  min-height: 420px;
+  min-height: 380px;
 }
 
 .mindset-badge {
   position: absolute;
-  bottom: 20px;
-  left: 20px;
+  bottom: 16px;
+  left: 16px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -448,7 +457,7 @@ hr.term {
 }
 
 .mindset-content {
-  padding: 48px 44px;
+  padding: 40px 36px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -459,10 +468,18 @@ hr.term {
     grid-template-columns: 1fr;
   }
   .mindset-image-wrap {
-    min-height: 280px;
+    min-height: 220px;
   }
   .mindset-content {
-    padding: 32px 28px;
+    padding: 28px 24px;
+  }
+}
+@media (max-width: 480px) {
+  .mindset-image-wrap {
+    min-height: 180px;
+  }
+  .mindset-content {
+    padding: 22px 18px;
   }
 }
 
@@ -693,19 +710,25 @@ hr.term {
 @media (max-width: 900px) {
   .service-detail-grid {
     grid-template-columns: 1fr;
+    gap: 32px;
   }
-  .service-detail-grid aside {
-    order: -1;
-  }
+  /* sidebar comes AFTER main on mobile — don't reorder, reads better */
 }
 
 /* ── Studio card responsive ── */
 .studio-card {
   grid-template-columns: 1fr auto;
+  padding: 28px;
+}
+@media (max-width: 768px) {
+  .studio-card {
+    padding: 20px;
+  }
 }
 @media (max-width: 600px) {
   .studio-card {
     grid-template-columns: 1fr;
+    padding: 18px;
   }
   .studio-meta { display: none; }
 }
@@ -736,8 +759,48 @@ hr.term {
 .project-card-meta {
   grid-template-columns: 1fr 1fr;
 }
-@media (max-width: 540px) {
+@media (max-width: 600px) {
   .project-card-meta {
     grid-template-columns: 1fr;
   }
+}
+
+/* ── PageShell header responsive padding ── */
+.page-shell-header {
+  padding: 40px var(--px) 32px;
+}
+@media (max-width: 768px) {
+  .page-shell-header {
+    padding: 28px var(--px) 24px;
+  }
+}
+@media (max-width: 480px) {
+  .page-shell-header {
+    padding: 22px var(--px) 18px;
+  }
+}
+
+/* ── Service/industry/location page body responsive padding ── */
+.page-body-wrap {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 48px var(--px);
+}
+@media (max-width: 768px) {
+  .page-body-wrap {
+    padding: 32px var(--px);
+  }
+}
+@media (max-width: 480px) {
+  .page-body-wrap {
+    padding: 24px var(--px);
+  }
+}
+
+/* ── Reduce section gap on mobile within service/industry pages ── */
+@media (max-width: 768px) {
+  .section-gap { margin-bottom: 32px !important; }
+}
+@media (max-width: 480px) {
+  .section-gap { margin-bottom: 24px !important; }
 }

@@ -140,7 +140,7 @@ export default function Footer() {
       <div className="footer-grid" style={{
         maxWidth: "var(--max-w)",
         margin: "0 auto",
-        padding: "48px var(--px) 32px",
+        padding: "40px var(--px) 24px",
         position: "relative",
         zIndex: 1,
       }}>
@@ -290,7 +290,7 @@ export default function Footer() {
         <div style={{
           maxWidth: "var(--max-w)",
           margin: "0 auto",
-          padding: "14px var(--px)",
+          padding: "12px var(--px)",
           display: "flex",
           justifyContent: "space-between",
           flexWrap: "wrap",
@@ -327,7 +327,7 @@ export default function Footer() {
         position: "relative",
         zIndex: 1,
         textAlign: "center",
-        paddingBottom: 24,
+        paddingBottom: 16,
         paddingTop: 4,
       }}>
         <span style={{

@@ -49,26 +49,26 @@ export default function Mindset() {
         {/* Content panel */}
         <Reveal direction="right" delay={100}>
         <div className="mindset-content">
-          <p className="section-label" style={{ marginBottom: 16 }}>Philosophy</p>
+          <p className="section-label" style={{ marginBottom: 12 }}>Philosophy</p>
 
           <h2 style={{
-            fontSize: "clamp(1.5rem, 3vw, 2.1rem)",
+            fontSize: "clamp(1.3rem, 3vw, 2rem)",
             fontWeight: 700,
             color: "var(--fg)",
             letterSpacing: "-0.03em",
             lineHeight: 1.15,
-            marginBottom: 24,
+            marginBottom: 16,
           }}>
             {headingParts[0]}
             <span style={{ color: "var(--green)" }}>{mindset.accent}</span>
           </h2>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {mindset.paragraphs.map((p, i) => (
               <p key={i} style={{
-                fontSize: "0.88rem",
+                fontSize: "0.86rem",
                 color: "var(--fg-dim)",
-                lineHeight: 1.75,
+                lineHeight: 1.7,
               }}>
                 {p}
               </p>
@@ -78,7 +78,7 @@ export default function Mindset() {
           <a
             href="/about"
             className="btn-secondary"
-            style={{ marginTop: 28, alignSelf: "flex-start" }}
+            style={{ marginTop: 20, alignSelf: "flex-start" }}
           >
             More about me →
           </a>
