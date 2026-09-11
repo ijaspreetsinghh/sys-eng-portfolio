@@ -160,26 +160,26 @@ export const credibilityStats = [
 // ─────────────────────────────────────────────
 export const projects = [
   {
-    id: "uk-driving-saas",
+    id: "bookdrive",
     index: "01",
-    name: "UK Driving Theory Test SaaS",
-    desc: "AI-powered driving theory test preparation platform for the UK market — adaptive quizzes, gamification, and competitive learning mechanics.",
+    name: "BookDrive — AI-Driven CRM for Driving Instructors",
+    desc: "AI-powered CRM and theory-test preparation platform for UK driving instructors — intelligent scheduling, automated reminders, adaptive quizzes, and gamification built on OpenAI GPT-4.",
     tags: ["Next.js", "TypeScript", "OpenAI API", "Tailwind CSS"],
     type: "AI / SaaS",
-    liveUrl: "Under NDA",
+    liveUrl: "https://bookdrive.io",
     problem:
-      "Learner drivers in the UK often struggle with repetitive and outdated theory test preparation methods. Most existing platforms rely on static question banks with minimal engagement or personalised learning paths, leading to reduced retention and inconsistent pass rates.",
+      "UK driving instructors managed scheduling, student communication, and theory-test preparation across separate disconnected tools — no single platform combined CRM, reminders, and intelligent learning support.",
     solution:
-      "Developed an AI-powered learning platform that dynamically generates contextual driving theory questions aligned with UK Highway Code standards. The system adapts quiz difficulty based on user performance and introduces gamified engagement through streaks, achievements, and public leaderboards.",
+      "Built an AI-powered CRM that combines smart scheduling, automated reminders, and a gamified theory-test preparation module using OpenAI GPT-4 — giving instructors and students one unified platform.",
     implementation:
-      "Built a scalable full-stack application using Next.js and TypeScript with an AI-driven content pipeline powered by OpenAI APIs. Implemented validation and confidence-scoring layers to review AI-generated content before publication. Designed gamification systems including rankings, streak tracking, badges, and adaptive learning flows to improve user retention.",
+      "Built on Next.js and TypeScript with an AI-driven content pipeline powered by OpenAI GPT-4. Implemented confidence-scoring validation layers for AI-generated content. Designed gamification systems including streaks, badges, leaderboards, and adaptive quiz difficulty based on student performance.",
     outcome:
-      "Increased daily engagement and returning user activity through competitive leaderboard mechanics and personalised quiz experiences. Users participating in gamified learning flows demonstrated significantly higher consistency and improved mock test performance.",
+      "Resulted in significantly higher user session frequency and improved pass rates through intelligent engagement features. Students using the gamified learning flows demonstrated measurably higher consistency and performance.",
     futureScope:
-      "Planned expansion into additional regions including EU driving theory systems and US DMV preparation. Future roadmap includes AI-driven weak-area detection, personalised revision plans, and predictive readiness scoring.",
-    deployment: "Cloud infrastructure — details under NDA",
-    cicd: "Automated CI/CD pipeline with production deployment workflows",
-    businessValue: "Replaced a static content platform with an adaptive, AI-driven learning experience that demonstrably improves user outcomes.",
+      "Planned expansion into EU driving theory systems and US DMV preparation. Roadmap includes AI-driven weak-area detection, personalised revision plans, and predictive readiness scoring.",
+    deployment: "Vercel · Supabase",
+    cicd: "GitHub Actions — lint → type-check → build → deploy",
+    businessValue: "Replaced disconnected scheduling and learning tools with a single AI-powered platform, directly improving student pass rates and instructor operational efficiency.",
     role: "Sole architect and developer",
   },
   {
@@ -378,7 +378,7 @@ export const techPartnerServices = [
     title: "Web & SaaS",
     desc: "Business websites, customer portals, admin dashboards, and multi-tenant SaaS platforms built to scale.",
     href: "/services/saas-development",
-    projects: ["uk-driving-saas", "multi-tenant-erp"],
+    projects: ["bookdrive", "multi-tenant-erp"],
   },
   {
     id: "business-automation",
@@ -410,7 +410,7 @@ export const techPartnerServices = [
     title: "AI Integration",
     desc: "AI-powered automation, document processing, intelligent search, reporting, and LLM-backed workflows.",
     href: "/services/ai-development",
-    projects: ["uk-driving-saas", "petspos"],
+    projects: ["bookdrive", "petspos"],
   },
   {
     id: "existing",
@@ -479,7 +479,7 @@ export const services = [
       "Scalable cloud deployment",
     ],
     stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Stripe", "Vercel"],
-    relatedProjects: ["uk-driving-saas", "multi-tenant-erp", "traineasy"],
+    relatedProjects: ["bookdrive", "multi-tenant-erp", "traineasy"],
     relatedIndustries: ["saas", "fitness"],
     href: "/services/saas-development",
   },
@@ -517,7 +517,7 @@ export const services = [
       "Prompt engineering and content pipelines",
     ],
     stack: ["OpenAI API", "Google Gemini", "Python", "Next.js", "LangChain", "Supabase"],
-    relatedProjects: ["uk-driving-saas", "petspos", "voicify"],
+    relatedProjects: ["bookdrive", "petspos", "voicify"],
     relatedIndustries: ["saas", "manufacturing"],
     href: "/services/ai-development",
   },
@@ -597,7 +597,7 @@ export const industries = [
     title: "SaaS & Software Products",
     shortDesc: "Multi-tenant SaaS architecture, AI features, billing, and product engineering.",
     icon: "◇",
-    relatedProjects: ["uk-driving-saas", "petspos"],
+    relatedProjects: ["bookdrive", "petspos"],
     relatedServices: ["saas-development", "ai-development", "web-development"],
     href: "/industries/saas",
   },
