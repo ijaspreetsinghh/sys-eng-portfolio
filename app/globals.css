@@ -847,3 +847,16 @@ hr.term {
 @media (max-width: 480px) {
   .section-gap { margin-bottom: 24px !important; }
 }
+
+/* ── Studio product row (studio page) ── */
+.studio-product-row {
+  grid-template-columns: auto 1fr auto;
+}
+@media (max-width: 600px) {
+  .studio-product-row {
+    grid-template-columns: auto 1fr;
+  }
+  .studio-product-row a.btn-secondary {
+    display: none;
+  }
+}

@@ -1,24 +1,51 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import Reveal from "@/components/Reveal";
-import { studio, about, projects, services } from "@/lib/data";
+import { studio, about, projects } from "@/lib/data";
 import { safeJsonLd, breadcrumbSchema, organizationSchema } from "@/lib/jsonld";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
 
 export const metadata: Metadata = {
-  title: `${studio.name} — Technology Studio founded by Jaspreet Singh`,
+  title: `${studio.name} — Packaging Technology Company`,
   description:
-    `${studio.name} is the technology studio founded by ${about.name}. We partner with businesses to design, build, and evolve digital products and custom software.`,
+    `${studio.name} is a packaging technology company founded by ${about.name}, building a full enterprise network connecting packaging customers, manufacturers, and auditors — with software tools to automate every layer of the supply chain.`,
   alternates: { canonical: `${SITE_URL}/studio` },
   openGraph: {
     type: "website",
-    title: `${studio.name} — Technology Studio`,
+    title: `${studio.name} — Packaging Technology`,
     description: studio.description,
     url: "/studio",
     images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: `${studio.name}` }],
   },
 };
+
+const studioProducts = [
+  {
+    name: "LoopPack",
+    tagline: "Packaging Enterprise Network",
+    desc: "B2B marketplace connecting packaging customers, manufacturers, and auditors. Customer portal for procurement, proof approvals, and reorder history. Sustainability and CO2/emissions traceability built in.",
+    url: studio.looppackUrl,
+    icon: "⬡",
+    status: "Live — onboarding pilot vendors",
+  },
+  {
+    name: "ProofCheck",
+    tagline: "Automated Pre-Press Verification",
+    desc: "Standalone software that automates artwork verification for packaging manufacturers — checking text, colour, barcodes, and regulatory copy before the plate is made. Eliminates costly reprints.",
+    url: studio.proofcheckUrl,
+    icon: "◈",
+    status: "In active development",
+  },
+  {
+    name: "Ink Kitchen",
+    tagline: "Ink & Waste Management",
+    desc: "Ink management software for packaging manufacturers — tracking ink usage, waste, and cost per job. Reduces material waste and gives manufacturers real visibility into production costs.",
+    url: null,
+    icon: "△",
+    status: "In active development",
+  },
+];
 
 export default function StudioPage() {
   return (
@@ -34,147 +61,157 @@ export default function StudioPage() {
         </>
       }
     >
-      <div style={{ maxWidth: "var(--max-w)", margin: "0 auto", padding: "56px var(--px)" }}>
+      <div className="page-body-wrap">
 
-        {/* Personal ↔ Studio distinction */}
+        {/* The problem Qooper Labs solves */}
         <Reveal direction="up">
-          <div style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: 16,
-            marginBottom: 56,
-          }} className="studio-distinction-grid">
+          <div style={{ marginBottom: 40 }}>
+            <p className="section-label" style={{ marginBottom: 14 }}>The problem</p>
             <div style={{
               background: "var(--card)",
               border: "1px solid var(--border)",
               borderRadius: 8,
-              padding: "28px",
+              padding: "24px",
             }}>
-              <p style={{
-                fontFamily: "var(--font-geist-mono)",
-                fontSize: "0.62rem",
-                color: "var(--muted)",
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-                marginBottom: 12,
-              }}>
-                Personal brand
-              </p>
-              <h2 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--fg)", marginBottom: 8 }}>
-                {about.name}
-              </h2>
-              <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.72rem", color: "var(--green)", marginBottom: 12 }}>
-                Full-Stack Developer · Founder
-              </p>
-              <p style={{ fontSize: "0.84rem", color: "var(--fg-dim)", lineHeight: 1.7 }}>
-                Individual portfolio — showcasing the developer behind the work. Suitable for recruiters,
-                engineering teams, and businesses who want to understand Jaspreet&apos;s technical background
-                and the work he&apos;s shipped personally.
-              </p>
-              <a href="/" className="btn-secondary" style={{ marginTop: 16, fontSize: "0.75rem" }}>
-                Personal site →
-              </a>
-            </div>
-
-            <div style={{
-              background: "rgba(0,255,136,0.04)",
-              border: "1px solid rgba(0,255,136,0.2)",
-              borderRadius: 8,
-              padding: "28px",
-            }}>
-              <p style={{
-                fontFamily: "var(--font-geist-mono)",
-                fontSize: "0.62rem",
-                color: "var(--green)",
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-                marginBottom: 12,
-              }}>
-                Studio / company
-              </p>
-              <h2 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--fg)", marginBottom: 8 }}>
-                {studio.name}
-              </h2>
-              <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.72rem", color: "var(--green)", marginBottom: 12 }}>
-                Technology Studio
-              </p>
-              <p style={{ fontSize: "0.84rem", color: "var(--fg-dim)", lineHeight: 1.7 }}>
-                The studio entity — for businesses seeking a technology partner relationship, longer-term
-                engagements, or projects that benefit from a structured company engagement rather than a
-                freelance arrangement.
-              </p>
-              <a
-                href={studio.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary"
-                style={{ marginTop: 16, fontSize: "0.75rem" }}
-              >
-                Visit {studio.name} ↗
-              </a>
+              {studio.extendedDescription.map((para, i) => (
+                <p key={i} style={{
+                  fontSize: "0.88rem",
+                  color: "var(--fg-dim)",
+                  lineHeight: 1.8,
+                  marginBottom: i < studio.extendedDescription.length - 1 ? 14 : 0,
+                }}>
+                  {para}
+                </p>
+              ))}
             </div>
           </div>
         </Reveal>
 
-        {/* What the studio does */}
+        {/* Products */}
         <Reveal direction="up" delay={40}>
-          <div style={{ marginBottom: 56 }}>
-            <p className="section-label" style={{ marginBottom: 16 }}>What {studio.name} does</p>
-            <div className="grid-auto-280">
-              {[
-                {
-                  icon: "◈",
-                  title: "Product Engineering",
-                  desc: "Designing and building digital products end-to-end — from architecture through to production deployment.",
-                },
-                {
-                  icon: "⬡",
-                  title: "Custom Software",
-                  desc: "ERP systems, internal tools, SaaS platforms, and business automation built around specific operational requirements.",
-                },
-                {
-                  icon: "△",
-                  title: "Technology Partnerships",
-                  desc: "Long-term technology partner relationships for businesses that need ongoing development, maintenance, and evolution of their software.",
-                },
-                {
-                  icon: "✦",
-                  title: "AI Integration",
-                  desc: "Practical AI features — document processing, intelligent automation, LLM-backed workflows — integrated into real products.",
-                },
-              ].map((item) => (
-                <div key={item.title} className="card" style={{ padding: "22px" }}>
+          <div style={{ marginBottom: 40 }}>
+            <p className="section-label" style={{ marginBottom: 14 }}>Products</p>
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              {studioProducts.map((product) => (
+                <div key={product.name} style={{
+                  background: "var(--card)",
+                  border: "1px solid var(--border)",
+                  borderRadius: 8,
+                  padding: "22px 24px",
+                  display: "grid",
+                  gridTemplateColumns: "auto 1fr auto",
+                  gap: "0 20px",
+                  alignItems: "start",
+                }} className="studio-product-row">
+                  {/* Icon */}
                   <span style={{
                     fontFamily: "var(--font-geist-mono)",
                     color: "var(--green)",
                     background: "rgba(0,255,136,0.08)",
                     border: "1px solid rgba(0,255,136,0.15)",
-                    width: 32, height: 32, borderRadius: 7,
+                    width: 36, height: 36, borderRadius: 8,
                     display: "inline-flex", alignItems: "center", justifyContent: "center",
-                    marginBottom: 14,
+                    flexShrink: 0,
+                    fontSize: "0.9rem",
                   }}>
-                    {item.icon}
+                    {product.icon}
                   </span>
-                  <p style={{ fontSize: "0.92rem", fontWeight: 600, color: "var(--fg)", marginBottom: 6 }}>{item.title}</p>
-                  <p style={{ fontSize: "0.82rem", color: "var(--fg-dim)", lineHeight: 1.65 }}>{item.desc}</p>
+
+                  {/* Content */}
+                  <div>
+                    <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4, flexWrap: "wrap" }}>
+                      <p style={{ fontSize: "1rem", fontWeight: 600, color: "var(--fg)" }}>
+                        {product.name}
+                      </p>
+                      <span style={{
+                        fontFamily: "var(--font-geist-mono)",
+                        fontSize: "0.62rem",
+                        color: "var(--muted)",
+                        letterSpacing: "0.06em",
+                      }}>
+                        — {product.tagline}
+                      </span>
+                    </div>
+                    <p style={{ fontSize: "0.84rem", color: "var(--fg-dim)", lineHeight: 1.65, marginBottom: 8 }}>
+                      {product.desc}
+                    </p>
+                    <span style={{
+                      fontFamily: "var(--font-geist-mono)",
+                      fontSize: "0.62rem",
+                      color: product.status.startsWith("Live") ? "var(--green)" : "var(--muted)",
+                      background: product.status.startsWith("Live") ? "rgba(0,255,136,0.08)" : "rgba(255,255,255,0.04)",
+                      border: `1px solid ${product.status.startsWith("Live") ? "rgba(0,255,136,0.2)" : "var(--border-bright)"}`,
+                      padding: "2px 8px",
+                      borderRadius: 4,
+                      letterSpacing: "0.04em",
+                    }}>
+                      {product.status}
+                    </span>
+                  </div>
+
+                  {/* Link */}
+                  {product.url && (
+                    <a
+                      href={product.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-secondary"
+                      style={{ fontSize: "0.72rem", padding: "6px 12px", minHeight: 32, whiteSpace: "nowrap" }}
+                    >
+                      Visit ↗
+                    </a>
+                  )}
                 </div>
               ))}
             </div>
           </div>
         </Reveal>
 
-        {/* Sample work from the studio */}
+        {/* Personal ↔ Studio distinction */}
         <Reveal direction="up" delay={60}>
-          <div style={{ marginBottom: 56 }}>
-            <p className="section-label" style={{ marginBottom: 16 }}>Work built through the studio</p>
+          <div style={{ marginBottom: 40 }}>
+            <p className="section-label" style={{ marginBottom: 14 }}>Brand distinction</p>
+            <div className="grid-2">
+              <div style={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 8, padding: "22px" }}>
+                <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", color: "var(--muted)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 10 }}>
+                  Personal
+                </p>
+                <p style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--fg)", marginBottom: 4 }}>{about.name}</p>
+                <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.68rem", color: "var(--green)", marginBottom: 10 }}>Full-Stack Developer · Founder</p>
+                <p style={{ fontSize: "0.82rem", color: "var(--fg-dim)", lineHeight: 1.65, marginBottom: 14 }}>
+                  The individual developer behind the work. For recruiters, engineering teams, and businesses who want to hire Jaspreet directly.
+                </p>
+                <a href="/" className="btn-secondary" style={{ fontSize: "0.72rem", padding: "6px 14px", minHeight: 32 }}>Personal site →</a>
+              </div>
+              <div style={{ background: "rgba(0,255,136,0.03)", border: "1px solid rgba(0,255,136,0.15)", borderRadius: 8, padding: "22px" }}>
+                <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", color: "var(--green)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 10 }}>
+                  Company
+                </p>
+                <p style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--fg)", marginBottom: 4 }}>{studio.name}</p>
+                <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.68rem", color: "var(--green)", marginBottom: 10 }}>{studio.tagline}</p>
+                <p style={{ fontSize: "0.82rem", color: "var(--fg-dim)", lineHeight: 1.65, marginBottom: 14 }}>
+                  The company building the packaging industry platform. Separate brand, separate product roadmap.
+                </p>
+                <a href={studio.url} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ fontSize: "0.72rem", padding: "6px 14px", minHeight: 32 }}>
+                  Visit {studio.name} ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Other work built through the studio */}
+        <Reveal direction="up" delay={80}>
+          <div style={{ marginBottom: 40 }}>
+            <p className="section-label" style={{ marginBottom: 14 }}>Other work under {studio.name}</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {projects.filter((p) => ["multi-tenant-erp", "bookdrive"].includes(p.id)).map((p) => (
                 <a key={p.id} href={`/work/${p.id}`} className="project-card">
                   <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
                     <div>
-                      <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.65rem", color: "var(--green)", display: "block", marginBottom: 6 }}>{p.type}</span>
-                      <h3 style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--fg)", marginBottom: 4 }}>{p.name}</h3>
-                      <p style={{ fontSize: "0.82rem", color: "var(--fg-dim)", lineHeight: 1.55, marginBottom: 10 }}>{p.desc}</p>
+                      <span style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.65rem", color: "var(--green)", display: "block", marginBottom: 5 }}>{p.type}</span>
+                      <h3 style={{ fontSize: "0.93rem", fontWeight: 600, color: "var(--fg)", marginBottom: 4 }}>{p.name}</h3>
+                      <p style={{ fontSize: "0.81rem", color: "var(--fg-dim)", lineHeight: 1.55, marginBottom: 8 }}>{p.desc}</p>
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
                         {p.tags.map((t) => <span key={t} className="tag">{t}</span>)}
                       </div>
@@ -187,34 +224,32 @@ export default function StudioPage() {
           </div>
         </Reveal>
 
-        {/* CTA to studio website */}
-        <Reveal direction="up" delay={80}>
+        {/* CTA */}
+        <Reveal direction="up" delay={100}>
           <div style={{
             background: "var(--card)",
             border: "1px solid var(--border)",
             borderRadius: 10,
-            padding: "36px 40px",
+            padding: "24px 28px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            gap: 24,
+            gap: 20,
             flexWrap: "wrap",
           }}>
             <div>
-              <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--fg)", marginBottom: 6 }}>
-                Interested in working with {studio.name}?
-              </h2>
-              <p style={{ fontSize: "0.85rem", color: "var(--fg-dim)" }}>
-                Visit the studio website for company information and engagement details.
+              <p style={{ fontSize: "1rem", fontWeight: 700, color: "var(--fg)", marginBottom: 4 }}>
+                Interested in {studio.name}?
+              </p>
+              <p style={{ fontSize: "0.83rem", color: "var(--fg-dim)" }}>
+                Visit the company website or get in touch directly.
               </p>
             </div>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               <a href={studio.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
                 Visit {studio.name} ↗
               </a>
-              <a href="/contact" className="btn-secondary">
-                Contact Jaspreet
-              </a>
+              <a href="/contact" className="btn-secondary">Contact Jaspreet</a>
             </div>
           </div>
         </Reveal>

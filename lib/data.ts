@@ -13,10 +13,17 @@ export const SOCIAL_LINKS = {
 // ─────────────────────────────────────────────
 export const studio = {
   name: "Qooper Labs",
-  tagline: "Technology Studio",
+  tagline: "Packaging Technology Studio",
   description:
-    "Qooper Labs is the technology studio founded by Jaspreet Singh. We partner with businesses to design, build, and evolve digital products and custom software — from early-stage SaaS to enterprise internal tools.",
+    "Qooper Labs is the technology company founded by Jaspreet Singh, building a full enterprise network for the packaging industry — connecting customers, manufacturers, and auditors on a single platform, with a suite of software tools to drive productivity and automation across every layer of the packaging supply chain.",
+  extendedDescription: [
+    "Qooper Labs was founded to solve a structural problem in the packaging industry: customers, manufacturers, and auditors all operate in silos, with procurement, compliance, and production workflows running on spreadsheets, email threads, and manual sign-offs.",
+    "The platform connects all three parties — customers discovering and ordering from verified manufacturers, manufacturers managing production and compliance, auditors running digital certification workflows — with software tools that automate the manual work at every step.",
+    "Products under Qooper Labs include LoopPack (the marketplace and customer portal), ProofCheck (automated pre-press artwork verification), and Ink Kitchen (ink and waste management for packaging manufacturers).",
+  ],
   url: "https://qooperlabs.com",
+  looppackUrl: "https://looppack.in",
+  proofcheckUrl: "https://proofcheck.in",
   portfolioUrl: "https://flexograpphy.qooperlabs.com/",
 };
 
@@ -34,7 +41,7 @@ export const about = {
     "Over 7+ years I've designed and shipped multi-tenant SaaS platforms, ERP systems, real-time fleet management tools, fitness platforms, AI-powered applications, and business automation software — across web, mobile, and backend.",
     "I work end-to-end: from initial architecture and database design, through development and deployment, to ongoing maintenance. The code I write ships to real users and handles real operational complexity.",
     "I've built systems for manufacturing, logistics, fitness, immigration, and retail — different industries, same principle: understand the business problem first, then build software that actually solves it.",
-    "I also founded Qooper Labs, a technology studio that extends this work to teams that want a longer-term technology partner. But I remain hands-on — I architect and code every project personally.",
+    "I founded Qooper Labs, a packaging technology company building a full enterprise network for the industry — LoopPack (a B2B marketplace connecting customers, manufacturers, and auditors), ProofCheck (automated pre-press artwork verification), and Ink Kitchen (ink and waste management software). The goal is to replace the manual, fragmented workflows that still run most of the packaging supply chain.",
     "If you're a recruiter or engineering team looking for a senior full-stack developer: I'm available for remote roles globally.",
     "If you're a business looking for someone to design and build your software: I can take your idea from concept to production.",
   ],
@@ -159,6 +166,52 @@ export const credibilityStats = [
 // PROJECTS
 // ─────────────────────────────────────────────
 export const projects = [
+  {
+    id: "looppack",
+    index: "00",
+    name: "LoopPack — Packaging Enterprise Network",
+    desc: "Full B2B enterprise network for the packaging industry — connecting customers, manufacturers, and auditors on a single platform with marketplace, procurement, compliance, and sustainability tooling.",
+    tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
+    type: "SaaS",
+    liveUrl: "https://looppack.in",
+    problem:
+      "The packaging industry operates in silos — customers, manufacturers, and auditors manage procurement, compliance, and production across disconnected spreadsheets, email threads, and paper-based sign-off processes. There is no single platform that connects all parties or automates the manual workflows between them.",
+    solution:
+      "LoopPack is a full enterprise network for the packaging industry. Customers discover and order from verified manufacturers, manufacturers manage production and compliance workflows, and auditors run digital certification processes — all on one platform. Paired with a suite of productivity tools (ProofCheck, Ink Kitchen) that automate manual work at every layer of the supply chain.",
+    implementation:
+      "Architecting a multi-sided marketplace with separate portals for customers, manufacturers, and auditors. Built vendor vetting and matching engine against structured customer specifications. Customer portal for order tracking, proof approvals, and reorder history. Sustainability and compliance tooling including CO2/plastic emission traceability and a digital audit platform to replace paper-based documentation. CI/CD with GitHub Actions, Supabase backend with Row Level Security for party isolation.",
+    outcome:
+      "Early-stage — actively onboarding pilot vendors and customers. Platform replaces fragmented procurement and compliance workflows with a structured, automated system across all three parties in the packaging supply chain.",
+    futureScope:
+      "Full marketplace launch with verified manufacturer network. Automated compliance reporting and audit trails. Integration with ProofCheck and Ink Kitchen for end-to-end manufacturing automation. Emissions traceability for sustainability reporting.",
+    deployment: "Vercel · Supabase",
+    cicd: "GitHub Actions — lint → type-check → build → deploy",
+    businessValue: "Replaces fragmented, manual packaging procurement and compliance with a structured platform connecting all parties in the supply chain.",
+    role: "Founder & sole architect and developer",
+  },
+  {
+    id: "proofcheck",
+    index: "00b",
+    name: "ProofCheck — Automated Pre-Press Verification",
+    desc: "Standalone software that automates pre-press artwork verification for packaging manufacturers — catching text, colour, barcode, and regulatory copy errors before they reach the plate.",
+    tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
+    type: "AI / SaaS",
+    liveUrl: "https://proofcheck.in",
+    problem:
+      "Packaging manufacturers manually verify artwork proofs before sending to print — a time-consuming, error-prone process. Mistakes caught late in production (wrong barcode, incorrect regulatory text, colour mismatch) result in costly reprints, production delays, and compliance failures.",
+    solution:
+      "ProofCheck automates the pre-press verification pipeline — checking artwork for text accuracy, colour consistency, barcode validity, and regulatory copy compliance before the plate is made. Manufacturers get a structured verification workflow that catches errors early, not after printing.",
+    implementation:
+      "Designed the verification pipeline and manufacturer-facing workflow as a standalone product, independent of the LoopPack marketplace but designed to integrate with it. Targeting automated checks across text, colour, barcode, and regulatory copy. Built on Next.js and Supabase with an AI-assisted verification layer.",
+    outcome:
+      "Early-stage — in active development. Reduces costly reprints and production delays by shifting error detection from post-print to pre-plate.",
+    futureScope:
+      "Full AI-powered visual diff and regulatory copy compliance checking. Integration with LoopPack's order and proof approval workflow. Multi-format support (PDF, AI, EPS). Audit trail and compliance documentation generation.",
+    deployment: "Vercel · Supabase",
+    cicd: "GitHub Actions — lint → type-check → build → deploy",
+    businessValue: "Eliminates costly packaging reprints by automating artwork verification before production begins.",
+    role: "Founder & sole architect and developer",
+  },
   {
     id: "bookdrive",
     index: "01",

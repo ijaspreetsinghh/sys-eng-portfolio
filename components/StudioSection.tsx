@@ -41,10 +41,25 @@ export default function StudioSection() {
               color: "var(--fg-dim)",
               lineHeight: 1.75,
               maxWidth: 520,
-              marginBottom: 24,
+              marginBottom: 16,
             }}>
               {studio.description}
             </p>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 24 }}>
+              {[
+                { name: "LoopPack", desc: "Packaging enterprise network — marketplace, procurement, compliance", url: studio.looppackUrl },
+                { name: "ProofCheck", desc: "Automated pre-press artwork verification for manufacturers", url: studio.proofcheckUrl },
+                { name: "Ink Kitchen", desc: "Ink and waste management for packaging production", url: null },
+              ].map((p) => (
+                <div key={p.name} style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
+                  <span style={{ color: "var(--green)", fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem", marginTop: 2, flexShrink: 0 }}>→</span>
+                  <p style={{ fontSize: "0.82rem", color: "var(--fg-dim)", lineHeight: 1.5 }}>
+                    <strong style={{ color: "var(--fg)", fontWeight: 600 }}>{p.name}</strong>
+                    {" — "}{p.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
             <a
               href={studio.url}
               target="_blank"
