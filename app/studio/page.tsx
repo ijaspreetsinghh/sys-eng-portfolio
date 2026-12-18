@@ -177,7 +177,7 @@ export default function StudioPage() {
                   Personal
                 </p>
                 <p style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--fg)", marginBottom: 4 }}>{about.name}</p>
-                <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.68rem", color: "var(--green)", marginBottom: 10 }}>Full-Stack Developer · Founder</p>
+                <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.68rem", color: "var(--green)", marginBottom: 10 }}>AI Engineer · Founder</p>
                 <p style={{ fontSize: "0.82rem", color: "var(--fg-dim)", lineHeight: 1.65, marginBottom: 14 }}>
                   The individual developer behind the work. For recruiters, engineering teams, and businesses who want to hire Jaspreet directly.
                 </p>

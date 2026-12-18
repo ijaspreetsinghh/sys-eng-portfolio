@@ -177,7 +177,7 @@ export default function Footer() {
               marginBottom:20,
             }}> 
               <p><span style={{ color: "var(--green)" }}>$</span> whoami</p>
-              <p style={{ color: "var(--accent-2)" }}>full_stack_developer_founder</p>
+              <p style={{ color: "var(--accent-2)" }}>ai_engineer_full_stack</p>
               <p><span style={{ color: "var(--green)" }}>$</span> status</p>
               <p style={{ color: "var(--accent-2)" }}>available_for_projects=true</p>
               <p>

@@ -7,22 +7,22 @@ import { safeJsonLd, breadcrumbSchema, professionalServiceSchema } from "@/lib/j
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
 
 export const metadata: Metadata = {
-  title: "Services — Full-Stack Development, SaaS, ERP, Mobile & AI",
+  title: "Services — AI & ML Integration, AI Product Stabilisation, SaaS, ERP & Mobile",
   description:
-    "Software development services by Jaspreet Singh — web development, SaaS platforms, ERP systems, mobile apps, AI integration, and business automation. Serving clients in India and worldwide.",
+    "Services by Jaspreet Singh — AI and ML integration, stabilising half-built AI products, SaaS platforms, ERP systems, web and mobile apps, and business automation. Serving clients in India and worldwide.",
   alternates: { canonical: `${SITE_URL}/services` },
   openGraph: {
     type: "website",
     title: "Services — Jaspreet Singh",
     description:
-      "End-to-end software development services: web, SaaS, ERP, mobile apps, AI, and business automation.",
+      "AI & ML integration, AI product stabilisation, and end-to-end software: SaaS, ERP, web and mobile apps.",
     url: "/services",
     images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Jaspreet Singh Services" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Services — Jaspreet Singh",
-    description: "End-to-end software development services: web, SaaS, ERP, mobile apps, AI, and business automation.",
+    description: "AI & ML integration, AI product stabilisation, and end-to-end software: SaaS, ERP, web and mobile apps.",
     images: [`${SITE_URL}/jaspreetsingh.jpeg`],
   },
 };
@@ -33,7 +33,7 @@ export default function ServicesPage() {
       crumbs={[{ label: "services", href: "/services" }]}
       badge="Services"
       heading="What I build"
-      subheading="End-to-end software development — from architecture and database design through to deployment and ongoing maintenance. Each engagement is direct with me, not delegated to a junior team."
+      subheading="AI and ML integration first, on top of end-to-end software engineering — from architecture and data design through to deployment and maintenance. Each engagement is direct with me, not delegated to a junior team."
       jsonLdSlots={
         <>
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(professionalServiceSchema(SITE_URL)) }} />

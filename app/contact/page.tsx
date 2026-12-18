@@ -11,12 +11,12 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev"
 export const metadata: Metadata = {
   title: "Contact — Work With Jaspreet Singh",
   description:
-    "Get in touch with Jaspreet Singh — full-stack developer and founder. Available for remote software engineering roles, technology partnerships, and custom software projects.",
+    "Get in touch with Jaspreet Singh — AI Engineer and full-stack developer. Available for remote AI Engineer roles, technology partnerships, and custom software projects.",
   alternates: { canonical: `${SITE_URL}/contact` },
   openGraph: {
     type: "website",
     title: "Contact — Jaspreet Singh",
-    description: "Get in touch — remote roles, technology partnerships, custom software projects.",
+    description: "Get in touch — AI Engineer roles, AI projects, technology partnerships and custom software.",
     url: "/contact",
     images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Contact Jaspreet Singh" }],
   },
@@ -51,7 +51,7 @@ export default function ContactPage() {
               listStyle: "none", padding: 0, margin: 0,
               fontFamily: "var(--font-geist-mono)", fontSize: "0.72rem",
             }}>
-              <li><a href="/" style={{ color: "var(--green)", textDecoration: "none" }}>~/</a></li>
+              <li><a href="/" className="crumb-home">Home</a></li>
               <li style={{ color: "var(--muted)" }}>/</li>
               <li><span style={{ color: "var(--fg-dim)" }}>contact</span></li>
             </ol>

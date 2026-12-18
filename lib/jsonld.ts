@@ -12,9 +12,9 @@ export function personSchema(siteUrl: string) {
     "@context": "https://schema.org",
     "@type": "Person",
     name: about.name,
-    jobTitle: "Full-Stack Developer & Founder",
+    jobTitle: "AI Engineer & Full-Stack Developer",
     description:
-      "Full-stack developer and founder with 7+ years building production-grade SaaS platforms, ERP systems, mobile apps, and AI-powered software. Available for remote work globally and technology partnerships with businesses.",
+      "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered for Indian and international clients: LLM integration, AI assistants, AI workflows, SaaS platforms, ERP systems and mobile apps. Open to AI Engineer roles and AI projects.",
     url: siteUrl,
     email: SOCIAL_LINKS.email,
     image: `${siteUrl}/jaspreetsingh.jpeg`,
@@ -34,6 +34,13 @@ export function personSchema(siteUrl: string) {
       name: edu.institution,
     })),
     knowsAbout: [
+      "AI Engineering",
+      "Generative AI",
+      "LLM Integration",
+      "Google Gemini API",
+      "Prompt Engineering",
+      "AI Workflow Automation",
+      "Machine Learning Integration",
       "React",
       "Next.js",
       "TypeScript",
@@ -59,13 +66,13 @@ export function personSchema(siteUrl: string) {
     ],
     hasOccupation: {
       "@type": "Occupation",
-      name: "Full-Stack Developer",
+      name: "AI Engineer",
       occupationLocation: {
         "@type": "Country",
         name: "India",
       },
       skills:
-        "Next.js, React, TypeScript, Flutter, Python, Node.js, PostgreSQL, Supabase, Docker, CI/CD, AI Integration, ERP Development, SaaS Architecture",
+        "LLM integration, Google Gemini API, OpenAI API, prompt engineering, AI workflows, Python, Next.js, React, TypeScript, Node.js, PostgreSQL, Supabase, Flutter, Docker, CI/CD, SaaS architecture",
     },
     founder: {
       "@type": "Organization",
@@ -74,9 +81,9 @@ export function personSchema(siteUrl: string) {
     },
     seeks: {
       "@type": "Demand",
-      name: "Full-Stack Developer roles and technology partnerships",
+      name: "AI Engineer roles, AI projects and technology partnerships",
       description:
-        "Open to full-time remote roles, contract work, and technology partnerships with businesses needing software development.",
+        "Open to full-time remote AI Engineer roles, contract AI work, and technology partnerships with businesses that need AI or custom software.",
     },
   };
 }
@@ -85,10 +92,10 @@ export function websiteSchema(siteUrl: string) {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Jaspreet Singh — Full-Stack Developer & Founder",
+    name: "Jaspreet Singh — AI Engineer & Full-Stack Developer",
     url: siteUrl,
     description:
-      "Portfolio of Jaspreet Singh — full-stack developer and founder specialising in Next.js, Flutter, DevOps, and AI integration. Available for remote roles and technology partnerships.",
+      "Portfolio of Jaspreet Singh — AI Engineer and full-stack developer specialising in LLM integration, AI workflows, Next.js, Python and Flutter. Open to AI Engineer roles and AI projects.",
     author: {
       "@type": "Person",
       name: about.name,
@@ -108,12 +115,12 @@ export function profilePageSchema(siteUrl: string) {
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    name: `${about.name} — Full-Stack Developer & Founder`,
+    name: `${about.name} — AI Engineer & Full-Stack Developer`,
     url: `${siteUrl}/about`,
     mainEntity: {
       "@type": "Person",
       name: about.name,
-      jobTitle: "Full-Stack Developer & Founder",
+      jobTitle: "AI Engineer & Full-Stack Developer",
       url: siteUrl,
       sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin],
     },
@@ -124,10 +131,10 @@ export function professionalServiceSchema(siteUrl: string) {
   return {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: "Jaspreet Singh — Software Development Services",
+    name: "Jaspreet Singh — AI & Software Development Services",
     url: siteUrl,
     description:
-      "Custom software development services including web, SaaS, ERP, mobile apps, AI integration, and business automation. Serving businesses in India and worldwide.",
+      "AI and ML integration, AI product stabilisation, and custom software development including web, SaaS, ERP, mobile apps and business automation. Serving businesses in India and worldwide.",
     provider: {
       "@type": "Person",
       name: about.name,
@@ -141,7 +148,7 @@ export function professionalServiceSchema(siteUrl: string) {
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Software Development Services",
+      name: "AI & Software Development Services",
       itemListElement: services.map((s, i) => ({
         "@type": "Offer",
         position: i + 1,

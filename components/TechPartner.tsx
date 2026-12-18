@@ -25,9 +25,9 @@ export default function TechPartner() {
             lineHeight: 1.7,
             maxWidth: 520,
           }}>
-            I&apos;m not just available to write code. I help businesses turn ideas, operational problems,
-            and manual processes into reliable software — from initial architecture through to production
-            deployment and long-term maintenance.
+            I help businesses add AI where it pays off, and turn ideas, operational problems and manual
+            processes into reliable software — from initial architecture through to production deployment
+            and long-term maintenance.
           </p>
         </div>
       </Reveal>

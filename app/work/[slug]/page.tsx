@@ -94,7 +94,7 @@ export default async function CaseStudy({
             fontSize: "0.72rem",
             flexWrap: "wrap",
           }}>
-            <li><a href="/" style={{ color: "var(--green)", textDecoration: "none" }}>~/</a></li>
+            <li><a href="/" className="crumb-home">Home</a></li>
             <li style={{ color: "var(--muted)" }}>/</li>
             <li><a href="/work" className="nav-link">work</a></li>
             <li style={{ color: "var(--muted)" }}>/</li>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import CredibilityBar from "@/components/CredibilityBar";
+import AIHighlight from "@/components/AIHighlight";
 import Projects from "@/components/Projects";
 import Infra from "@/components/Infra";
 import TechPartner from "@/components/TechPartner";
@@ -17,31 +18,31 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev"
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Jaspreet Singh — Full-Stack Developer & Founder | SaaS · ERP · Mobile Apps",
+    absolute: "Jaspreet Singh — AI Engineer & Full-Stack Developer | LLM Integration · AI Workflows · SaaS",
   },
   description:
-    "Full-stack developer and founder with 7+ years building production-grade SaaS, ERP systems, mobile apps, and AI-powered software. Available for remote roles and technology partnerships.",
+    "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered: LLM integration, AI assistants and AI workflows, SaaS, web and mobile apps for Indian and international clients. Open to AI Engineer roles and AI projects.",
   alternates: { canonical: SITE_URL },
   openGraph: {
     type: "website",
     url: "/",
-    title: "Jaspreet Singh — Full-Stack Developer & Founder",
+    title: "Jaspreet Singh — AI Engineer & Full-Stack Developer",
     description:
-      "Full-stack developer and founder building production-grade web, mobile, SaaS, and business systems for companies in India and worldwide.",
+      "AI Engineer and full-stack developer building AI assistants, AI workflows, SaaS, web and mobile products for clients in India and worldwide.",
     images: [
       {
         url: `${SITE_URL}/jaspreetsingh.jpeg`,
         width: 800,
         height: 800,
-        alt: "Jaspreet Singh — Full-Stack Developer & Founder",
+        alt: "Jaspreet Singh — AI Engineer & Full-Stack Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jaspreet Singh — Full-Stack Developer & Founder",
+    title: "Jaspreet Singh — AI Engineer & Full-Stack Developer",
     description:
-      "Full-stack developer and founder building production-grade web, mobile, SaaS, and business systems for companies in India and worldwide.",
+      "AI Engineer and full-stack developer building AI assistants, AI workflows, SaaS, web and mobile products for clients in India and worldwide.",
     images: [`${SITE_URL}/jaspreetsingh.jpeg`],
   },
 };
@@ -49,13 +50,13 @@ export const metadata: Metadata = {
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "Jaspreet Singh — Full-Stack Developer & Founder",
+  name: "Jaspreet Singh — AI Engineer & Full-Stack Developer",
   url: SITE_URL,
   description:
-    "Portfolio of Jaspreet Singh — full-stack developer and founder building SaaS, ERP, mobile apps and AI-powered software.",
+    "Portfolio of Jaspreet Singh — AI Engineer and full-stack developer building AI assistants, AI workflows, SaaS, ERP and mobile apps.",
   speakable: {
     "@type": "SpeakableSpecification",
-    cssSelector: [".hero-section", "#work", "#partner"],
+    cssSelector: [".hero-section", "#ai", "#work", "#partner"],
   },
   breadcrumb: {
     "@type": "BreadcrumbList",
@@ -83,6 +84,9 @@ export default function Home() {
 
       {/* 2 — Credibility bar */}
       <CredibilityBar />
+
+      {/* 2b — AI engineering highlight */}
+      <AIHighlight />
 
       <hr className="term" />
 

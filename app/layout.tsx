@@ -29,15 +29,17 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Jaspreet Singh — Full-Stack Developer & Founder",
+    default: "Jaspreet Singh — AI Engineer & Full-Stack Developer",
     template: "%s | Jaspreet Singh",
   },
   description:
-    "Full-stack developer and founder with 7+ years building production-grade SaaS, ERP systems, mobile apps, and AI-powered software. Available for remote roles and technology partnerships.",
+    "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered: LLM integration, AI assistants and AI workflows, SaaS, web and mobile apps for Indian and international clients. Open to AI Engineer roles and AI projects.",
   keywords: [
     // Identity
     "Jaspreet Singh", "Jaspreet Singh developer", "Jaspreet Singh full-stack",
     // Role
+    "AI Engineer India", "AI engineer Punjab", "LLM engineer India", "AI integration developer",
+    "Gemini API developer", "OpenAI API developer", "AI workflow automation", "generative AI developer India",
     "full-stack developer India", "software developer India",
     "full-stack developer Punjab", "software developer Punjab",
     "full-stack developer Hoshiarpur",
@@ -46,7 +48,7 @@ export const metadata: Metadata = {
     "AI developer India", "Flutter developer India", "Next.js developer India",
     "business automation developer India",
     // Hire intent
-    "hire full-stack developer India", "remote software developer India",
+    "hire AI engineer India", "hire full-stack developer India", "remote software developer India",
     "technology partner India",
   ],
   authors: [{ name: "Jaspreet Singh", url: SITE_URL }],
@@ -55,26 +57,26 @@ export const metadata: Metadata = {
   alternates: { canonical: SITE_URL },
   openGraph: {
     type: "website",
-    siteName: "Jaspreet Singh — Full-Stack Developer & Founder",
+    siteName: "Jaspreet Singh — AI Engineer & Full-Stack Developer",
     locale: "en_US",
     url: "/",
-    title: "Jaspreet Singh — Full-Stack Developer & Founder",
+    title: "Jaspreet Singh — AI Engineer & Full-Stack Developer",
     description:
-      "Full-stack developer and founder building production-grade web, mobile, SaaS, and business systems for companies in India and worldwide.",
+      "AI Engineer and full-stack developer building AI assistants, AI workflows, SaaS, web and mobile products for clients in India and worldwide.",
     images: [
       {
         url: "/jaspreetsingh.jpeg",
         width: 800,
         height: 800,
-        alt: "Jaspreet Singh — Full-Stack Developer & Founder",
+        alt: "Jaspreet Singh — AI Engineer & Full-Stack Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jaspreet Singh — Full-Stack Developer & Founder",
+    title: "Jaspreet Singh — AI Engineer & Full-Stack Developer",
     description:
-      "Full-stack developer and founder with 7+ years building SaaS, ERP, mobile apps, and AI software.",
+      "AI Engineer and full-stack developer: 27+ projects across AI workflows, SaaS, web and mobile.",
     images: ["/jaspreetsingh.jpeg"],
   },
 };

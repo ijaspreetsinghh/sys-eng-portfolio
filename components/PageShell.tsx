@@ -51,7 +51,7 @@ export default function PageShell({
               flexWrap: "wrap",
             }}>
               <li>
-                <a href="/" style={{ color: "var(--green)", textDecoration: "none" }}>~/</a>
+                <a href="/" className="crumb-home">Home</a>
               </li>
               {crumbs.map((c, i) => (
                 <li key={c.href} style={{ display: "flex", alignItems: "center", gap: 6 }}>

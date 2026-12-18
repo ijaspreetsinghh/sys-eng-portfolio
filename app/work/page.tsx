@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Production systems built by Jaspreet Singh — multi-tenant ERP, AI-powered SaaS, Flutter mobile apps, fleet management, fitness platforms, and Next.js web applications. Real architecture, real challenges, real outcomes.",
   keywords: [
-    "full-stack developer portfolio",
+    "AI engineer portfolio", "full-stack developer portfolio",
     "Next.js projects",
     "Flutter app portfolio",
     "AI SaaS projects",
@@ -72,7 +72,7 @@ export default function WorkPage() {
               fontFamily: "var(--font-geist-mono)",
               fontSize: "0.72rem",
             }}>
-              <li><a href="/" style={{ color: "var(--green)", textDecoration: "none" }}>~/</a></li>
+              <li><a href="/" className="crumb-home">Home</a></li>
               <li style={{ color: "var(--muted)" }}>/</li>
               <li><span style={{ color: "var(--fg-dim)" }}>work</span></li>
             </ol>

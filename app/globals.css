@@ -1203,3 +1203,127 @@ hr.term {
   .assistant-panel { animation: none; }
   .assistant-typing span { animation: none; }
 }
+
+/* ── Hero (AI Engineer positioning) ── */
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  margin-bottom: 18px;
+}
+.hero-title {
+  font-size: clamp(2.1rem, 6vw, 3.8rem);
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  max-width: 760px;
+  margin-bottom: 18px;
+}
+.hero-lead {
+  font-size: clamp(0.95rem, 1.6vw, 1.08rem);
+  color: var(--fg-dim);
+  line-height: 1.75;
+  max-width: 620px;
+  margin-bottom: 28px;
+}
+.hero-lead strong { color: var(--fg); font-weight: 600; }
+.hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+.hero-chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.hero-studio { margin-top: 20px; font-size: 0.78rem; color: var(--muted); }
+.hero-studio-link {
+  color: var(--fg-dim);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-bright);
+  padding-bottom: 1px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.hero-studio-link:hover { color: var(--accent); border-color: rgb(var(--accent-rgb) / 0.4); }
+
+/* ── Shared section headings ── */
+.section-title {
+  font-size: clamp(1.4rem, 3.2vw, 2rem);
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.section-lead { font-size: 0.9rem; color: var(--fg-dim); line-height: 1.7; }
+
+.icon-badge {
+  font-size: 1rem;
+  color: var(--accent);
+  background: rgb(var(--accent-rgb) / 0.08);
+  border: 1px solid rgb(var(--accent-rgb) / 0.15);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+
+/* ── AI live-demo card ── */
+.ai-demo-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+  padding: 24px 28px;
+  border-radius: 12px;
+  background: rgb(var(--accent-rgb) / 0.04);
+  border: 1px solid rgb(var(--accent-rgb) / 0.18);
+}
+.ai-demo-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.ai-demo-actions { display: flex; flex-direction: column; gap: 8px; }
+.ai-demo-actions > * { justify-content: center; }
+
+/* ── Mobile refinements ── */
+@media (max-width: 720px) {
+  .ai-demo-card { grid-template-columns: 1fr; padding: 20px; }
+  .ai-demo-actions { flex-direction: row; flex-wrap: wrap; }
+}
+@media (max-width: 480px) {
+  /* Thumb-friendly CTAs: primary full width, the two links side by side, resume full width */
+  .hero-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hero-ctas > * { justify-content: center; padding-left: 8px !important; padding-right: 8px !important; white-space: nowrap; }
+  .hero-ctas > .btn-primary,
+  .hero-ctas > :last-child { grid-column: 1 / -1; }
+  .ai-demo-actions > * { flex: 1 1 100%; }
+  .hero-chips > * { max-width: 100%; }
+  /* Keep the floating assistant button clear of page content edges */
+  body { padding-bottom: 8px; }
+}
+/* Long words/URLs must never force horizontal scrolling */
+h1, h2, h3, p, li, a, span { overflow-wrap: break-word; }
+
+/* Breadcrumb home link: readable label and a comfortable tap target */
+.crumb-home {
+  color: var(--accent);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 4px;
+  margin-left: -4px;
+}
+.crumb-home:hover { text-decoration: underline; }
+
+/* 4 → 2 → 1 column grid (keeps four cards balanced, no orphan row) */
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 1000px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px)  { .grid-4 { grid-template-columns: 1fr; } }

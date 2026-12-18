@@ -10,26 +10,26 @@ import { safeJsonLd, profilePageSchema, breadcrumbSchema } from "@/lib/jsonld";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
 
 export const metadata: Metadata = {
-  title: "About — Jaspreet Singh, Full-Stack Developer & Founder",
+  title: "About — Jaspreet Singh, AI Engineer & Full-Stack Developer",
   description:
-    "Jaspreet Singh — full-stack developer and founder with 7+ years building production-grade SaaS, ERP systems, mobile apps, and AI-powered software. Available for remote roles and technology partnerships.",
+    "Jaspreet Singh — AI Engineer and full-stack developer with 7+ years and 27+ projects delivered: LLM integration, AI workflows, SaaS, web and mobile apps for Indian and international clients. Open to AI Engineer roles.",
   keywords: [
-    "Jaspreet Singh developer", "full-stack developer Punjab India",
+    "Jaspreet Singh developer", "AI Engineer India", "AI engineer portfolio", "full-stack developer Punjab India",
     "software developer founder India", "hire full-stack developer",
     "remote software engineer India", "Next.js Flutter developer",
   ],
   alternates: { canonical: `${SITE_URL}/about` },
   openGraph: {
     type: "profile",
-    title: "About Jaspreet Singh — Full-Stack Developer & Founder",
-    description: "Full-stack developer and founder with 7+ years building production-grade software.",
+    title: "About Jaspreet Singh — AI Engineer & Full-Stack Developer",
+    description: "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered.",
     url: "/about",
     images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Jaspreet Singh" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Jaspreet Singh — Full-Stack Developer & Founder",
-    description: "Full-stack developer and founder with 7+ years building production-grade software.",
+    title: "About Jaspreet Singh — AI Engineer & Full-Stack Developer",
+    description: "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered.",
     images: [`${SITE_URL}/jaspreetsingh.jpeg`],
   },
 };
@@ -77,7 +77,7 @@ export default function AboutPage() {
           }}>
             <Image
               src="/jaspreetsingh.jpeg"
-              alt="Jaspreet Singh — Full-Stack Developer & Founder"
+              alt="Jaspreet Singh — AI Engineer & Full-Stack Developer"
               fill
               sizes="200px"
               style={{ objectFit: "cover", objectPosition: "top center" }}
@@ -115,7 +115,7 @@ export default function AboutPage() {
                 letterSpacing: "0.04em",
                 marginBottom: 6,
               }}>
-                Full-Stack Developer · Founder
+                AI Engineer · Full-Stack Developer · Founder
               </p>
               <p style={{
                 fontFamily: "var(--font-geist-mono)",
@@ -126,7 +126,7 @@ export default function AboutPage() {
                 📍 {about.location}
               </p>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                {["Full-Stack Developer", "7+ yrs", "Open to remote", "Founder"].map((chip) => (
+                {["AI Engineer", "27+ projects", "7+ yrs", "Open to AI roles"].map((chip) => (
                   <span key={chip} style={{
                     fontFamily: "var(--font-geist-mono)",
                     fontSize: "0.65rem",
@@ -154,12 +154,12 @@ export default function AboutPage() {
             <div className="grid-2" style={{ marginBottom: 24 }}>
               <div style={{ padding: "20px", background: "var(--card)", border: "1px solid var(--border)", borderRadius: 8 }}>
                 <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", color: "var(--muted)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 8 }}>For recruiters & teams</p>
-                <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.7 }}>Senior full-stack developer with 7+ years across web, mobile, and backend. Available for remote full-time roles globally. Experienced with Next.js, Flutter, TypeScript, PostgreSQL, and production DevOps.</p>
+                <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.7 }}>AI Engineer with a full-stack foundation: 7+ years and 27+ projects across web, mobile and backend, now focused on LLM integration, AI assistants and AI workflows in production. Open to remote AI Engineer roles globally. Experienced with the Gemini and OpenAI APIs, Python, Next.js, TypeScript, PostgreSQL, Flutter and production DevOps.</p>
                 <a href="/jaspreetcv.pdf" download className="btn-secondary" style={{ marginTop: 14, fontSize: "0.75rem" }}>↓ Download Resume</a>
               </div>
               <div style={{ padding: "20px", background: "rgb(var(--accent-rgb) / 0.03)", border: "1px solid rgb(var(--accent-rgb) / 0.12)", borderRadius: 8 }}>
                 <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", color: "var(--green)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 8 }}>For businesses</p>
-                <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.7 }}>I take projects from idea to production — architecture, development, deployment, and maintenance. Available as a technology partner for businesses that need custom software built and maintained properly.</p>
+                <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.7 }}>I take projects from idea to production — architecture, development, deployment, and maintenance. I add AI where it pays off, and I take over half-built AI products to make them stable, affordable to run and easy to use.</p>
                 <a href="/contact" className="btn-primary" style={{ marginTop: 14, fontSize: "0.75rem" }}>Start a conversation</a>
               </div>
             </div>

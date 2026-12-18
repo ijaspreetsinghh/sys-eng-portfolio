@@ -33,17 +33,18 @@ export const studio = {
 export const about = {
   name: "Jaspreet Singh",
   pronunciation: "Jus-preet",
-  title: "Full-Stack Developer · Founder",
-  tagline: "Full-Stack Developer · Founder · Next.js · Flutter · Python · DevOps · AI Systems",
+  title: "AI Engineer · Full-Stack Developer · Founder",
+  tagline: "AI Engineer · LLM Integration · AI Workflows · Python · Next.js · Flutter",
   location: "Hoshiarpur, Punjab, India",
   bio: [
-    "I'm Jaspreet Singh — a full-stack developer and founder who architects and builds production-grade software from scratch.",
-    "Over 7+ years I've designed and shipped multi-tenant SaaS platforms, ERP systems, real-time fleet management tools, fitness platforms, AI-powered applications, and business automation software — across web, mobile, and backend.",
-    "I work end-to-end: from initial architecture and database design, through development and deployment, to ongoing maintenance. The code I write ships to real users and handles real operational complexity.",
-    "I've built systems for manufacturing, logistics, fitness, immigration, and retail — different industries, same principle: understand the business problem first, then build software that actually solves it.",
+    "I'm Jaspreet Singh — an AI Engineer with a full-stack foundation. I build AI features that work in production: assistants grounded in real business data, LLM-backed workflows, and AI inside web, mobile and SaaS products.",
+    "Over 7+ years I've delivered 27+ projects for Indian and international clients — multi-tenant SaaS platforms, ERP systems, real-time fleet management, fitness platforms, AI-powered applications and business automation, across web, mobile and backend.",
+    "That full-stack background is why my AI work holds up. Shipping AI is mostly engineering: grounding answers in the right data, structuring outputs, controlling cost, handling failures, and designing an interface people actually trust.",
+    "I also take over partially built AI products — prototypes and MVPs that work in a demo but break with real users — and make them stable: predictable model costs without billing spikes, reliable responses, and a user experience that feels finished.",
+    "I've built systems for manufacturing, logistics, fitness, immigration, and retail — different industries, same principle: understand the business problem first, then decide where AI genuinely helps.",
     "I founded Qooper Labs, a packaging technology company building a full enterprise network for the industry — LoopPack (a B2B marketplace connecting customers, manufacturers, and auditors), ProofCheck (automated pre-press artwork verification), and Ink Kitchen (ink and waste management software). The goal is to replace the manual, fragmented workflows that still run most of the packaging supply chain.",
-    "If you're a recruiter or engineering team looking for a senior full-stack developer: I'm available for remote roles globally.",
-    "If you're a business looking for someone to design and build your software: I can take your idea from concept to production.",
+    "If you're a recruiter or engineering team hiring an AI Engineer: I'm open to remote AI Engineer roles globally.",
+    "If you're a business that wants AI in its product or operations, or needs a half-built AI product finished properly: I can take it from concept to production.",
   ],
   mindset: {
     heading: "The attitude behind the code:",
@@ -156,10 +157,10 @@ export const about = {
 // CREDIBILITY STATS
 // ─────────────────────────────────────────────
 export const credibilityStats = [
+  { value: "27+", label: "Projects delivered" },
   { value: "7+", label: "Years building production software" },
-  { value: "15+", label: "Production systems shipped" },
-  { value: "Web, Mobile & SaaS", label: "Platforms covered" },
-  { value: "India & worldwide", label: "Clients served" },
+  { value: "AI-first", label: "Across web, mobile & SaaS" },
+  { value: "Global", label: "Indian & international clients" },
 ];
 
 // ─────────────────────────────────────────────
@@ -470,6 +471,22 @@ export const projects = [
 // ─────────────────────────────────────────────
 export const techPartnerServices = [
   {
+    id: "ai",
+    icon: "✦",
+    title: "AI & ML Integration",
+    desc: "AI assistants grounded in your own data, document processing, predictive analytics, and LLM-backed workflows. The assistant on this site is a live example.",
+    href: "/services/ai-development",
+    projects: ["bookdrive", "petspos"],
+  },
+  {
+    id: "ai-stabilization",
+    icon: "◎",
+    title: "AI Product Stabilisation",
+    desc: "Half-built AI product or prototype? I make it production-ready: predictable model costs with no billing spikes, reliable answers, and a UX users trust.",
+    href: "/services/ai-product-stabilization",
+    projects: [],
+  },
+  {
     id: "web-saas",
     icon: "◈",
     title: "Web & SaaS",
@@ -502,14 +519,6 @@ export const techPartnerServices = [
     projects: ["urban-route-nemt", "traineasy-mobile"],
   },
   {
-    id: "ai",
-    icon: "✦",
-    title: "AI & ML Integration",
-    desc: "AI assistants grounded in your own data, document processing, predictive analytics, and LLM-backed workflows. The assistant on this site is a live example.",
-    href: "/services/ai-development",
-    projects: ["bookdrive", "petspos"],
-  },
-  {
     id: "existing",
     icon: "↺",
     title: "Existing Software",
@@ -523,6 +532,45 @@ export const techPartnerServices = [
 // SERVICES (detailed — for /services pages)
 // ─────────────────────────────────────────────
 export const services = [
+  {
+    id: "ai-development",
+    title: "AI & ML Integration",
+    shortDesc: "Practical AI and machine learning built into your product or operations, where it has measurable impact.",
+    fullDesc:
+      "AI is most valuable when it solves a specific, measurable problem: answering customer questions from your own information, reducing manual data entry, predicting stock or demand, or surfacing insights from data you already have. I integrate AI and ML where they genuinely help, with guardrails, not as a feature checkbox. The AI assistant on this website is a working example: it answers only from this site's content, matches a visitor's problem to relevant work, and drafts a project brief they can send.",
+    capabilities: [
+      "AI assistants grounded in your own business data",
+      "OpenAI and Google Gemini API integration",
+      "Intelligent document processing and data extraction",
+      "Predictive analytics (e.g. stock and reorder predictions)",
+      "LLM-backed workflows and automation",
+      "On-device AI for privacy-sensitive applications",
+      "Guardrails: grounded answers, structured output, rate limiting",
+    ],
+    stack: ["OpenAI API", "Google Gemini", "Python", "Next.js", "LangChain", "Supabase"],
+    relatedProjects: ["bookdrive", "petspos", "voicify"],
+    relatedIndustries: ["saas", "manufacturing"],
+    href: "/services/ai-development",
+  },
+  {
+    id: "ai-product-stabilization",
+    title: "AI Product Stabilisation",
+    shortDesc: "Take a half-built AI product to production: predictable costs, reliable answers, and a UX users trust.",
+    fullDesc:
+      "Many AI products stall between demo and production. The prototype works, then real users arrive and the problems start: model bills spike, answers are inconsistent, requests time out, and the interface confuses people. I take over partially developed AI products, find what is breaking, and make them stable, affordable to run, and pleasant to use — without throwing away the work you already have.",
+    capabilities: [
+      "Codebase and architecture review of the existing AI product",
+      "Cost control: token budgets, caching, right-sized models, rate limits and usage caps",
+      "Billing-spike protection with usage monitoring and alerts",
+      "Reliable outputs: grounding, structured responses, validation and fallbacks",
+      "Timeouts, retries and graceful error handling",
+      "UX polish: clear states, honest AI messaging, faster perceived responses",
+    ],
+    stack: ["Google Gemini", "OpenAI API", "Next.js", "Python", "Supabase", "Vercel"],
+    relatedProjects: ["bookdrive", "petspos"],
+    relatedIndustries: ["saas"],
+    href: "/services/ai-product-stabilization",
+  },
   {
     id: "web-development",
     title: "Web Development",
@@ -598,26 +646,6 @@ export const services = [
     relatedProjects: ["urban-route-nemt", "traineasy-mobile", "petspos", "voicify"],
     relatedIndustries: ["logistics", "fitness"],
     href: "/services/mobile-app-development",
-  },
-  {
-    id: "ai-development",
-    title: "AI & ML Integration",
-    shortDesc: "Practical AI and machine learning built into your product or operations, where it has measurable impact.",
-    fullDesc:
-      "AI is most valuable when it solves a specific, measurable problem: answering customer questions from your own information, reducing manual data entry, predicting stock or demand, or surfacing insights from data you already have. I integrate AI and ML where they genuinely help, with guardrails, not as a feature checkbox. The AI assistant on this website is a working example: it answers only from this site's content, matches a visitor's problem to relevant work, and drafts a project brief they can send.",
-    capabilities: [
-      "AI assistants grounded in your own business data",
-      "OpenAI and Google Gemini API integration",
-      "Intelligent document processing and data extraction",
-      "Predictive analytics (e.g. stock and reorder predictions)",
-      "LLM-backed workflows and automation",
-      "On-device AI for privacy-sensitive applications",
-      "Guardrails: grounded answers, structured output, rate limiting",
-    ],
-    stack: ["OpenAI API", "Google Gemini", "Python", "Next.js", "LangChain", "Supabase"],
-    relatedProjects: ["bookdrive", "petspos", "voicify"],
-    relatedIndustries: ["saas", "manufacturing"],
-    href: "/services/ai-development",
   },
   {
     id: "erp-development",
@@ -817,6 +845,10 @@ export const aiItems = [
 // ─────────────────────────────────────────────
 export const skills = [
   {
+    category: "AI / ML",
+    items: ["Google Gemini", "OpenAI API", "LLM Integration", "Prompt Engineering", "Structured Outputs", "AI Cost Control", "On-Device AI", "AI Analytics"],
+  },
+  {
     category: "Frontend",
     items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Flutter", "Dart"],
   },
@@ -835,10 +867,6 @@ export const skills = [
   {
     category: "CMS & Content",
     items: ["Prismic", "Contentful", "Sanity", "WordPress", "Headless CMS", "ISR / SSG"],
-  },
-  {
-    category: "AI / ML",
-    items: ["OpenAI API", "Google Gemini", "Prompt Engineering", "LLM Integration", "On-Device AI", "AI Analytics"],
   },
   {
     category: "AI Dev Tools",
