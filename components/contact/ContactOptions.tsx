@@ -5,6 +5,7 @@ import Link from "next/link";
 import { SOCIAL_LINKS } from "@/lib/data";
 import { OPEN_ASSISTANT_EVENT } from "@/lib/assistant/shared";
 import WhatsAppReveal from "@/components/contact/WhatsAppReveal";
+import { trackLead } from "@/lib/analytics";
 
 const CalButton = dynamic(() => import("@/components/CalButton"), { ssr: false });
 
@@ -15,6 +16,7 @@ export default function ContactOptions({ onNavigate, compact = false }: { onNavi
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(SOCIAL_LINKS.email);
+      trackLead("email_copy");
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch { /* clipboard unavailable */ }
@@ -88,6 +90,7 @@ export default function ContactOptions({ onNavigate, compact = false }: { onNavi
           <div className="contact-option-actions">
             <a href="/jaspreetcv.pdf" download className="btn-primary btn-sm">↓ Download CV</a>
             <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="btn-secondary btn-sm">LinkedIn ↗</a>
+            <Link href="/hire" className="btn-ghost btn-sm" onClick={onNavigate}>Recruiter page →</Link>
           </div>
         </div>
       </div>

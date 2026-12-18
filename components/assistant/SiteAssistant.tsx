@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { OPEN_ASSISTANT_EVENT } from "@/lib/assistant/shared";
+import { trackLead } from "@/lib/analytics";
 
 // The panel (and its logic) is only downloaded when a visitor opens the assistant.
 const AssistantPanel = dynamic(() => import("@/components/assistant/AssistantPanel"), { ssr: false });
@@ -11,11 +12,16 @@ export default function SiteAssistant() {
   const close = useCallback(() => setOpen(false), []);
 
   // Let other parts of the page (e.g. the hero button) open the assistant.
+  const openAssistant = useCallback(() => {
+    setOpen(true);
+    trackLead("assistant_open", { page: window.location.pathname });
+  }, []);
+
   useEffect(() => {
-    const onOpen = () => setOpen(true);
+    const onOpen = () => openAssistant();
     window.addEventListener(OPEN_ASSISTANT_EVENT, onOpen);
     return () => window.removeEventListener(OPEN_ASSISTANT_EVENT, onOpen);
-  }, []);
+  }, [openAssistant]);
 
   return (
     <>
@@ -24,7 +30,7 @@ export default function SiteAssistant() {
         <button
           type="button"
           className="assistant-launcher"
-          onClick={() => setOpen(true)}
+          onClick={openAssistant}
           aria-label="Open AI assistant: ask about Jaspreet's work and services"
         >
           <span className="assistant-badge" aria-hidden="true">AI</span>

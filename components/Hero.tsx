@@ -43,7 +43,7 @@ export default function Hero() {
 
           <div className="fade-in-4 hero-proof">
             <Image
-              src="/jaspreetsingh.png"
+              src="/jaspreetsingh.webp"
               alt="Jaspreet Singh"
               width={44}
               height={44}
@@ -68,9 +68,9 @@ export default function Hero() {
             <span className="hero-meta-sep" aria-hidden="true">·</span>
             <span>
               Founder of{" "}
-              <a href={studio.url} target="_blank" rel="noopener noreferrer" className="hero-studio-link">
-                {studio.name} ↗
-              </a>
+              <Link href="/studio" className="hero-studio-link">{studio.name}</Link>
+              {" · "}currently building{" "}
+              <Link href="/work/proofcheck" className="hero-studio-link">ProofCheck</Link>
             </span>
           </p>
         </div>

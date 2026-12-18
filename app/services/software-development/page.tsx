@@ -15,11 +15,11 @@ export const metadata: Metadata = {
   keywords: ["custom software development India", "software developer Punjab", "internal tools developer", "business software development", "custom web application developer"],
   alternates: { canonical: `${SITE_URL}/services/software-development` },
   openGraph: {
+    images: ["/services/opengraph-image"],
     type: "website",
     title: "Custom Software Development — Jaspreet Singh",
     description: "Custom software built around your exact operational requirements — not off-the-shelf compromises.",
     url: "/services/software-development",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Software Development Services" }],
   },
 };
 

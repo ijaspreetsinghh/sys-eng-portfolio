@@ -16,11 +16,11 @@ export const metadata: Metadata = {
   keywords: ["fitness software development", "gym management software India", "fitness app developer", "coaching platform developer", "fitness SaaS development India"],
   alternates: { canonical: `${SITE_URL}/industries/fitness` },
   openGraph: {
+    images: ["/opengraph-image"],
     type: "website",
     title: "Fitness & Wellness Software — Jaspreet Singh",
     description: "Gym management, coaching platforms, and fitness mobile apps.",
     url: "/industries/fitness",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Fitness Software" }],
   },
 };
 

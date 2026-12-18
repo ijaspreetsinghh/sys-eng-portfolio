@@ -2,6 +2,7 @@
 import { getCalApi } from "@calcom/embed-react";
 import { useRef } from "react";
 import { getEffectiveTheme } from "@/lib/theme";
+import { trackLead } from "@/lib/analytics";
 
 export default function CalButton({
   className = "btn-secondary",
@@ -46,7 +47,7 @@ export default function CalButton({
       data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
       onMouseEnter={initCal}
       onFocus={initCal}
-      onClick={initCal}
+      onClick={() => { initCal(); trackLead("call_booking_click", { page: window.location.pathname }); }}
       className={className}
       style={style}
     >

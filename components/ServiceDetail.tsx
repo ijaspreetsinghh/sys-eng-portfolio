@@ -1,5 +1,6 @@
 import Reveal from "@/components/Reveal";
 import { services, projects } from "@/lib/data";
+import { ServiceFaqs, ServiceOffer } from "@/components/ServiceExtras";
 
 type Service = (typeof services)[number];
 type Project = (typeof projects)[number];
@@ -38,6 +39,8 @@ export default function ServiceDetail({
               </div>
             </div>
           </Reveal>
+
+          <ServiceOffer serviceId={svc.id} />
 
           {/* How the engagement works */}
           <Reveal direction="up" delay={40}>
@@ -109,6 +112,8 @@ export default function ServiceDetail({
               </div>
             </Reveal>
           )}
+
+          <ServiceFaqs serviceId={svc.id} />
 
           {/* Related industries */}
           {svc.relatedIndustries.length > 0 && (

@@ -3,6 +3,7 @@ import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import CredibilityBar from "@/components/CredibilityBar";
 import AIHighlight from "@/components/AIHighlight";
+import Testimonials from "@/components/Testimonials";
 import Projects from "@/components/Projects";
 import Infra from "@/components/Infra";
 import TechPartner from "@/components/TechPartner";
@@ -29,21 +30,12 @@ export const metadata: Metadata = {
     title: "Jaspreet Singh — AI Engineer & Full-Stack Developer",
     description:
       "AI Engineer and full-stack developer building AI assistants, AI workflows, SaaS, web and mobile products for clients in India and worldwide.",
-    images: [
-      {
-        url: `${SITE_URL}/jaspreetsingh.png`,
-        width: 800,
-        height: 800,
-        alt: "Jaspreet Singh — AI Engineer & Full-Stack Developer",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Jaspreet Singh — AI Engineer & Full-Stack Developer",
     description:
       "AI Engineer and full-stack developer building AI assistants, AI workflows, SaaS, web and mobile products for clients in India and worldwide.",
-    images: [`${SITE_URL}/jaspreetsingh.png`],
   },
 };
 
@@ -94,6 +86,9 @@ export default function Home() {
       <Projects />
 
       <hr className="term" />
+
+      {/* 3b — Client quotes (hidden until lib/proof.ts has entries) */}
+      <Testimonials />
 
       {/* 4 — Technology expertise */}
       <Infra />

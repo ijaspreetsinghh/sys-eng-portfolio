@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { projects } from "@/lib/data";
 import Reveal from "@/components/Reveal";
+import Metrics from "@/components/Metrics";
 
 // AI work first, then the strongest production systems. Six keeps the 2-column grid balanced.
-const FEATURED_IDS = ["bookdrive", "petspos", "proofcheck", "multi-tenant-erp", "looppack", "urban-route-nemt"];
+const FEATURED_IDS = ["bookdrive",  "proofcheck", "multi-tenant-erp", "looppack", "urban-route-nemt","petspos",];
 const FEATURED = FEATURED_IDS
   .map((id) => projects.find((p) => p.id === id))
   .filter((p): p is (typeof projects)[number] => Boolean(p));
@@ -45,6 +46,7 @@ export default function Projects() {
 
                 <h3 className="work-title">{p.name}</h3>
                 <p className="work-desc">{p.desc}</p>
+                <Metrics projectId={p.id} />
 
                 <div className="work-meta">
                   <div>

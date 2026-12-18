@@ -15,11 +15,11 @@ export const metadata: Metadata = {
   keywords: ["mobile app development India", "Flutter developer India", "iOS Android app developer", "cross-platform app development", "Flutter developer Punjab", "mobile app developer Hoshiarpur"],
   alternates: { canonical: `${SITE_URL}/services/mobile-app-development` },
   openGraph: {
+    images: ["/services/opengraph-image"],
     type: "website",
     title: "Mobile App Development — Jaspreet Singh",
     description: "Cross-platform iOS and Android apps that feel native, backed by production-grade APIs.",
     url: "/services/mobile-app-development",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Mobile App Development" }],
   },
 };
 

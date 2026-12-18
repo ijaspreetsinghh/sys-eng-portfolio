@@ -21,11 +21,11 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${SITE_URL}/locations/punjab` },
   openGraph: {
+    images: ["/opengraph-image"],
     type: "website",
     title: "Software Developer Punjab — Jaspreet Singh",
     description: "Custom software, SaaS, ERP, and mobile apps for businesses across Punjab.",
     url: "/locations/punjab",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Software Developer Punjab" }],
   },
 };
 

@@ -1943,3 +1943,98 @@ hr.term { border-top-color: var(--border); }
   .sheet { border-radius: 20px 20px 0 0; max-height: 92dvh; }
 }
 @media (prefers-reduced-motion: reduce) { .sheet-backdrop { animation: none; } }
+
+/* ── Contact form qualifiers ── */
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 640px) { .grid-3 { grid-template-columns: 1fr; } }
+.choice-pill { position: relative; cursor: pointer; }
+.choice-pill input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.choice-pill span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-bright);
+  background: var(--card);
+  color: var(--fg-dim);
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.choice-pill input:checked + span { color: var(--accent); border-color: rgb(var(--accent-rgb) / 0.55); background: rgb(var(--accent-rgb) / 0.08); }
+.choice-pill input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+#contact select { appearance: auto; }
+
+/* ── Service offer card ── */
+.offer-card {
+  padding: 26px 28px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgb(var(--accent-rgb) / 0.08), rgb(var(--accent-2-rgb) / 0.06));
+  border: 1px solid rgb(var(--accent-rgb) / 0.25);
+}
+.offer-title { font-size: 1.4rem; font-weight: 700; color: var(--fg); margin-bottom: 4px; }
+.offer-duration { font-size: 0.82rem; font-weight: 600; color: var(--signal); margin-bottom: 12px; }
+.offer-summary { font-size: 0.92rem; color: var(--fg-dim); line-height: 1.7; margin-bottom: 14px; }
+.offer-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.offer-after { font-size: 0.86rem; color: var(--fg); margin-top: 14px; font-weight: 500; }
+
+/* ── FAQ ── */
+.faq-heading { font-size: 1.35rem; font-weight: 700; color: var(--fg); margin-bottom: 14px; }
+.faq-list { display: flex; flex-direction: column; gap: 8px; }
+.faq-item { border: 1px solid var(--border); border-radius: 12px; background: var(--card); padding: 0 18px; }
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 16px 28px 16px 0;
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--fg);
+  position: relative;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; position: absolute; right: 0; top: 14px; font-size: 1.2rem; color: var(--accent); }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p { font-size: 0.88rem; color: var(--fg-dim); line-height: 1.75; padding-bottom: 16px; }
+.faq-item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+/* ── Testimonials / metrics ── */
+.quote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.quote-card { padding: 24px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 14px; }
+.quote-card blockquote { margin: 0; font-size: 0.98rem; line-height: 1.7; color: var(--fg); }
+.quote-card blockquote::before { content: "“"; color: var(--signal); font-size: 1.6rem; line-height: 0; margin-right: 2px; vertical-align: -0.3em; }
+.quote-who { font-size: 0.82rem; color: var(--fg-dim); }
+.quote-who strong { color: var(--fg); font-weight: 600; }
+.metric-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.metric { padding: 10px 14px; border-radius: 12px; background: rgb(var(--accent-rgb) / 0.07); border: 1px solid rgb(var(--accent-rgb) / 0.18); }
+.metric-value { font-family: var(--font-display), sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--accent); line-height: 1.2; }
+.metric-label { font-size: 0.74rem; color: var(--fg-dim); }
+
+/* ── Fit / not-fit ── */
+.fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 640px) { .fit-grid { grid-template-columns: 1fr; } }
+.fit-card { padding: 22px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--card); }
+.fit-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 12px; color: var(--fg); }
+.fit-card ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.fit-card li { font-size: 0.86rem; color: var(--fg-dim); line-height: 1.55; display: flex; gap: 8px; }
+.fit-card.is-yes li::before { content: "✓"; color: var(--accent); font-weight: 700; }
+.fit-card.is-no li::before { content: "✕"; color: var(--muted); font-weight: 700; }
+
+/* ── Article (Insights) typography ── */
+.article { max-width: 720px; margin: 0 auto; padding: 56px var(--px) 72px; }
+.article h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; color: var(--fg); margin-bottom: 14px; }
+.article-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 28px; }
+.article-lead { font-size: 1.1rem; color: var(--fg-dim); line-height: 1.8; margin-bottom: 30px; }
+.article h2 { font-size: 1.35rem; font-weight: 700; color: var(--fg); margin: 34px 0 12px; }
+.article p { font-size: 1rem; color: var(--fg-dim); line-height: 1.85; margin-bottom: 14px; }
+.article ul { padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.article li { font-size: 0.98rem; color: var(--fg-dim); line-height: 1.75; display: flex; gap: 10px; }
+.article li::before { content: "—"; color: var(--accent); flex-shrink: 0; }
+.article strong { color: var(--fg); }
+.article-cta { margin-top: 40px; padding: 24px; border-radius: 16px; background: linear-gradient(135deg, rgb(var(--accent-rgb) / 0.08), rgb(var(--accent-2-rgb) / 0.06)); border: 1px solid rgb(var(--accent-rgb) / 0.22); }
+.article-cta p { color: var(--fg); margin-bottom: 14px; }
+
+/* ── Recruiter facts ── */
+.hire-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 900px) { .hire-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .hire-facts { grid-template-columns: 1fr; } }

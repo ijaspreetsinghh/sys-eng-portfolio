@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
 import { projects, services, industries, locations } from "@/lib/data";
+import { articles } from "@/lib/insights";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
-const LAST_MODIFIED = new Date("2026-09-11");
+// The sitemap is generated at build time, so this is the date of the deploy that last changed the site.
+const LAST_MODIFIED = new Date();
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const projectEntries: MetadataRoute.Sitemap = projects.map((p) => ({
@@ -43,6 +45,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/studio`,              lastModified: LAST_MODIFIED, changeFrequency: "yearly",   priority: 0.7 },
     { url: `${SITE_URL}/industries`,          lastModified: LAST_MODIFIED, changeFrequency: "yearly",   priority: 0.7 },
     { url: `${SITE_URL}/locations`,           lastModified: LAST_MODIFIED, changeFrequency: "yearly",   priority: 0.6 },
+    { url: `${SITE_URL}/hire`,                lastModified: LAST_MODIFIED, changeFrequency: "monthly",  priority: 0.8 },
+    { url: `${SITE_URL}/insights`,            lastModified: LAST_MODIFIED, changeFrequency: "weekly",   priority: 0.8 },
+    ...articles.map((a) => ({
+      url: `${SITE_URL}/insights/${a.slug}`,
+      lastModified: new Date(a.updated ?? a.date),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     ...serviceEntries,
     ...industryEntries,
     ...locationEntries,

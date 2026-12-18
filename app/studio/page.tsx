@@ -12,11 +12,11 @@ export const metadata: Metadata = {
     `${studio.name} is a custom software studio founded by ${about.name}. We design, build, and run web apps, mobile apps, SaaS platforms, ERP systems, and AI-powered tools for businesses.`,
   alternates: { canonical: `${SITE_URL}/studio` },
   openGraph: {
+    images: ["/opengraph-image"],
     type: "website",
     title: `${studio.name} — Custom Software Studio`,
     description: studio.description,
     url: "/studio",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: `${studio.name}` }],
   },
 };
 

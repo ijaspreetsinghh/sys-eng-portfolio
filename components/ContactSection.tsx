@@ -4,6 +4,8 @@ import { GoogleReCaptchaProvider, useGoogleReCaptcha } from "react-google-recapt
 import { SOCIAL_LINKS } from "@/lib/data";
 import Reveal from "@/components/Reveal";
 import { BRIEF_EVENT, BRIEF_HANDOFF_KEY } from "@/lib/assistant/shared";
+import { trackLead } from "@/lib/analytics";
+import { ENQUIRY_TYPES, BUDGETS, TIMELINES } from "@/lib/contactFields";
 
 /* ── Aurora beam ── */
 function AuroraBeam() {
@@ -90,14 +92,19 @@ function ContactForm() {
         body: JSON.stringify({
           name: data.get("name"),
           email: data.get("email"),
+          company: data.get("company"),
+          type: data.get("type"),
+          budget: data.get("budget"),
+          timeline: data.get("timeline"),
           message: data.get("message"),
           captchaToken: token,
         }),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Unknown error");
+      trackLead("contact_form_sent", { type: String(data.get("type") || "project") });
       setStatus("success");
-      setStatusMsg("Message sent! I'll get back to you within 24 hours.");
+      setStatusMsg("Message sent! Check your inbox for a confirmation. I'll reply within 24 hours.");
       formRef.current?.reset();
       try { sessionStorage.removeItem(BRIEF_HANDOFF_KEY); } catch { /* ignore */ }
     } catch (err: unknown) {
@@ -173,6 +180,37 @@ function ContactForm() {
               <input required name="email" type="email" placeholder="you@company.com" style={inputStyle} suppressHydrationWarning
                 onFocus={(e) => (e.target.style.borderColor = "rgb(var(--accent-rgb) / 0.35)")}
                 onBlur={(e) => (e.target.style.borderColor = "var(--border-bright)")} />
+            </div>
+          </div>
+
+          <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+            <legend style={labelStyle}>I&apos;m getting in touch about</legend>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              {ENQUIRY_TYPES.map((t, i) => (
+                <label key={t.value} className="choice-pill">
+                  <input type="radio" name="type" value={t.value} defaultChecked={i === 0} />
+                  <span>{t.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div className="grid-3">
+            <div>
+              <label htmlFor="cf-company" style={labelStyle}>Company <span style={{ textTransform: "none", letterSpacing: 0 }}>(optional)</span></label>
+              <input id="cf-company" name="company" type="text" maxLength={120} autoComplete="organization" placeholder="Company or team" style={inputStyle} suppressHydrationWarning />
+            </div>
+            <div>
+              <label htmlFor="cf-budget" style={labelStyle}>Budget <span style={{ textTransform: "none", letterSpacing: 0 }}>(optional)</span></label>
+              <select id="cf-budget" name="budget" style={inputStyle} defaultValue="">
+                {BUDGETS.map((b) => <option key={b} value={b}>{b || "Select…"}</option>)}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="cf-timeline" style={labelStyle}>Timeline <span style={{ textTransform: "none", letterSpacing: 0 }}>(optional)</span></label>
+              <select id="cf-timeline" name="timeline" style={inputStyle} defaultValue="">
+                {TIMELINES.map((t) => <option key={t} value={t}>{t || "Select…"}</option>)}
+              </select>
             </div>
           </div>
 

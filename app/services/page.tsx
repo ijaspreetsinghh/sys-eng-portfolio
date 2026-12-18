@@ -17,13 +17,11 @@ export const metadata: Metadata = {
     description:
       "AI & ML integration, AI product stabilisation, and end-to-end software: SaaS, ERP, web and mobile apps.",
     url: "/services",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Jaspreet Singh Services" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Services — Jaspreet Singh",
     description: "AI & ML integration, AI product stabilisation, and end-to-end software: SaaS, ERP, web and mobile apps.",
-    images: [`${SITE_URL}/jaspreetsingh.png`],
   },
 };
 
@@ -112,6 +110,33 @@ export default function ServicesPage() {
             </Reveal>
           ))}
         </div>
+
+        {/* Fit / not fit — sets expectations and qualifies leads */}
+        <Reveal direction="up">
+          <div style={{ marginBottom: 48 }}>
+            <p className="section-label" style={{ marginBottom: 12 }}>Is this a fit?</p>
+            <h2 className="section-title" style={{ marginBottom: 20 }}>Who I work best with</h2>
+            <div className="fit-grid">
+              <div className="fit-card is-yes">
+                <h3>A great fit if you…</h3>
+                <ul>
+                  <li>Want AI in your product or operations to solve a specific, measurable problem</li>
+                  <li>Have an AI prototype or MVP that works in demos but struggles with real users or costs</li>
+                  <li>Run operations on spreadsheets and manual steps and want them automated properly</li>
+                  <li>Want one senior engineer who owns the work end to end, from architecture to production</li>
+                </ul>
+              </div>
+              <div className="fit-card is-no">
+                <h3>Probably not a fit if you…</h3>
+                <ul>
+                  <li>Are looking for the lowest hourly rate above all else</li>
+                  <li>Want &quot;AI&quot; added as a feature checkbox, without a problem it should solve</li>
+                  <li>Need a large agency team or round-the-clock staffing</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </Reveal>
 
         {/* Why work with me */}
         <Reveal direction="up">

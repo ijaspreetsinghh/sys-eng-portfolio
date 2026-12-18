@@ -9,10 +9,11 @@ const location = locations.find((l) => l.id === "india")!;
 const desc = "Full-stack developer available for remote software development projects across India — custom software, SaaS platforms, ERP systems, mobile apps, AI development, and web development.";
 
 export const metadata: Metadata = {
-  title: "Software Developer India — Full-Stack, SaaS, ERP & AI Development",
+  title: "AI Engineer & Software Developer India — AI, SaaS, ERP & Mobile",
   description:
-    "Jaspreet Singh — full-stack developer and founder available for remote software development across India. Custom software, SaaS platforms, ERP systems, mobile apps, AI integration, and business automation.",
+    "Jaspreet Singh — AI Engineer and full-stack developer available remotely across India. AI and ML integration, AI product stabilisation, SaaS platforms, ERP systems, mobile apps, and business automation.",
   keywords: [
+    "AI Engineer India", "AI developer India", "hire AI engineer India", "LLM developer India",
     "software developer India", "software development company India", "full stack developer India",
     "SaaS development India", "ERP development India", "AI development India",
     "mobile app development India", "custom software development India",
@@ -20,11 +21,11 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${SITE_URL}/locations/india` },
   openGraph: {
+    images: ["/opengraph-image"],
     type: "website",
     title: "Software Developer India — Jaspreet Singh",
     description: "Full-stack developer available remotely across India — SaaS, ERP, AI, mobile apps, and business software.",
     url: "/locations/india",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Software Developer India" }],
   },
 };
 

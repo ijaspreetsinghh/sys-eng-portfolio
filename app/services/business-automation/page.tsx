@@ -15,11 +15,11 @@ export const metadata: Metadata = {
   keywords: ["business automation India", "workflow automation developer", "process automation software", "business automation Punjab", "automated reporting developer", "automation software development India"],
   alternates: { canonical: `${SITE_URL}/services/business-automation` },
   openGraph: {
+    images: ["/services/opengraph-image"],
     type: "website",
     title: "Business Automation Services — Jaspreet Singh",
     description: "Turn manual, repetitive work into automated, reliable software processes.",
     url: "/services/business-automation",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Business Automation Services" }],
   },
 };
 

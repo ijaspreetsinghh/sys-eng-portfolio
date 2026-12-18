@@ -17,7 +17,7 @@ export function personSchema(siteUrl: string) {
       "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered for Indian and international clients: LLM integration, AI assistants, AI workflows, SaaS platforms, ERP systems and mobile apps. Open to AI Engineer roles and AI projects.",
     url: siteUrl,
     email: SOCIAL_LINKS.email,
-    image: `${siteUrl}/jaspreetsingh.png`,
+    image: `${siteUrl}/jaspreetsingh.webp`,
     sameAs: [
       SOCIAL_LINKS.github,
       SOCIAL_LINKS.linkedin,
@@ -247,7 +247,7 @@ export function itemListSchema(siteUrl: string, projects: Project[]) {
     "@type": "ItemList",
     name: "Projects by Jaspreet Singh",
     description:
-      "Production systems built by Jaspreet Singh — full-stack developer specialising in Next.js, Flutter, and AI integration.",
+      "Production systems built by Jaspreet Singh — AI Engineer and full-stack developer: AI products, SaaS, ERP and mobile apps.",
     url: `${siteUrl}/work`,
     numberOfItems: projects.length,
     itemListElement: projects.map((p, i) => ({
@@ -292,5 +292,36 @@ export function breadcrumbSchema(
       name: c.name,
       item: `${siteUrl}${c.path}`,
     })),
+  };
+}
+
+export function faqSchema(faqs: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
+
+export function articleSchema(
+  siteUrl: string,
+  a: { slug: string; title: string; description: string; date: string; updated?: string }
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.title,
+    description: a.description,
+    datePublished: a.date,
+    dateModified: a.updated ?? a.date,
+    url: `${siteUrl}/insights/${a.slug}`,
+    mainEntityOfPage: `${siteUrl}/insights/${a.slug}`,
+    image: `${siteUrl}/insights/${a.slug}/opengraph-image`,
+    author: { "@type": "Person", name: about.name, url: siteUrl, jobTitle: "AI Engineer" },
+    publisher: { "@type": "Person", name: about.name, url: siteUrl },
   };
 }

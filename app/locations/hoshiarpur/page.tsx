@@ -15,11 +15,11 @@ export const metadata: Metadata = {
   keywords: ["software developer Hoshiarpur", "web developer Hoshiarpur", "software development company Hoshiarpur", "custom software Hoshiarpur", "mobile app developer Hoshiarpur", "full stack developer Hoshiarpur Punjab"],
   alternates: { canonical: `${SITE_URL}/locations/hoshiarpur` },
   openGraph: {
+    images: ["/opengraph-image"],
     type: "website",
     title: "Software Developer Hoshiarpur — Jaspreet Singh",
     description: "Full-stack developer based in Hoshiarpur — custom software, web, SaaS, ERP, and mobile apps.",
     url: "/locations/hoshiarpur",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Software Developer Hoshiarpur" }],
   },
 };
 

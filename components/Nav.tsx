@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { SOCIAL_LINKS, studio } from "@/lib/data";
 import ThemeToggle from "@/components/ThemeToggle";
 import Logo from "@/components/Logo";
 import { OPEN_CONTACT_EVENT } from "@/lib/assistant/shared";
@@ -10,14 +9,11 @@ const navLinks = [
   { href: "/", label: "Home" },
   { href: "/work", label: "Work" },
   { href: "/services", label: "Services" },
+  { href: "/insights", label: "Insights" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 
-const externalLinks = [
-  { href: studio.url, label: studio.name },
-  { href: SOCIAL_LINKS.linkedin, label: "LinkedIn" },
-];
 
 // Opens the "Let's talk" panel; ctrl/cmd/shift-click still goes to the /contact page.
 function openContact(e: React.MouseEvent<HTMLAnchorElement>) {
@@ -71,17 +67,6 @@ export default function Nav() {
             <Link key={l.href} href={l.href} className="nav-link">
               {l.label}
             </Link>
-          ))}
-          {externalLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nav-link"
-            >
-              {l.label}
-            </a>
           ))}
           <ThemeToggle />
           <a
@@ -161,30 +146,6 @@ export default function Nav() {
               {l.label}
               <span style={{ color: "var(--muted)", fontSize: "0.7rem" }}>→</span>
             </Link>
-          ))}
-          {externalLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                fontFamily: "var(--font-geist-mono), monospace",
-                fontSize: "0.88rem",
-                color: "var(--fg-dim)",
-                textDecoration: "none",
-                padding: "13px 0",
-                borderBottom: "1px solid var(--border)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                letterSpacing: "0.04em",
-              }}
-            >
-              {l.label} ↗
-              <span style={{ color: "var(--muted)", fontSize: "0.7rem" }}>→</span>
-            </a>
           ))}
           <a
             href="/contact"

@@ -15,11 +15,11 @@ export const metadata: Metadata = {
     "Get in touch with Jaspreet Singh — AI Engineer and full-stack developer. Available for remote AI Engineer roles, technology partnerships, and custom software projects.",
   alternates: { canonical: `${SITE_URL}/contact` },
   openGraph: {
+    images: ["/opengraph-image"],
     type: "website",
     title: "Contact — Jaspreet Singh",
     description: "Get in touch — AI Engineer roles, AI projects, technology partnerships and custom software.",
     url: "/contact",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Contact Jaspreet Singh" }],
   },
 };
 

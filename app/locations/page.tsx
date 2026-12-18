@@ -12,11 +12,11 @@ export const metadata: Metadata = {
     "Jaspreet Singh — full-stack developer based in Hoshiarpur, Punjab. Available for software development projects across Punjab, Chandigarh, Ludhiana, Jalandhar, and remotely across India and worldwide.",
   alternates: { canonical: `${SITE_URL}/locations` },
   openGraph: {
+    images: ["/opengraph-image"],
     type: "website",
     title: "Locations — Jaspreet Singh",
     description: "Software developer based in Hoshiarpur, Punjab. Available locally and remotely across India and worldwide.",
     url: "/locations",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Software Developer Punjab India" }],
   },
 };
 

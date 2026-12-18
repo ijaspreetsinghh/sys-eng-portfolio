@@ -10,6 +10,8 @@ import {
   studio,
   SOCIAL_LINKS,
 } from "@/lib/data";
+import { articles } from "@/lib/insights";
+import { serviceFaqs, serviceOffers } from "@/lib/serviceExtras";
 
 /** Internal pages the assistant is allowed to link to. Anything else is dropped server-side. */
 export const ALLOWED_LINKS: { href: string; label: string }[] = [
@@ -22,7 +24,10 @@ export const ALLOWED_LINKS: { href: string; label: string }[] = [
   { href: "/contact", label: "Contact" },
   { href: "/stack", label: "Tech stack" },
   { href: "/studio", label: "Qooper Labs" },
+  { href: "/hire", label: "Recruiter summary" },
+  { href: "/insights", label: "Insights" },
   { href: "/jaspreetcv.pdf", label: "Resume (PDF)" },
+  ...articles.map((a) => ({ href: `/insights/${a.slug}`, label: a.title })),
   ...projects.map((p) => ({ href: `/work/${p.id}`, label: p.name })),
   ...services.map((s) => ({ href: s.href, label: s.title })),
   ...industries.map((i) => ({ href: i.href, label: i.title })),
@@ -81,6 +86,19 @@ function buildKnowledge(): string {
       `- ${p.name} [/work/${p.id}] — type ${p.type}; ${p.role}. ${p.desc} Problem: ${p.problem} Solution: ${p.solution} Outcome: ${p.outcome} Tech: ${p.tags.join(", ")}.`
     );
   }
+
+  lines.push("\n## Offers");
+  for (const [id, o] of Object.entries(serviceOffers)) {
+    lines.push(`- ${o.name} (service ${id}): ${o.duration}. ${o.summary} Includes: ${o.includes.join("; ")}. ${o.after}`);
+  }
+
+  lines.push("\n## FAQ");
+  for (const faqs of Object.values(serviceFaqs)) for (const f of faqs) lines.push(`Q: ${f.q} A: ${f.a}`);
+
+  lines.push("\n## Insights articles (page link in brackets)");
+  for (const a of articles) lines.push(`- ${a.title} [/insights/${a.slug}]: ${a.description}`);
+
+  lines.push("\n## Recruiters\nRecruiter summary with CV, call booking and AI work at [/hire].");
 
   lines.push("\n## How Jaspreet works");
   for (const s of processSteps) lines.push(`${s.num}. ${s.title}: ${s.desc}`);

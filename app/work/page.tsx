@@ -25,19 +25,19 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${SITE_URL}/work` },
   openGraph: {
+    images: ["/opengraph-image"],
     type: "website",
     title: "Work — Jaspreet Singh",
     description:
       "Production systems built by Jaspreet Singh — ERP, SaaS, Flutter mobile apps, and Next.js web platforms.",
     url: "/work",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Jaspreet Singh Work" }],
   },
   twitter: {
+    images: ["/opengraph-image"],
     card: "summary_large_image",
     title: "Work — Jaspreet Singh",
     description:
       "Production systems: ERP, SaaS, Flutter mobile apps, fleet management, AI software.",
-    images: [`${SITE_URL}/jaspreetsingh.png`],
   },
 };
 

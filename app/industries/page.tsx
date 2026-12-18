@@ -12,11 +12,11 @@ export const metadata: Metadata = {
     "Software development experience across manufacturing, logistics, fitness, and SaaS. Real projects, real outcomes — not generic portfolio entries.",
   alternates: { canonical: `${SITE_URL}/industries` },
   openGraph: {
+    images: ["/opengraph-image"],
     type: "website",
     title: "Industries — Jaspreet Singh",
     description: "Real software development experience across manufacturing, logistics, fitness, and SaaS.",
     url: "/industries",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Industries" }],
   },
 };
 

@@ -26,19 +26,19 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${SITE_URL}/stack` },
   openGraph: {
+    images: ["/opengraph-image"],
     type: "website",
     title: "Tech Stack — Next.js, Flutter, DevOps & AI | Jaspreet Singh",
     description:
       "Full technical stack — Next.js, React, TypeScript, Flutter, Python, Node.js, PostgreSQL, Supabase, Docker, GitHub Actions, and AI integration.",
     url: "/stack",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Jaspreet Singh Tech Stack" }],
   },
   twitter: {
+    images: ["/opengraph-image"],
     card: "summary_large_image",
     title: "Tech Stack — Next.js, Flutter, DevOps & AI | Jaspreet Singh",
     description:
       "Full technical stack — Next.js, React, TypeScript, Flutter, Python, Node.js, PostgreSQL, Supabase, Docker, GitHub Actions, and AI integration.",
-    images: [`${SITE_URL}/jaspreetsingh.png`],
   },
 };
 

@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { OPEN_CONTACT_EVENT } from "@/lib/assistant/shared";
+import { trackLead } from "@/lib/analytics";
 
 // Options (and the Cal.com embed inside them) only load when the panel is first opened.
 const ContactOptions = dynamic(() => import("@/components/contact/ContactOptions"), { ssr: false });
@@ -21,6 +22,7 @@ export default function ContactSheet() {
     const onOpen = () => {
       returnFocus.current = document.activeElement as HTMLElement | null;
       setOpen(true);
+      trackLead("contact_panel_open", { page: window.location.pathname });
     };
     window.addEventListener(OPEN_CONTACT_EVENT, onOpen);
     return () => window.removeEventListener(OPEN_CONTACT_EVENT, onOpen);

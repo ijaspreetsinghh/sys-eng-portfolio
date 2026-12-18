@@ -47,7 +47,7 @@ export const about = {
     "If you're a business that wants AI in its product or operations, or needs a half-built AI product finished properly: I can take it from concept to production.",
   ],
   mindset: {
-    heading: "The attitude behind the code:",
+    heading: "The attitude behind the ",
     accent: "Code.",
     paragraphs: [
       "My first passion was understanding how complex systems work together — that grew into a passion for finding the shortest path from a business goal to the right technical solution.",
@@ -228,7 +228,7 @@ export const projects = [
     implementation:
       "Built on Next.js and TypeScript with an AI-driven content pipeline powered by OpenAI GPT-4. Implemented confidence-scoring validation layers for AI-generated content. Designed gamification systems including streaks, badges, leaderboards, and adaptive quiz difficulty based on student performance.",
     outcome:
-      "Resulted in significantly higher user session frequency and improved pass rates through intelligent engagement features. Students using the gamified learning flows demonstrated measurably higher consistency and performance.",
+      "Session frequency and pass rates went up after the gamified learning flows launched, and students practised more consistently.",
     futureScope:
       "Planned expansion into EU driving theory systems and US DMV preparation. Roadmap includes AI-driven weak-area detection, personalised revision plans, and predictive readiness scoring.",
     deployment: "Vercel · Supabase",
@@ -274,7 +274,7 @@ export const projects = [
     implementation:
       "Custom Node.js backend for all user, membership, and tracking data. Self-hosted on VPS with Nginx reverse proxy and zero-downtime automated deployment scripts.",
     outcome:
-      "Client retention increased because members could see their progress over time. The PWA install rate was noteworthy — members regarded it as a native app.",
+      "Client retention increased because members could see their progress over time. Many members installed the PWA and used it like a native app.",
     futureScope:
       "AI-driven meal recommendations based on tracked consumption and objectives. Automated weekly progress reports to clients. Wearables integration for automatic measurement sync.",
     deployment: "Custom VPS — Nginx reverse proxy",
@@ -297,7 +297,7 @@ export const projects = [
     implementation:
       "Single codebase targeting Web, iOS, and Android. Supabase Realtime provides live location and trip status sync. Adaptive update frequency (frequent when moving, less when idle) for battery optimisation.",
     outcome:
-      "Eliminated all phone-based dispatch, patients self-booked and tracked rides in real time, operators had full fleet visibility, and missed pickups were significantly reduced.",
+      "Eliminated all phone-based dispatch, patients self-booked and tracked rides in real time, operators had full fleet visibility, and missed pickups dropped.",
     futureScope:
       "AI-driven route optimisation for consolidating close-in pickups. Automated insurance and compliance reporting. Hospital integration for pre-booked medical transport.",
     deployment: "Supabase · Web · iOS · Android",
@@ -320,7 +320,7 @@ export const projects = [
     implementation:
       "Flexible workout system integrating preset workouts with coach-assigned custom plans. Membership-based access control at the database level through RLS policies. Automated Play Store builds via Fastlane.",
     outcome:
-      "Strong Play Store ratings. Members tracked workouts and meals in one place for the first time. Coaches reduced admin time by managing memberships and plans directly in the app.",
+      "Live on the Google Play Store. Members tracked workouts and meals in one place for the first time. Coaches reduced admin time by managing memberships and plans directly in the app.",
     futureScope:
       "Cross-platform release, AI-driven workout adjustments based on logged performance, and community challenges.",
     deployment: "Google Play Store",
@@ -343,7 +343,7 @@ export const projects = [
     implementation:
       "Single codebase for desktop, web, iOS, and Android. Offline-first transaction queue that synchronises when connectivity is restored — critical for desktop POS reliability. AI analytics layer analyses sales patterns to generate reorder predictions.",
     outcome:
-      "Stockouts decreased dramatically for pilot stores. Multi-store operators gained cross-location inventory visibility for the first time. Offline-first architecture ensured no lost sales during connectivity problems.",
+      "Stockouts dropped for pilot stores. Multi-store operators gained cross-location inventory visibility for the first time. Offline-first architecture ensured no lost sales during connectivity problems.",
     futureScope:
       "Supplier integration for one-click reordering. Customer loyalty programme integrated in the POS. Expansion to other specialty retail verticals.",
     deployment: "Supabase · Web · Desktop · Play Store",
@@ -366,7 +366,7 @@ export const projects = [
     implementation:
       "Minimised UI to one screen, one purpose. Integrated Google's on-device recognition engine with Flutter's speech synthesis library.",
     outcome:
-      "Strong user trust as a result of privacy-first positioning. Used in classrooms, legal note-taking, and accessibility settings where server-based apps are not acceptable.",
+      "Privacy-first by design: no audio leaves the device. Used in classrooms, legal note-taking, and accessibility settings where server-based apps are not acceptable.",
     futureScope:
       "Multi-language support, export to PDF/DOCX, offline speaker diarisation to label who said what in multi-person recordings.",
     deployment: "App Store · Play Store",

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import ServiceDetail from "@/components/ServiceDetail";
 import { services, projects } from "@/lib/data";
-import { safeJsonLd, breadcrumbSchema, servicePageSchema } from "@/lib/jsonld";
+import { safeJsonLd, breadcrumbSchema, servicePageSchema, faqSchema } from "@/lib/jsonld";
+import { serviceFaqs } from "@/lib/serviceExtras";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
 const svc = services.find((s) => s.id === "ai-product-stabilization")!;
@@ -18,17 +19,17 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${SITE_URL}/services/ai-product-stabilization` },
   openGraph: {
+    images: ["/services/opengraph-image"],
     type: "website",
     title: "AI Product Stabilisation — Jaspreet Singh",
     description: "Take a half-built AI product to production: cost-optimised, reliable, and a UX users trust.",
     url: "/services/ai-product-stabilization",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "AI Product Stabilisation" }],
   },
   twitter: {
+    images: ["/services/opengraph-image"],
     card: "summary_large_image",
     title: "AI Product Stabilisation — Jaspreet Singh",
     description: "Take a half-built AI product to production: cost-optimised, reliable, and a UX users trust.",
-    images: [`${SITE_URL}/jaspreetsingh.png`],
   },
 };
 
@@ -42,6 +43,7 @@ export default function AIProductStabilizationPage() {
       jsonLdSlots={
         <>
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(servicePageSchema(SITE_URL, svc)) }} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema(serviceFaqs[svc.id] ?? [])) }} />
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema(SITE_URL, [{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: svc.title, path: svc.href }])) }} />
         </>
       }

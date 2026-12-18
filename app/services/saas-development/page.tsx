@@ -15,11 +15,11 @@ export const metadata: Metadata = {
   keywords: ["SaaS development India", "multi-tenant SaaS developer", "SaaS platform development", "software as a service developer", "SaaS developer Punjab"],
   alternates: { canonical: `${SITE_URL}/services/saas-development` },
   openGraph: {
+    images: ["/services/opengraph-image"],
     type: "website",
     title: "SaaS Development — Jaspreet Singh",
     description: "Multi-tenant SaaS platforms with billing, access control, and production-grade architecture. Built right from the start.",
     url: "/services/saas-development",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "SaaS Development Services" }],
   },
 };
 

@@ -31,7 +31,7 @@ export default function Mindset() {
               fontWeight: 700,
               color: "var(--fg)",
               lineHeight: 1,
-            }}>6+</span>
+            }}>7+</span>
             <span style={{
               fontFamily: "var(--font-geist-mono)",
               fontSize: "0.6rem",

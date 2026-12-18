@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { SOCIAL_LINKS } from "@/lib/data";
 import { BRIEF_EVENT, BRIEF_HANDOFF_KEY } from "@/lib/assistant/shared";
+import { trackLead } from "@/lib/analytics";
+import CalButton from "@/components/CalButton";
 
 type Link = { href: string; label: string };
 type Message = {
@@ -91,6 +93,7 @@ export default function AssistantPanel({ onClose }: { onClose: () => void }) {
   }
 
   function sendBrief(brief: string) {
+    trackLead("assistant_brief_sent");
     try { sessionStorage.setItem(BRIEF_HANDOFF_KEY, brief); } catch { /* ignore */ }
     onClose();
     if (pathname === "/contact") {
@@ -175,7 +178,8 @@ export default function AssistantPanel({ onClose }: { onClose: () => void }) {
                   <button type="button" className="btn-primary assistant-sm-btn" onClick={() => sendBrief(m.brief!)}>
                     Send to Jaspreet →
                   </button>
-                  <button type="button" className="btn-secondary assistant-sm-btn" onClick={() => copyBrief(m.brief!, i)}>
+                  <CalButton className="btn-secondary assistant-sm-btn" label="Book a call" style={{}} />
+                  <button type="button" className="btn-ghost assistant-sm-btn" onClick={() => copyBrief(m.brief!, i)}>
                     {copied === i ? "Copied" : "Copy"}
                   </button>
                 </div>

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { trackLead } from "@/lib/analytics";
 
 // Spam protection: the handle is never in the server-rendered HTML. It is assembled in the
 // browser only after a visitor clicks, so HTML scrapers and most harvesting bots never see it.
@@ -9,7 +10,11 @@ const handle = () => PARTS.join("");
 type Variant = "card" | "inline";
 
 export default function WhatsAppReveal({ variant = "card" }: { variant?: Variant }) {
-  const [shown, setShown] = useState(false);
+  const [shown, setShownState] = useState(false);
+  const setShown = (v: boolean) => {
+    setShownState(v);
+    if (v) trackLead("whatsapp_reveal", { where: variant });
+  };
   const [copied, setCopied] = useState(false);
 
   async function copy() {

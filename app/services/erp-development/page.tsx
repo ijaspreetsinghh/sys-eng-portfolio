@@ -15,11 +15,11 @@ export const metadata: Metadata = {
   keywords: ["ERP development India", "custom ERP developer", "ERP software Punjab", "manufacturing ERP development", "inventory management software developer", "ERP developer Hoshiarpur"],
   alternates: { canonical: `${SITE_URL}/services/erp-development` },
   openGraph: {
+    images: ["/services/opengraph-image"],
     type: "website",
     title: "ERP Development Services — Jaspreet Singh",
     description: "Custom ERP and operations software that maps precisely to how your business works.",
     url: "/services/erp-development",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "ERP Development Services" }],
   },
 };
 

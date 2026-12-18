@@ -5,6 +5,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
 import Reveal from "@/components/Reveal";
+import Metrics from "@/components/Metrics";
 import { projects } from "@/lib/data";
 import { safeJsonLd, breadcrumbSchema, softwareApplicationSchema } from "@/lib/jsonld";
 
@@ -35,13 +36,11 @@ export async function generateMetadata({
       title: `${project.name} | Jaspreet Singh`,
       description: project.desc,
       url: `/work/${slug}`,
-      images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: project.name }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${project.name} | Jaspreet Singh`,
       description: project.desc,
-      images: [`${SITE_URL}/jaspreetsingh.png`],
     },
   };
 }
@@ -221,6 +220,9 @@ export default async function CaseStudy({
             </div>
           </Reveal>
         )}
+
+        {/* Measured results (only when real numbers exist) */}
+        <Metrics projectId={project.id} />
 
         {/* Outcome */}
         <Reveal direction="up" delay={60}>

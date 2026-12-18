@@ -20,17 +20,17 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${SITE_URL}/about` },
   openGraph: {
+    images: ["/opengraph-image"],
     type: "profile",
     title: "About Jaspreet Singh — AI Engineer & Full-Stack Developer",
     description: "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered.",
     url: "/about",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Jaspreet Singh" }],
   },
   twitter: {
+    images: ["/opengraph-image"],
     card: "summary_large_image",
     title: "About Jaspreet Singh — AI Engineer & Full-Stack Developer",
     description: "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered.",
-    images: [`${SITE_URL}/jaspreetsingh.png`],
   },
 };
 

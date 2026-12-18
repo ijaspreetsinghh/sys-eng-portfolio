@@ -16,11 +16,11 @@ export const metadata: Metadata = {
   keywords: ["logistics software development India", "fleet management software", "transport management system developer", "dispatch software developer", "real-time tracking app developer India"],
   alternates: { canonical: `${SITE_URL}/industries/logistics` },
   openGraph: {
+    images: ["/opengraph-image"],
     type: "website",
     title: "Logistics & Transport Software — Jaspreet Singh",
     description: "Fleet management, real-time tracking, and dispatch software for logistics businesses.",
     url: "/industries/logistics",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Logistics Software" }],
   },
 };
 

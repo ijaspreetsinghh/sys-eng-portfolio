@@ -16,11 +16,11 @@ export const metadata: Metadata = {
   keywords: ["manufacturing software development India", "ERP development Punjab", "production scheduling software", "manufacturing ERP developer", "inventory management software India"],
   alternates: { canonical: `${SITE_URL}/industries/manufacturing` },
   openGraph: {
+    images: ["/opengraph-image"],
     type: "website",
     title: "Manufacturing Software Development — Jaspreet Singh",
     description: "Custom ERP, production scheduling, and operations software for manufacturers.",
     url: "/industries/manufacturing",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Manufacturing Software" }],
   },
 };
 
