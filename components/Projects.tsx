@@ -12,7 +12,7 @@ const FEATURED = FEATURED_IDS
 // Founder products under Qooper Labs
 const FOUNDER_PRODUCTS = new Set(["looppack", "proofcheck"]);
 
-const firstSentence = (s: string) => {
+const firstSentence = (s: string = "") => {
   const i = s.indexOf(". ");
   return i > 0 ? s.slice(0, i + 1) : s;
 };
