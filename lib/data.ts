@@ -555,9 +555,9 @@ export const services = [
   {
     id: "ai-product-stabilization",
     title: "AI Product Stabilisation",
-    shortDesc: "Take a half-built AI product to production: predictable costs, reliable answers, and a UX users trust.",
+    shortDesc: "Take a half-built AI product to production: cost-optimised, reliable, and a UX users trust.",
     fullDesc:
-      "Many AI products stall between demo and production. The prototype works, then real users arrive and the problems start: model bills spike, answers are inconsistent, requests time out, and the interface confuses people. I take over partially developed AI products, find what is breaking, and make them stable, affordable to run, and pleasant to use — without throwing away the work you already have.",
+      "Many AI products stall between demo and production. The prototype works, then real users arrive and the problems start: model bills spike, answers are inconsistent, requests time out, and the interface confuses people. I take over partially developed AI products, find what is breaking, and make them stable, cost-optimised and pleasant to use — without throwing away the work you already have.",
     capabilities: [
       "Codebase and architecture review of the existing AI product",
       "Cost control: token budgets, caching, right-sized models, rate limits and usage caps",

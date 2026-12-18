@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: "SaaS Development — Jaspreet Singh",
     description: "Multi-tenant SaaS platforms with billing, access control, and production-grade architecture. Built right from the start.",
     url: "/services/saas-development",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "SaaS Development Services" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "SaaS Development Services" }],
   },
 };
 

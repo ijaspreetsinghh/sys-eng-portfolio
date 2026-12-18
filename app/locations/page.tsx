@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "Locations — Jaspreet Singh",
     description: "Software developer based in Hoshiarpur, Punjab. Available locally and remotely across India and worldwide.",
     url: "/locations",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Software Developer Punjab India" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Software Developer Punjab India" }],
   },
 };
 

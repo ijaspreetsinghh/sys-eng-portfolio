@@ -25,13 +25,13 @@ function AuroraBeam() {
       <div style={{
         position: "absolute", top: 0, left: 0, height: 1,
         width: `${progress * 100}%`,
-        background: "linear-gradient(90deg, #00ff88, #00cfff, #a855f7, #ff6b6b)",
+        background: "linear-gradient(90deg, #4f46e5, #7c3aed, #c026d3)",
         transition: "width 0.05s linear", borderRadius: 1,
       }} />
       <div style={{
         position: "absolute", top: -3, left: 0, height: 7,
         width: `${progress * 100}%`,
-        background: "linear-gradient(90deg, rgb(var(--accent-rgb) / 0.15), rgba(0,207,255,0.15), rgba(168,85,247,0.15), rgba(255,107,107,0.1))",
+        background: "linear-gradient(90deg, rgba(79,70,229,0.18), rgba(124,58,237,0.18), rgba(192,38,211,0.12))",
         filter: "blur(4px)", transition: "width 0.05s linear", borderRadius: 4,
       }} />
       {progress > 0.01 && progress < 0.99 && (

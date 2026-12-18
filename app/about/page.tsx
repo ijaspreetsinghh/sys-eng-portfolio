@@ -24,13 +24,13 @@ export const metadata: Metadata = {
     title: "About Jaspreet Singh — AI Engineer & Full-Stack Developer",
     description: "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered.",
     url: "/about",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Jaspreet Singh" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Jaspreet Singh" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "About Jaspreet Singh — AI Engineer & Full-Stack Developer",
     description: "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered.",
-    images: [`${SITE_URL}/jaspreetsingh.jpeg`],
+    images: [`${SITE_URL}/jaspreetsingh.png`],
   },
 };
 
@@ -76,7 +76,7 @@ export default function AboutPage() {
             boxShadow: "0 0 24px rgb(var(--accent-rgb) / 0.08)",
           }}>
             <Image
-              src="/jaspreetsingh.jpeg"
+              src="/jaspreetsingh.png"
               alt="Jaspreet Singh — AI Engineer & Full-Stack Developer"
               fill
               sizes="200px"
@@ -159,7 +159,7 @@ export default function AboutPage() {
               </div>
               <div style={{ padding: "20px", background: "rgb(var(--accent-rgb) / 0.03)", border: "1px solid rgb(var(--accent-rgb) / 0.12)", borderRadius: 8 }}>
                 <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", color: "var(--green)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 8 }}>For businesses</p>
-                <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.7 }}>I take projects from idea to production — architecture, development, deployment, and maintenance. I add AI where it pays off, and I take over half-built AI products to make them stable, affordable to run and easy to use.</p>
+                <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.7 }}>I take projects from idea to production — architecture, development, deployment, and maintenance. I add AI where it pays off, and I take over half-built AI products to make them stable, cost-optimised and easy to use.</p>
                 <a href="/contact" className="btn-primary" style={{ marginTop: 14, fontSize: "0.75rem" }}>Start a conversation</a>
               </div>
             </div>

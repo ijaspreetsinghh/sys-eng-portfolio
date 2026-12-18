@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: "Custom Software Development — Jaspreet Singh",
     description: "Custom software built around your exact operational requirements — not off-the-shelf compromises.",
     url: "/services/software-development",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Software Development Services" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Software Development Services" }],
   },
 };
 

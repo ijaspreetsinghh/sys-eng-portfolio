@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: "Software Developer Hoshiarpur — Jaspreet Singh",
     description: "Full-stack developer based in Hoshiarpur — custom software, web, SaaS, ERP, and mobile apps.",
     url: "/locations/hoshiarpur",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Software Developer Hoshiarpur" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Software Developer Hoshiarpur" }],
   },
 };
 

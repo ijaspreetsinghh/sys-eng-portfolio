@@ -31,14 +31,14 @@ export const metadata: Metadata = {
     description:
       "Full technical stack — Next.js, React, TypeScript, Flutter, Python, Node.js, PostgreSQL, Supabase, Docker, GitHub Actions, and AI integration.",
     url: "/stack",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Jaspreet Singh Tech Stack" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Jaspreet Singh Tech Stack" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Tech Stack — Next.js, Flutter, DevOps & AI | Jaspreet Singh",
     description:
       "Full technical stack — Next.js, React, TypeScript, Flutter, Python, Node.js, PostgreSQL, Supabase, Docker, GitHub Actions, and AI integration.",
-    images: [`${SITE_URL}/jaspreetsingh.jpeg`],
+    images: [`${SITE_URL}/jaspreetsingh.png`],
   },
 };
 

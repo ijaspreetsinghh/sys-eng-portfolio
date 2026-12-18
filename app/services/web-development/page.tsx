@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: "Web Development Services — Jaspreet Singh",
     description: "Fast, accessible, production-ready websites and web applications. Next.js, TypeScript, Tailwind CSS.",
     url: "/services/web-development",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Web Development Services" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Web Development Services" }],
   },
 };
 

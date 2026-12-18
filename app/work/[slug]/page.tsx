@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
@@ -34,13 +35,13 @@ export async function generateMetadata({
       title: `${project.name} | Jaspreet Singh`,
       description: project.desc,
       url: `/work/${slug}`,
-      images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: project.name }],
+      images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: project.name }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${project.name} | Jaspreet Singh`,
       description: project.desc,
-      images: [`${SITE_URL}/jaspreetsingh.jpeg`],
+      images: [`${SITE_URL}/jaspreetsingh.png`],
     },
   };
 }
@@ -94,9 +95,9 @@ export default async function CaseStudy({
             fontSize: "0.72rem",
             flexWrap: "wrap",
           }}>
-            <li><a href="/" className="crumb-home">Home</a></li>
+            <li><Link href="/" className="crumb-home">Home</Link></li>
             <li style={{ color: "var(--muted)" }}>/</li>
-            <li><a href="/work" className="nav-link">work</a></li>
+            <li><Link href="/work" className="nav-link">work</Link></li>
             <li style={{ color: "var(--muted)" }}>/</li>
             <li><span style={{ color: "var(--fg-dim)" }}>{project.id}</span></li>
           </ol>

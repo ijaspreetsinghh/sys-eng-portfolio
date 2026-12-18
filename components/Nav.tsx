@@ -5,15 +5,15 @@ import { SOCIAL_LINKS } from "@/lib/data";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const navLinks = [
-  { href: "/", label: "home" },
-  { href: "/work", label: "work" },
-  { href: "/services", label: "services" },
-  { href: "/about", label: "about" },
-  { href: "/contact", label: "contact" },
+  { href: "/", label: "Home" },
+  { href: "/work", label: "Work" },
+  { href: "/services", label: "Services" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
 const externalLinks = [
-  { href: SOCIAL_LINKS.github, label: "github" },
+  { href: SOCIAL_LINKS.linkedin, label: "LinkedIn" },
 ];
 
 export default function Nav() {
@@ -45,26 +45,16 @@ export default function Nav() {
         maxWidth: "var(--max-w)",
         margin: "0 auto",
         padding: "0 var(--px)",
-        height: 52,
+        height: 64,
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
       }}>
         {/* Logo */}
-        <Link href="/" style={{
-          fontFamily: "var(--font-geist-mono), monospace",
-          fontSize: "0.85rem",
-          color: "var(--fg)",
-          textDecoration: "none",
-          letterSpacing: "0.02em",
-          flexShrink: 0,
-          display: "flex",
-          alignItems: "center",
-          gap: 4,
-        }}>
-          <span style={{ color: "var(--green)" }}>JS</span>
-          <span style={{ color: "var(--border-bright)", margin: "0 2px" }}>·</span>
-          <span style={{ color: "var(--fg-dim)", fontSize: "0.78rem" }}>jaspreetsingh.dev</span>
+        <Link href="/" className="brand" aria-label="Jaspreet Singh — home">
+          <span className="brand-mark" aria-hidden="true">JS</span>
+          <span className="brand-name">Jaspreet Singh</span>
+          <span className="brand-role">AI Engineer</span>
         </Link>
 
         {/* Desktop nav */}
@@ -91,7 +81,7 @@ export default function Nav() {
             className="btn-primary"
             style={{ fontSize: "0.76rem", padding: "7px 16px", minHeight: 36 }}
           >
-            Hire Me
+            Let&apos;s talk
           </a>
         </nav>
 
@@ -193,7 +183,7 @@ export default function Nav() {
             style={{ marginTop: 16, textAlign: "center", justifyContent: "center" }}
             onClick={() => setOpen(false)}
           >
-            Hire Me
+            Let&apos;s talk
           </a>
         </nav>
       </div>

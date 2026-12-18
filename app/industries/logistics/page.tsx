@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Logistics & Transport Software — Jaspreet Singh",
     description: "Fleet management, real-time tracking, and dispatch software for logistics businesses.",
     url: "/industries/logistics",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Logistics Software" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Logistics Software" }],
   },
 };
 

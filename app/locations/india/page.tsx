@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title: "Software Developer India — Jaspreet Singh",
     description: "Full-stack developer available remotely across India — SaaS, ERP, AI, mobile apps, and business software.",
     url: "/locations/india",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Software Developer India" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Software Developer India" }],
   },
 };
 

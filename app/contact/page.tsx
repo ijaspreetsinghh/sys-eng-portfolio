@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ContactSection from "@/components/ContactSection";
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     title: "Contact — Jaspreet Singh",
     description: "Get in touch — AI Engineer roles, AI projects, technology partnerships and custom software.",
     url: "/contact",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Contact Jaspreet Singh" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Contact Jaspreet Singh" }],
   },
 };
 
@@ -51,7 +52,7 @@ export default function ContactPage() {
               listStyle: "none", padding: 0, margin: 0,
               fontFamily: "var(--font-geist-mono)", fontSize: "0.72rem",
             }}>
-              <li><a href="/" className="crumb-home">Home</a></li>
+              <li><Link href="/" className="crumb-home">Home</Link></li>
               <li style={{ color: "var(--muted)" }}>/</li>
               <li><span style={{ color: "var(--fg-dim)" }}>contact</span></li>
             </ol>

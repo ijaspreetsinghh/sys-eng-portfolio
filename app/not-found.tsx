@@ -8,7 +8,7 @@ const GLITCH_CHARS = "!<>-_\\/[]{}—=+*^?#@$%&";
 function useGlitch(text: string, active: boolean) {
   const [output, setOutput] = useState(text);
   useEffect(() => {
-    if (!active) { setOutput(text); return; }
+    if (!active) return;
     let frame = 0;
     const total = 18;
     const id = setInterval(() => {
@@ -26,7 +26,8 @@ function useGlitch(text: string, active: boolean) {
     }, 40);
     return () => clearInterval(id);
   }, [active, text]);
-  return output;
+  // When not glitching, show the plain text directly instead of syncing it into state.
+  return active ? output : text;
 }
 
 /* ── Binary rain canvas ── */

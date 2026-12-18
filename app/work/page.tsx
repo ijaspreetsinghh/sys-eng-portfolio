@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ProjectList from "@/components/ProjectList";
@@ -29,14 +30,14 @@ export const metadata: Metadata = {
     description:
       "Production systems built by Jaspreet Singh — ERP, SaaS, Flutter mobile apps, and Next.js web platforms.",
     url: "/work",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Jaspreet Singh Work" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Jaspreet Singh Work" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Work — Jaspreet Singh",
     description:
       "Production systems: ERP, SaaS, Flutter mobile apps, fleet management, AI software.",
-    images: [`${SITE_URL}/jaspreetsingh.jpeg`],
+    images: [`${SITE_URL}/jaspreetsingh.png`],
   },
 };
 
@@ -72,7 +73,7 @@ export default function WorkPage() {
               fontFamily: "var(--font-geist-mono)",
               fontSize: "0.72rem",
             }}>
-              <li><a href="/" className="crumb-home">Home</a></li>
+              <li><Link href="/" className="crumb-home">Home</Link></li>
               <li style={{ color: "var(--muted)" }}>/</li>
               <li><span style={{ color: "var(--fg-dim)" }}>work</span></li>
             </ol>

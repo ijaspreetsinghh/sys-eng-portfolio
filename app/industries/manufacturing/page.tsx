@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Manufacturing Software Development — Jaspreet Singh",
     description: "Custom ERP, production scheduling, and operations software for manufacturers.",
     url: "/industries/manufacturing",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Manufacturing Software" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Manufacturing Software" }],
   },
 };
 

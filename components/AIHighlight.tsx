@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import AskAssistantButton from "@/components/assistant/AskAssistantButton";
 
@@ -46,7 +47,8 @@ export default function AIHighlight() {
           </h2>
           <p className="section-lead">
             Most AI features fail on engineering, not on the model: unclear data, unpredictable costs, and answers
-            people can&apos;t trust. I build the full stack around the model so AI is reliable, affordable and simple to use.
+            people can&apos;t trust. I build the full stack around the model so AI is reliable, cost-optimised and
+            simple to use.
           </p>
         </div>
       </Reveal>
@@ -54,11 +56,11 @@ export default function AIHighlight() {
       <div className="grid-4" style={{ marginBottom: 20 }}>
         {pillars.map((p, i) => (
           <Reveal key={p.title} delay={i * 60}>
-            <a href={p.href} className="tech-partner-card" style={{ height: "100%" }}>
+            <Link href={p.href} className="tech-partner-card" style={{ height: "100%" }}>
               <span className="icon-badge" aria-hidden="true">{p.icon}</span>
               <h3 style={{ fontSize: "0.97rem", fontWeight: 600, color: "var(--fg)", marginBottom: 8 }}>{p.title}</h3>
               <p style={{ fontSize: "0.84rem", color: "var(--fg-dim)", lineHeight: 1.65 }}>{p.desc}</p>
-            </a>
+            </Link>
           </Reveal>
         ))}
       </div>

@@ -8,20 +8,13 @@ export default function Services() {
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 40, flexWrap: "wrap", gap: 12 }}>
           <div>
             <p className="section-label" style={{ marginBottom: 8 }}>Services</p>
-            <h2 style={{
-              fontSize: "clamp(1.4rem, 3vw, 1.8rem)",
-              fontWeight: 700,
-              color: "var(--fg)",
-              letterSpacing: "-0.02em",
-            }}>
-              What I build
-            </h2>
-            <p style={{ fontSize: "0.85rem", color: "var(--fg-dim)", marginTop: 6, maxWidth: 480, lineHeight: 1.6 }}>
-              End-to-end software development — from architecture to deployment.
+            <h2 className="section-title">What I build</h2>
+            <p className="section-lead" style={{ maxWidth: 560 }}>
+              AI and ML integration first, backed by end-to-end engineering from architecture to deployment.
             </p>
           </div>
-          <a href="/services" className="nav-link" style={{ whiteSpace: "nowrap" }}>
-            all services →
+          <a href="/services" className="btn-secondary" style={{ whiteSpace: "nowrap" }}>
+            All services →
           </a>
         </div>
       </Reveal>

@@ -8,23 +8,10 @@ export default function TechPartner() {
       <Reveal direction="up">
         <div style={{ marginBottom: 36 }}>
           <p className="section-label" style={{ marginBottom: 12 }}>Technology Partner</p>
-          <h2 style={{
-            fontSize: "clamp(1.3rem, 3vw, 2rem)",
-            fontWeight: 700,
-            color: "var(--fg)",
-            letterSpacing: "-0.03em",
-            lineHeight: 1.2,
-            marginBottom: 12,
-            maxWidth: 520,
-          }}>
-            Technology partner for businesses
+          <h2 className="section-title" style={{ maxWidth: 620 }}>
+            Your technology partner, from AI to the full stack
           </h2>
-          <p style={{
-            fontSize: "0.88rem",
-            color: "var(--fg-dim)",
-            lineHeight: 1.7,
-            maxWidth: 520,
-          }}>
+          <p className="section-lead" style={{ maxWidth: 620 }}>
             I help businesses add AI where it pays off, and turn ideas, operational problems and manual
             processes into reliable software — from initial architecture through to production deployment
             and long-term maintenance.
@@ -42,23 +29,7 @@ export default function TechPartner() {
               aria-label={`Learn more about ${svc.title}`}
             >
               {/* Icon */}
-              <span style={{
-                fontFamily: "var(--font-geist-mono)",
-                fontSize: "1rem",
-                color: "var(--green)",
-                background: "rgb(var(--accent-rgb) / 0.08)",
-                border: "1px solid rgb(var(--accent-rgb) / 0.15)",
-                width: 36,
-                height: 36,
-                borderRadius: 8,
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                marginBottom: 16,
-                flexShrink: 0,
-              }}>
-                {svc.icon}
-              </span>
+              <span className="icon-badge" aria-hidden="true">{svc.icon}</span>
 
               <h3 style={{
                 fontSize: "0.97rem",

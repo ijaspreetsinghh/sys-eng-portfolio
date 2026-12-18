@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
@@ -51,7 +52,7 @@ export default function PageShell({
               flexWrap: "wrap",
             }}>
               <li>
-                <a href="/" className="crumb-home">Home</a>
+                <Link href="/" className="crumb-home">Home</Link>
               </li>
               {crumbs.map((c, i) => (
                 <li key={c.href} style={{ display: "flex", alignItems: "center", gap: 6 }}>

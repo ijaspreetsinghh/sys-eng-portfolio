@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: "Mobile App Development — Jaspreet Singh",
     description: "Cross-platform iOS and Android apps that feel native, backed by production-grade APIs.",
     url: "/services/mobile-app-development",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Mobile App Development" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Mobile App Development" }],
   },
 };
 

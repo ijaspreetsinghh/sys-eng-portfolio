@@ -1,90 +1,114 @@
-"use client";
-import dynamic from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
-import Reveal from "@/components/Reveal";
+import AskAssistantButton from "@/components/assistant/AskAssistantButton";
 import { studio } from "@/lib/data";
-import { OPEN_ASSISTANT_EVENT } from "@/lib/assistant/shared";
 
-const ParticleCanvas = dynamic(() => import("@/components/ParticleCanvas"), { ssr: false });
+const proof = [
+  { value: "27+", label: "projects delivered" },
+  { value: "7+", label: "years in production" },
+  { value: "Global", label: "Indian & international clients" },
+];
 
-const chipStyle: React.CSSProperties = {
-  display: "inline-flex",
-  alignItems: "center",
-  gap: 8,
-  fontSize: "0.76rem",
-  color: "var(--fg-dim)",
-  background: "rgb(var(--tint-rgb) / 0.04)",
-  border: "1px solid var(--border-bright)",
-  padding: "5px 12px",
-  borderRadius: 20,
-};
+const guardrails = ["Grounded answers", "Cost-capped", "Validated links"];
 
 export default function Hero() {
   return (
-    <section className="hero-section" style={{ position: "relative" }} aria-label="Introduction">
-      <div className="hero-gradient-overlay" aria-hidden="true" />
-      <ParticleCanvas />
+    <section className="hero" aria-label="Introduction">
+      <div className="aurora aurora-hero" aria-hidden="true" />
+      <div className="hero-grid-bg" aria-hidden="true" />
 
-      <div style={{ position: "relative", zIndex: 1 }}>
-        {/* Eyebrow */}
-        <p className="fade-in hero-eyebrow">
-          <span className="assistant-badge" aria-hidden="true">AI</span>
-          AI Engineer · Full-Stack Developer
-        </p>
+      <div className="hero-inner">
+        {/* ── Copy ── */}
+        <div className="hero-copy">
+          <p className="fade-in eyebrow-pill">
+            <span className="eyebrow-dot" aria-hidden="true" />
+            AI Engineer · Full-Stack Developer
+          </p>
 
-        {/* Headline — static text so it is in the server-rendered HTML */}
-        <h1 className="fade-in-1 hero-title">
-          I build AI that works in production.
-        </h1>
+          <h1 className="fade-in-1 hero-title">
+            AI engineered for production, <span className="text-gradient">not just the demo.</span>
+          </h1>
 
-        <p className="fade-in-2 hero-lead">
-          I&apos;m <strong>Jaspreet Singh</strong>, an AI Engineer with a full-stack background. I add LLM-powered
-          assistants and AI workflows to web, mobile and SaaS products, and I take over half-built AI products
-          and make them stable, affordable to run, and easy to use.
-        </p>
+          <p className="fade-in-2 hero-lead">
+            I&apos;m <strong>Jaspreet Singh</strong>. I design LLM-powered assistants and AI workflows for web,
+            mobile and SaaS products, and I take half-built AI products to production:{" "}
+            <strong>reliable, cost-optimised and effortless to use.</strong>
+          </p>
 
-        {/* CTAs */}
-        <div className="fade-in-3 hero-ctas">
-          <button
-            type="button"
-            className="btn-primary"
-            onClick={() => window.dispatchEvent(new Event(OPEN_ASSISTANT_EVENT))}
-          >
-            ✦ Ask my AI assistant
-          </button>
-          <Link href="/services/ai-development" className="btn-secondary">AI services →</Link>
-          <Link href="/work" className="btn-secondary">View work</Link>
-          <a href="/jaspreetcv.pdf" download className="btn-secondary" aria-label="Download resume PDF">
-            ↓ Resume
-          </a>
-        </div>
+          <div className="fade-in-3 hero-ctas">
+            <AskAssistantButton className="btn-primary btn-lg">✦ Ask my AI assistant</AskAssistantButton>
+            <Link href="/services/ai-development" className="btn-secondary btn-lg">Explore AI services</Link>
+            <Link href="/work" className="btn-ghost">View work →</Link>
+          </div>
 
-        {/* Status chips */}
-        <div className="hero-chips">
-          <Reveal delay={0}>
-            <span style={{ ...chipStyle, color: "var(--fg)", background: "rgb(var(--accent-rgb) / 0.07)", borderColor: "rgb(var(--accent-rgb) / 0.25)" }}>
+          <div className="fade-in-4 hero-proof">
+            <Image
+              src="/jaspreetsingh.png"
+              alt="Jaspreet Singh"
+              width={44}
+              height={44}
+              className="hero-avatar"
+              priority
+            />
+            <dl className="hero-proof-list">
+              {proof.map((p) => (
+                <div key={p.label}>
+                  <dt>{p.value}</dt>
+                  <dd>{p.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <p className="fade-in-5 hero-meta">
+            <span className="status-pill">
               <span className="pulse-dot" aria-hidden="true" />
               Open to AI Engineer roles &amp; projects
             </span>
-          </Reveal>
-          <Reveal delay={80}>
-            <span style={chipStyle}>27+ projects delivered</span>
-          </Reveal>
-          <Reveal delay={160}>
-            <span style={chipStyle}>Indian &amp; international clients</span>
-          </Reveal>
+            <span className="hero-meta-sep" aria-hidden="true">·</span>
+            <span>
+              Founder of{" "}
+              <a href={studio.url} target="_blank" rel="noopener noreferrer" className="hero-studio-link">
+                {studio.name} ↗
+              </a>
+            </span>
+          </p>
         </div>
 
-        {/* Studio reference */}
-        <Reveal delay={240}>
-          <p className="hero-studio">
-            Founder of{" "}
-            <a href={studio.url} target="_blank" rel="noopener noreferrer" className="hero-studio-link">
-              {studio.name} ↗
-            </a>
-            {" "}— packaging technology studio
-          </p>
-        </Reveal>
+        {/* ── Live assistant preview ── */}
+        <aside className="fade-in-3 hero-visual" aria-label="Preview of the AI assistant on this website">
+          <div className="hv-card">
+            <div className="hv-head">
+              <span className="assistant-badge" aria-hidden="true">AI</span>
+              <div>
+                <p className="hv-title">Site assistant</p>
+                <p className="hv-sub"><span className="hv-live" aria-hidden="true" /> Live on this website</p>
+              </div>
+            </div>
+
+            <div className="hv-body">
+              <p className="hv-msg hv-user">We run a label plant on spreadsheets. Can Jaspreet help?</p>
+              <div className="hv-msg hv-bot">
+                <p>
+                  Yes. He built a multi-tenant ERP for a label manufacturer that replaced spreadsheet scheduling
+                  with automated, real-time production planning.
+                </p>
+                <span className="hv-link">Label Manufacturing ERP →</span>
+              </div>
+              <div className="hv-brief">
+                <p className="hv-brief-label">Draft brief ready</p>
+                <p className="hv-brief-text">“We need to replace spreadsheet-based scheduling across two sites…”</p>
+              </div>
+            </div>
+
+            <div className="hv-foot">
+              {guardrails.map((g) => (
+                <span key={g} className="hv-chip">✓ {g}</span>
+              ))}
+            </div>
+          </div>
+          <div className="hv-glow" aria-hidden="true" />
+        </aside>
       </div>
     </section>
   );

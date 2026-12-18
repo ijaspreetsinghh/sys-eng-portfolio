@@ -17,7 +17,7 @@ export function personSchema(siteUrl: string) {
       "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered for Indian and international clients: LLM integration, AI assistants, AI workflows, SaaS platforms, ERP systems and mobile apps. Open to AI Engineer roles and AI projects.",
     url: siteUrl,
     email: SOCIAL_LINKS.email,
-    image: `${siteUrl}/jaspreetsingh.jpeg`,
+    image: `${siteUrl}/jaspreetsingh.png`,
     sameAs: [
       SOCIAL_LINKS.github,
       SOCIAL_LINKS.linkedin,

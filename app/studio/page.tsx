@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import Reveal from "@/components/Reveal";
 import { studio, about, projects } from "@/lib/data";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     title: `${studio.name} — Packaging Technology`,
     description: studio.description,
     url: "/studio",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: `${studio.name}` }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: `${studio.name}` }],
   },
 };
 
@@ -181,7 +182,7 @@ export default function StudioPage() {
                 <p style={{ fontSize: "0.82rem", color: "var(--fg-dim)", lineHeight: 1.65, marginBottom: 14 }}>
                   The individual developer behind the work. For recruiters, engineering teams, and businesses who want to hire Jaspreet directly.
                 </p>
-                <a href="/" className="btn-secondary" style={{ fontSize: "0.72rem", padding: "6px 14px", minHeight: 32 }}>Personal site →</a>
+                <Link href="/" className="btn-secondary" style={{ fontSize: "0.72rem", padding: "6px 14px", minHeight: 32 }}>Personal site →</Link>
               </div>
               <div style={{ background: "rgb(var(--accent-rgb) / 0.03)", border: "1px solid rgb(var(--accent-rgb) / 0.15)", borderRadius: 8, padding: "22px" }}>
                 <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", color: "var(--green)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 10 }}>

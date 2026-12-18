@@ -20,15 +20,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     title: "AI Product Stabilisation — Jaspreet Singh",
-    description: "Take a half-built AI product to production: predictable costs, reliable answers, and a UX users trust.",
+    description: "Take a half-built AI product to production: cost-optimised, reliable, and a UX users trust.",
     url: "/services/ai-product-stabilization",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "AI Product Stabilisation" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "AI Product Stabilisation" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "AI Product Stabilisation — Jaspreet Singh",
-    description: "Take a half-built AI product to production: predictable costs, reliable answers, and a UX users trust.",
-    images: [`${SITE_URL}/jaspreetsingh.jpeg`],
+    description: "Take a half-built AI product to production: cost-optimised, reliable, and a UX users trust.",
+    images: [`${SITE_URL}/jaspreetsingh.png`],
   },
 };
 

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Reveal from "@/components/Reveal";
 
 export default function CTASection() {
@@ -37,12 +38,12 @@ export default function CTASection() {
             justifyContent: "center",
             flexWrap: "wrap",
           }}>
-            <a href="/contact" className="btn-primary">
+            <Link href="/contact" className="btn-primary">
               Start a Conversation
-            </a>
-            <a href="/work" className="btn-secondary">
+            </Link>
+            <Link href="/work" className="btn-secondary">
               View My Work
-            </a>
+            </Link>
           </div>
         </div>
       </Reveal>

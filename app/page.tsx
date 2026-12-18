@@ -31,7 +31,7 @@ export const metadata: Metadata = {
       "AI Engineer and full-stack developer building AI assistants, AI workflows, SaaS, web and mobile products for clients in India and worldwide.",
     images: [
       {
-        url: `${SITE_URL}/jaspreetsingh.jpeg`,
+        url: `${SITE_URL}/jaspreetsingh.png`,
         width: 800,
         height: 800,
         alt: "Jaspreet Singh — AI Engineer & Full-Stack Developer",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "Jaspreet Singh — AI Engineer & Full-Stack Developer",
     description:
       "AI Engineer and full-stack developer building AI assistants, AI workflows, SaaS, web and mobile products for clients in India and worldwide.",
-    images: [`${SITE_URL}/jaspreetsingh.jpeg`],
+    images: [`${SITE_URL}/jaspreetsingh.png`],
   },
 };
 

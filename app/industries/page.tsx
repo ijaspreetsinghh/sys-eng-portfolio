@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "Industries — Jaspreet Singh",
     description: "Real software development experience across manufacturing, logistics, fitness, and SaaS.",
     url: "/industries",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Industries" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Industries" }],
   },
 };
 

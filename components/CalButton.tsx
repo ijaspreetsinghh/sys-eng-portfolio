@@ -15,14 +15,14 @@ export default function CalButton() {
       theme: isDark ? "dark" : "light",
       cssVarsPerTheme: {
         light: {
-          "cal-brand": "#1d4ed8",
+          "cal-brand": "#4f46e5",
           "cal-brand-text": "#ffffff",
-          "cal-brand-emphasis": "#1e40af",
+          "cal-brand-emphasis": "#4338ca",
         },
         dark: {
-          "cal-brand": "#00ff88",
-          "cal-brand-text": "#000000",
-          "cal-brand-emphasis": "#00cc6a",
+          "cal-brand": "#6366f1",
+          "cal-brand-text": "#ffffff",
+          "cal-brand-emphasis": "#8b5cf6",
         },
       },
       hideEventTypeDetails: false,
@@ -38,25 +38,10 @@ export default function CalButton() {
       onMouseEnter={initCal}
       onFocus={initCal}
       onClick={initCal}
-      style={{
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 6,
-        fontFamily: "var(--font-geist-mono)",
-        fontSize: "0.7rem",
-        color: "var(--green)",
-        background: "rgb(var(--accent-rgb) / 0.07)",
-        border: "1px solid rgb(var(--accent-rgb) / 0.25)",
-        padding: "10px 16px",
-        minHeight: 44,
-        borderRadius: 6,
-        cursor: "pointer",
-        letterSpacing: "0.02em",
-        marginBottom: 16,
-        transition: "background 0.15s",
-      }}
+      className="btn-secondary"
+      style={{ marginBottom: 16 }}
     >
-      <span>📅</span> schedule a call →
+      Book a free discovery call →
     </button>
   );
 }

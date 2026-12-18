@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: "Business Automation Services — Jaspreet Singh",
     description: "Turn manual, repetitive work into automated, reliable software processes.",
     url: "/services/business-automation",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Business Automation Services" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Business Automation Services" }],
   },
 };
 

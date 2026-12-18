@@ -17,13 +17,13 @@ export const metadata: Metadata = {
     description:
       "AI & ML integration, AI product stabilisation, and end-to-end software: SaaS, ERP, web and mobile apps.",
     url: "/services",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Jaspreet Singh Services" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Jaspreet Singh Services" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Services — Jaspreet Singh",
     description: "AI & ML integration, AI product stabilisation, and end-to-end software: SaaS, ERP, web and mobile apps.",
-    images: [`${SITE_URL}/jaspreetsingh.jpeg`],
+    images: [`${SITE_URL}/jaspreetsingh.png`],
   },
 };
 

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Fitness & Wellness Software — Jaspreet Singh",
     description: "Gym management, coaching platforms, and fitness mobile apps.",
     url: "/industries/fitness",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "Fitness Software" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "Fitness Software" }],
   },
 };
 

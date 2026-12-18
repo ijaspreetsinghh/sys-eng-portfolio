@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: "ERP Development Services — Jaspreet Singh",
     description: "Custom ERP and operations software that maps precisely to how your business works.",
     url: "/services/erp-development",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "ERP Development Services" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "ERP Development Services" }],
   },
 };
 

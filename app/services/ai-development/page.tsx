@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: "AI & ML Integration Services — Jaspreet Singh",
     description: "Practical AI and ML integration where it has real impact, not as a feature checkbox.",
     url: "/services/ai-development",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "AI & ML Integration Services" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.png`, width: 800, height: 800, alt: "AI & ML Integration Services" }],
   },
 };
 
