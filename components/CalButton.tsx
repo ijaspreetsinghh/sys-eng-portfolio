@@ -3,7 +3,15 @@ import { getCalApi } from "@calcom/embed-react";
 import { useRef } from "react";
 import { getEffectiveTheme } from "@/lib/theme";
 
-export default function CalButton() {
+export default function CalButton({
+  className = "btn-secondary",
+  label = "Book a free discovery call →",
+  style = { marginBottom: 16 },
+}: {
+  className?: string;
+  label?: string;
+  style?: React.CSSProperties;
+}) {
   const initialized = useRef(false);
 
   async function initCal() {
@@ -15,14 +23,14 @@ export default function CalButton() {
       theme: isDark ? "dark" : "light",
       cssVarsPerTheme: {
         light: {
-          "cal-brand": "#4f46e5",
+          "cal-brand": "#0f766e",
           "cal-brand-text": "#ffffff",
-          "cal-brand-emphasis": "#4338ca",
+          "cal-brand-emphasis": "#115e59",
         },
         dark: {
-          "cal-brand": "#6366f1",
-          "cal-brand-text": "#ffffff",
-          "cal-brand-emphasis": "#8b5cf6",
+          "cal-brand": "#2dd4bf",
+          "cal-brand-text": "#04201c",
+          "cal-brand-emphasis": "#14b8a6",
         },
       },
       hideEventTypeDetails: false,
@@ -32,16 +40,17 @@ export default function CalButton() {
 
   return (
     <button
+      type="button"
       data-cal-namespace="discovery"
       data-cal-link="jsx8ra1/discovery"
       data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
       onMouseEnter={initCal}
       onFocus={initCal}
       onClick={initCal}
-      className="btn-secondary"
-      style={{ marginBottom: 16 }}
+      className={className}
+      style={style}
     >
-      Book a free discovery call →
+      {label}
     </button>
   );
 }

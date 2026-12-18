@@ -52,7 +52,7 @@ function buildKnowledge(): string {
   lines.push("## About");
   lines.push(`Name: ${about.name} (pronounced ${about.pronunciation}). Title: ${about.title}. Location: ${about.location}.`);
   lines.push(...about.bio);
-  lines.push(`Contact: email ${SOCIAL_LINKS.email}; LinkedIn ${SOCIAL_LINKS.linkedin}; GitHub ${SOCIAL_LINKS.github}. A free discovery call can be booked from the site footer. Contact form at /contact. Typical response within 24 hours.`);
+  lines.push(`Contact: the "Let's talk" button in the top navigation and the /contact page list every option — book a free 30-minute call, WhatsApp (the username is shown on the contact page), email ${SOCIAL_LINKS.email}, the contact form, and LinkedIn ${SOCIAL_LINKS.linkedin}. The CV can be downloaded at /jaspreetcv.pdf. GitHub: ${SOCIAL_LINKS.github}. Typical response within 24 hours.`);
 
   lines.push("\n## Experience");
   for (const e of about.experience) {

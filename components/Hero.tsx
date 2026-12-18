@@ -38,7 +38,7 @@ export default function Hero() {
           <div className="fade-in-3 hero-ctas">
             <AskAssistantButton className="btn-primary btn-lg">✦ Ask my AI assistant</AskAssistantButton>
             <Link href="/services/ai-development" className="btn-secondary btn-lg">Explore AI services</Link>
-            <Link href="/work" className="btn-ghost">View work →</Link>
+            <a href="/jaspreetcv.pdf" download className="btn-ghost">↓ Download CV</a>
           </div>
 
           <div className="fade-in-4 hero-proof">

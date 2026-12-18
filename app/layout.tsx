@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import SiteAssistant from "@/components/assistant/SiteAssistant";
+import ContactSheet from "@/components/contact/ContactSheet";
 import { safeJsonLd, personSchema, websiteSchema } from "@/lib/jsonld";
 
 // Body copy
@@ -119,6 +120,7 @@ export default function RootLayout({
         />
         {children}
         <SiteAssistant />
+        <ContactSheet />
       </body>
     </html>
   );

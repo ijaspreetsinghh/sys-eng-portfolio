@@ -3,6 +3,8 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { SOCIAL_LINKS, studio } from "@/lib/data";
 import Reveal from "@/components/Reveal";
+import Logo from "@/components/Logo";
+import WhatsAppReveal from "@/components/contact/WhatsAppReveal";
 
 const CalButton = dynamic(() => import("@/components/CalButton"), { ssr: false });
 
@@ -43,8 +45,7 @@ export default function Footer() {
         <Reveal direction="up">
           <div className="footer-brand">
             <Link href="/" className="brand" style={{ marginBottom: 14 }}>
-              <span className="brand-mark" aria-hidden="true">JS</span>
-              <span className="brand-name">Jaspreet Singh</span>
+              <Logo />
             </Link>
             <p style={{ fontSize: "0.86rem", color: "var(--fg-dim)", maxWidth: 280, lineHeight: 1.7, marginBottom: 16 }}>
               AI Engineer building reliable, cost-optimised AI products and the full-stack systems around them.
@@ -123,6 +124,7 @@ export default function Footer() {
                   {l.label}
                 </a>
               ))}
+              <WhatsAppReveal variant="inline" />
               <a
                 href="/jaspreetcv.pdf"
                 download

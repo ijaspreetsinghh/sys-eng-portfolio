@@ -6,3 +6,5 @@ export const BRIEF_HANDOFF_KEY = "assistant-brief";
 export const BRIEF_EVENT = "assistant-brief";
 /** Event any component can dispatch on window to open the site assistant. */
 export const OPEN_ASSISTANT_EVENT = "open-assistant";
+/** Event any component can dispatch on window to open the "Let's talk" contact panel. */
+export const OPEN_CONTACT_EVENT = "open-contact";

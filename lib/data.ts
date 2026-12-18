@@ -13,13 +13,13 @@ export const SOCIAL_LINKS = {
 // ─────────────────────────────────────────────
 export const studio = {
   name: "Qooper Labs",
-  tagline: "Packaging Technology Studio",
+  tagline: "Custom Software Studio",
   description:
-    "Qooper Labs is the technology company founded by Jaspreet Singh, building a full enterprise network for the packaging industry — connecting customers, manufacturers, and auditors on a single platform, with a suite of software tools to drive productivity and automation across every layer of the packaging supply chain.",
+    "Qooper Labs is a custom software studio founded by Jaspreet Singh. We design, build, and run web apps, mobile apps, SaaS platforms, ERP systems, and AI-powered tools for businesses that have outgrown spreadsheets and off-the-shelf software.",
   extendedDescription: [
-    "Qooper Labs was founded to solve a structural problem in the packaging industry: customers, manufacturers, and auditors all operate in silos, with procurement, compliance, and production workflows running on spreadsheets, email threads, and manual sign-offs.",
-    "The platform connects all three parties — customers discovering and ordering from verified manufacturers, manufacturers managing production and compliance, auditors running digital certification workflows — with software tools that automate the manual work at every step.",
-    "Products under Qooper Labs include LoopPack (the marketplace and customer portal), ProofCheck (automated pre-press artwork verification), and Ink Kitchen (ink and waste management for packaging manufacturers).",
+    "Most growing businesses hit the same wall: operations run on spreadsheets, email threads, and tools that were never built for how the business actually works. Off-the-shelf software forces the business to bend around it.",
+    "Qooper Labs builds software around the business instead. We start with the workflow, design the architecture to scale, ship in stages, and stay on after launch to maintain and extend what we built.",
+    "We also build and operate our own products, including LoopPack, ProofCheck, and Ink Kitchen for the packaging industry. They are the proof that we can take a system from idea to production and keep it running.",
   ],
   url: "https://qooperlabs.com",
   looppackUrl: "https://looppack.in",
@@ -42,7 +42,7 @@ export const about = {
     "That full-stack background is why my AI work holds up. Shipping AI is mostly engineering: grounding answers in the right data, structuring outputs, controlling cost, handling failures, and designing an interface people actually trust.",
     "I also take over partially built AI products — prototypes and MVPs that work in a demo but break with real users — and make them stable: predictable model costs without billing spikes, reliable responses, and a user experience that feels finished.",
     "I've built systems for manufacturing, logistics, fitness, immigration, and retail — different industries, same principle: understand the business problem first, then decide where AI genuinely helps.",
-    "I founded Qooper Labs, a packaging technology company building a full enterprise network for the industry — LoopPack (a B2B marketplace connecting customers, manufacturers, and auditors), ProofCheck (automated pre-press artwork verification), and Ink Kitchen (ink and waste management software). The goal is to replace the manual, fragmented workflows that still run most of the packaging supply chain.",
+    "I founded Qooper Labs, a custom software studio that builds web, mobile, SaaS, ERP and AI systems for businesses. Under it I also run my own products for the packaging industry: LoopPack (a B2B marketplace connecting customers, manufacturers, and auditors), ProofCheck (automated pre-press artwork verification), and Ink Kitchen (ink and waste management software).",
     "If you're a recruiter or engineering team hiring an AI Engineer: I'm open to remote AI Engineer roles globally.",
     "If you're a business that wants AI in its product or operations, or needs a half-built AI product finished properly: I can take it from concept to production.",
   ],

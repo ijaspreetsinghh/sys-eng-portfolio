@@ -1,8 +1,10 @@
 "use client";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { SOCIAL_LINKS } from "@/lib/data";
+import { SOCIAL_LINKS, studio } from "@/lib/data";
 import ThemeToggle from "@/components/ThemeToggle";
+import Logo from "@/components/Logo";
+import { OPEN_CONTACT_EVENT } from "@/lib/assistant/shared";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -13,8 +15,16 @@ const navLinks = [
 ];
 
 const externalLinks = [
+  { href: studio.url, label: studio.name },
   { href: SOCIAL_LINKS.linkedin, label: "LinkedIn" },
 ];
+
+// Opens the "Let's talk" panel; ctrl/cmd/shift-click still goes to the /contact page.
+function openContact(e: React.MouseEvent<HTMLAnchorElement>) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+  e.preventDefault();
+  window.dispatchEvent(new Event(OPEN_CONTACT_EVENT));
+}
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -52,9 +62,7 @@ export default function Nav() {
       }}>
         {/* Logo */}
         <Link href="/" className="brand" aria-label="Jaspreet Singh — home">
-          <span className="brand-mark" aria-hidden="true">JS</span>
-          <span className="brand-name">Jaspreet Singh</span>
-          <span className="brand-role">AI Engineer</span>
+          <Logo showRole />
         </Link>
 
         {/* Desktop nav */}
@@ -80,6 +88,7 @@ export default function Nav() {
             href="/contact"
             className="btn-primary"
             style={{ fontSize: "0.76rem", padding: "7px 16px", minHeight: 36 }}
+            onClick={openContact}
           >
             Let&apos;s talk
           </a>
@@ -181,9 +190,18 @@ export default function Nav() {
             href="/contact"
             className="btn-primary"
             style={{ marginTop: 16, textAlign: "center", justifyContent: "center" }}
-            onClick={() => setOpen(false)}
+            onClick={(e) => { setOpen(false); openContact(e); }}
           >
             Let&apos;s talk
+          </a>
+          <a
+            href="/jaspreetcv.pdf"
+            download
+            className="btn-secondary"
+            style={{ marginTop: 8, textAlign: "center", justifyContent: "center" }}
+            onClick={() => setOpen(false)}
+          >
+            ↓ Download CV
           </a>
         </nav>
       </div>
