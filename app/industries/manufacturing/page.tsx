@@ -83,7 +83,7 @@ function IndustryPageBody({
                     padding: "12px 16px", background: "var(--card)",
                     border: "1px solid var(--border)", borderRadius: 6,
                   }}>
-                    <span style={{ color: "#ef4444", fontSize: "0.8rem", marginTop: 1, flexShrink: 0 }}>✕</span>
+                    <span style={{ color: "var(--danger)", fontSize: "0.8rem", marginTop: 1, flexShrink: 0 }}>✕</span>
                     <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.5 }}>{p}</p>
                   </div>
                 ))}
@@ -98,8 +98,8 @@ function IndustryPageBody({
                 {whatIBuild.map((item) => (
                   <div key={item} style={{
                     display: "flex", alignItems: "flex-start", gap: 12,
-                    padding: "12px 16px", background: "rgba(0,255,136,0.03)",
-                    border: "1px solid rgba(0,255,136,0.1)", borderRadius: 6,
+                    padding: "12px 16px", background: "rgb(var(--accent-rgb) / 0.03)",
+                    border: "1px solid rgb(var(--accent-rgb) / 0.1)", borderRadius: 6,
                   }}>
                     <span style={{ color: "var(--green)", fontSize: "0.8rem", marginTop: 1, flexShrink: 0 }}>✓</span>
                     <p style={{ fontSize: "0.87rem", color: "var(--fg)", lineHeight: 1.5 }}>{item}</p>

@@ -107,8 +107,8 @@ export default function StudioPage() {
                   <span style={{
                     fontFamily: "var(--font-geist-mono)",
                     color: "var(--green)",
-                    background: "rgba(0,255,136,0.08)",
-                    border: "1px solid rgba(0,255,136,0.15)",
+                    background: "rgb(var(--accent-rgb) / 0.08)",
+                    border: "1px solid rgb(var(--accent-rgb) / 0.15)",
                     width: 36, height: 36, borderRadius: 8,
                     display: "inline-flex", alignItems: "center", justifyContent: "center",
                     flexShrink: 0,
@@ -139,8 +139,8 @@ export default function StudioPage() {
                       fontFamily: "var(--font-geist-mono)",
                       fontSize: "0.62rem",
                       color: product.status.startsWith("Live") ? "var(--green)" : "var(--muted)",
-                      background: product.status.startsWith("Live") ? "rgba(0,255,136,0.08)" : "rgba(255,255,255,0.04)",
-                      border: `1px solid ${product.status.startsWith("Live") ? "rgba(0,255,136,0.2)" : "var(--border-bright)"}`,
+                      background: product.status.startsWith("Live") ? "rgb(var(--accent-rgb) / 0.08)" : "rgb(var(--tint-rgb) / 0.04)",
+                      border: `1px solid ${product.status.startsWith("Live") ? "rgb(var(--accent-rgb) / 0.2)" : "var(--border-bright)"}`,
                       padding: "2px 8px",
                       borderRadius: 4,
                       letterSpacing: "0.04em",
@@ -183,7 +183,7 @@ export default function StudioPage() {
                 </p>
                 <a href="/" className="btn-secondary" style={{ fontSize: "0.72rem", padding: "6px 14px", minHeight: 32 }}>Personal site →</a>
               </div>
-              <div style={{ background: "rgba(0,255,136,0.03)", border: "1px solid rgba(0,255,136,0.15)", borderRadius: 8, padding: "22px" }}>
+              <div style={{ background: "rgb(var(--accent-rgb) / 0.03)", border: "1px solid rgb(var(--accent-rgb) / 0.15)", borderRadius: 8, padding: "22px" }}>
                 <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", color: "var(--green)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 10 }}>
                   Company
                 </p>

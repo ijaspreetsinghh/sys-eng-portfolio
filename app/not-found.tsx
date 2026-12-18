@@ -61,9 +61,15 @@ function BinaryRain() {
     window.addEventListener("resize", onResize);
 
     let raf: number;
+    const root = document.documentElement;
     const draw = () => {
+      // Canvas cannot resolve CSS variables, so read the active theme colours here.
+      const styles = getComputedStyle(root);
+      const accent = styles.getPropertyValue("--accent-rgb").trim() || "0 255 136";
+      const bg = styles.getPropertyValue("--bg-rgb").trim() || "10 10 10";
+
       // Fade trail — slower fade = longer trails
-      ctx.fillStyle = "rgba(0,0,0,0.03)";
+      ctx.fillStyle = `rgb(${bg} / 0.03)`;
       ctx.fillRect(0, 0, W, H);
 
       ctx.font = `${FONT_SIZE}px monospace`;
@@ -74,11 +80,11 @@ function BinaryRain() {
         const y = drops[i] * FONT_SIZE;
 
         // Head char — bright
-        ctx.fillStyle = "rgba(0,255,136,0.9)";
+        ctx.fillStyle = `rgb(${accent} / 0.9)`;
         ctx.fillText(ch, x, y);
 
         // Trail chars — dim (drawn by fade)
-        ctx.fillStyle = "rgba(0,180,80,0.35)";
+        ctx.fillStyle = `rgb(${accent} / 0.35)`;
         ctx.fillText(ch, x, y - FONT_SIZE);
 
         // Reset column randomly
@@ -188,7 +194,7 @@ export default function NotFound() {
         position: "absolute", top: "20%", left: "50%",
         transform: "translateX(-50%)",
         width: 480, height: 480,
-        background: "radial-gradient(circle, rgba(0,255,136,0.06) 0%, transparent 70%)",
+        background: "radial-gradient(circle, rgb(var(--accent-rgb) / 0.06) 0%, transparent 70%)",
         pointerEvents: "none",
         zIndex: 0,
       }} />
@@ -218,7 +224,7 @@ export default function NotFound() {
           letterSpacing: "-0.04em",
           textShadow: glitchActive
             ? "3px 0 #ff0055, -3px 0 #00eeff"
-            : "0 0 40px rgba(0,255,136,0.25)",
+            : "0 0 40px rgb(var(--accent-rgb) / 0.25)",
           transition: "text-shadow 0.1s",
           userSelect: "none",
         }}>
@@ -275,7 +281,7 @@ export default function NotFound() {
               transition: "border-color 0.2s, background 0.2s",
             }}
               onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,255,136,0.4)";
+                (e.currentTarget as HTMLElement).style.borderColor = "rgb(var(--accent-rgb) / 0.4)";
                 (e.currentTarget as HTMLElement).style.background = "var(--card-hover)";
               }}
               onMouseLeave={e => {

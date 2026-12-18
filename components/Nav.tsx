@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { SOCIAL_LINKS } from "@/lib/data";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const navLinks = [
   { href: "/", label: "home" },
@@ -33,7 +34,7 @@ export default function Nav() {
         position: "sticky",
         top: 0,
         zIndex: 50,
-        background: "rgba(10,10,10,0.92)",
+        background: "rgb(var(--bg-rgb) / 0.92)",
         backdropFilter: "blur(16px)",
         WebkitBackdropFilter: "blur(16px)",
         transition: "border-color 0.3s, box-shadow 0.3s",
@@ -84,6 +85,7 @@ export default function Nav() {
               {l.label}
             </a>
           ))}
+          <ThemeToggle />
           <a
             href="/contact"
             className="btn-primary"
@@ -93,12 +95,13 @@ export default function Nav() {
           </a>
         </nav>
 
-        {/* Hamburger */}
+        {/* Mobile controls */}
+        <div className="nav-hamburger" style={{ alignItems: "center", gap: 8 }}>
+        <ThemeToggle />
         <button
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          className="nav-hamburger"
           style={{
             background: "none",
             border: "1px solid var(--border-bright)",
@@ -111,11 +114,12 @@ export default function Nav() {
             letterSpacing: "0.04em",
             lineHeight: 1,
             transition: "color 0.15s, border-color 0.15s",
-            borderColor: open ? "rgba(0,255,136,0.3)" : undefined,
+            borderColor: open ? "rgb(var(--accent-rgb) / 0.3)" : undefined,
           }}
         >
           {open ? "✕" : "☰"}
         </button>
+        </div>
       </div>
 
       {/* Mobile dropdown */}
@@ -125,7 +129,7 @@ export default function Nav() {
           maxHeight: open ? "480px" : "0px",
           overflow: "hidden",
           transition: "max-height 0.25s ease",
-          background: "rgba(10,10,10,0.98)",
+          background: "rgb(var(--bg-rgb) / 0.98)",
         }}
       >
         <nav

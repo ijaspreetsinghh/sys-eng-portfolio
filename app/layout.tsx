@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import SiteAssistant from "@/components/assistant/SiteAssistant";
 import { safeJsonLd, personSchema, websiteSchema } from "@/lib/jsonld";
 
 const geistSans = Geist({
@@ -82,10 +85,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {/* Restores an explicit theme choice before hydration; otherwise CSS follows the OS setting. */}
+        <Script id="theme-init" strategy="beforeInteractive">
+          {THEME_INIT_SCRIPT}
+        </Script>
         {/* Person schema — sitewide */}
         <script
           type="application/ld+json"
@@ -98,6 +106,7 @@ export default function RootLayout({
         />
         <div className="scanline" aria-hidden="true" />
         {children}
+        <SiteAssistant />
       </body>
     </html>
   );

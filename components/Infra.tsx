@@ -76,7 +76,7 @@ export default function Infra() {
       {/* Terminal deploy log */}
       <Reveal direction="up" delay={80}>
         <div style={{
-          background: "#0d0d0d",
+          background: "var(--card)",
           border: "1px solid var(--border)",
           borderRadius: 8,
           padding: "14px 16px",

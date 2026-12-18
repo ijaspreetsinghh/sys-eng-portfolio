@@ -54,7 +54,7 @@ export default function FitnessPage() {
                       padding: "12px 16px", background: "var(--card)",
                       border: "1px solid var(--border)", borderRadius: 6,
                     }}>
-                      <span style={{ color: "#ef4444", flexShrink: 0, marginTop: 1 }}>✕</span>
+                      <span style={{ color: "var(--danger)", flexShrink: 0, marginTop: 1 }}>✕</span>
                       <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.5 }}>{p}</p>
                     </div>
                   ))}
@@ -76,8 +76,8 @@ export default function FitnessPage() {
                   ].map((item) => (
                     <div key={item} style={{
                       display: "flex", alignItems: "flex-start", gap: 12,
-                      padding: "12px 16px", background: "rgba(0,255,136,0.03)",
-                      border: "1px solid rgba(0,255,136,0.1)", borderRadius: 6,
+                      padding: "12px 16px", background: "rgb(var(--accent-rgb) / 0.03)",
+                      border: "1px solid rgb(var(--accent-rgb) / 0.1)", borderRadius: 6,
                     }}>
                       <span style={{ color: "var(--green)", flexShrink: 0, marginTop: 1 }}>✓</span>
                       <p style={{ fontSize: "0.87rem", color: "var(--fg)", lineHeight: 1.5 }}>{item}</p>

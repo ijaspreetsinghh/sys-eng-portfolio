@@ -51,6 +51,8 @@ function DotGrid() {
 
     let raf: number;
     let t = 0;
+    // Dot colour comes from the active theme, read each frame so a theme switch applies immediately.
+    const root = document.documentElement;
 
     const draw = () => {
       const W = canvas.offsetWidth;
@@ -59,6 +61,7 @@ function DotGrid() {
       canvas.height = H;
 
       ctx.clearRect(0, 0, W, H);
+      const accent = getComputedStyle(root).getPropertyValue("--accent-rgb").trim() || "0 255 136";
 
       const spacing = 28;
       const cols = Math.ceil(W / spacing);
@@ -76,7 +79,7 @@ function DotGrid() {
           const alpha = wave * 0.18 + 0.04;
           ctx.beginPath();
           ctx.arc(x, y, 1.2, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(0,255,136,${alpha})`;
+          ctx.fillStyle = `rgb(${accent} / ${alpha})`;
           ctx.fill();
         }
       }
@@ -125,7 +128,7 @@ export default function Footer() {
               top: g.y,
               fontFamily: "var(--font-geist-mono)",
               fontSize: g.size,
-              color: "rgba(0,255,136,0.18)",
+              color: "rgb(var(--accent-rgb) / 0.18)",
               animation: `glyph-float ${g.dur} ease-in-out ${g.delay} infinite`,
               userSelect: "none",
               letterSpacing: "0.05em",
@@ -165,7 +168,7 @@ export default function Footer() {
               fontFamily: "var(--font-geist-mono)",
               fontSize: "0.65rem",
               color: "var(--fg-dim)",
-              background: "rgba(0,0,0,0.4)",
+              background: "rgb(var(--tint-rgb) / 0.04)",
               border: "1px solid var(--border)",
               borderRadius: 6,
               padding: "10px 12px",
@@ -174,9 +177,9 @@ export default function Footer() {
               marginBottom:20,
             }}> 
               <p><span style={{ color: "var(--green)" }}>$</span> whoami</p>
-              <p style={{ color: "#00cfff" }}>full_stack_developer_founder</p>
+              <p style={{ color: "var(--accent-2)" }}>full_stack_developer_founder</p>
               <p><span style={{ color: "var(--green)" }}>$</span> status</p>
-              <p style={{ color: "#00cfff" }}>available_for_projects=true</p>
+              <p style={{ color: "var(--accent-2)" }}>available_for_projects=true</p>
               <p>
                 <span style={{ color: "var(--green)" }}>$</span>{" "}
                 <span className="cursor" aria-hidden="true" />
@@ -237,8 +240,8 @@ export default function Footer() {
                     fontFamily: "var(--font-geist-mono)",
                     fontSize: "0.6rem",
                     color: "var(--green)",
-                    background: "rgba(0,255,136,0.08)",
-                    border: "1px solid rgba(0,255,136,0.15)",
+                    background: "rgb(var(--accent-rgb) / 0.08)",
+                    border: "1px solid rgb(var(--accent-rgb) / 0.15)",
                     width: 18,
                     height: 18,
                     borderRadius: 3,
@@ -262,8 +265,8 @@ export default function Footer() {
                   fontFamily: "var(--font-geist-mono)",
                   fontSize: "0.6rem",
                   color: "var(--green)",
-                  background: "rgba(0,255,136,0.08)",
-                  border: "1px solid rgba(0,255,136,0.15)",
+                  background: "rgb(var(--accent-rgb) / 0.08)",
+                  border: "1px solid rgb(var(--accent-rgb) / 0.15)",
                   width: 18,
                   height: 18,
                   borderRadius: 3,
@@ -310,8 +313,8 @@ export default function Footer() {
             fontFamily: "var(--font-geist-mono)",
             fontSize: "0.72rem",
             color: "var(--fg)",
-            background: "rgba(0,255,136,0.07)",
-            border: "1px solid rgba(0,255,136,0.25)",
+            background: "rgb(var(--accent-rgb) / 0.07)",
+            border: "1px solid rgb(var(--accent-rgb) / 0.25)",
             padding: "5px 12px",
             borderRadius: 20,
             letterSpacing: "0.02em",

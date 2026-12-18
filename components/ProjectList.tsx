@@ -42,7 +42,7 @@ export default function ProjectList({ basePath = "/work" }: Props) {
                 ? "1px solid var(--green)"
                 : "1px solid var(--border-bright)",
               background: active === f
-                ? "rgba(0,255,136,0.08)"
+                ? "rgb(var(--accent-rgb) / 0.08)"
                 : "transparent",
               color: active === f ? "var(--green)" : "var(--fg-dim)",
               cursor: "pointer",
@@ -72,8 +72,8 @@ export default function ProjectList({ basePath = "/work" }: Props) {
                       fontFamily: "var(--font-geist-mono)",
                       fontSize: "0.65rem",
                       color: "var(--green)",
-                      background: "rgba(0,255,136,0.08)",
-                      border: "1px solid rgba(0,255,136,0.2)",
+                      background: "rgb(var(--accent-rgb) / 0.08)",
+                      border: "1px solid rgb(var(--accent-rgb) / 0.2)",
                       padding: "2px 8px",
                       borderRadius: 4,
                       letterSpacing: "0.04em",
@@ -84,9 +84,9 @@ export default function ProjectList({ basePath = "/work" }: Props) {
                       <span style={{
                         fontFamily: "var(--font-geist-mono)",
                         fontSize: "0.65rem",
-                        color: "#f59e0b",
-                        background: "rgba(245,158,11,0.08)",
-                        border: "1px solid rgba(245,158,11,0.2)",
+                        color: "var(--warn)",
+                        background: "color-mix(in srgb, var(--warn) 8%, transparent)",
+                        border: "1px solid color-mix(in srgb, var(--warn) 20%, transparent)",
                         padding: "2px 8px",
                         borderRadius: 4,
                       }}>

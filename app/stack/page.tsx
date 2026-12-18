@@ -50,8 +50,8 @@ function SectionCard({ icon, title, desc }: { icon: string; title: string; desc:
           fontFamily: "var(--font-geist-mono)",
           fontSize: "0.78rem",
           color: "var(--green)",
-          background: "rgba(0,255,136,0.08)",
-          border: "1px solid rgba(0,255,136,0.15)",
+          background: "rgb(var(--accent-rgb) / 0.08)",
+          border: "1px solid rgb(var(--accent-rgb) / 0.15)",
           width: 28,
           height: 28,
           borderRadius: 6,
@@ -181,8 +181,8 @@ export default function StackPage() {
             {/* AI vs Traditional comparison banner */}
             <Reveal direction="up" delay={80}>
             <div style={{
-              background: "rgba(0,255,136,0.04)",
-              border: "1px solid rgba(0,255,136,0.15)",
+              background: "rgb(var(--accent-rgb) / 0.04)",
+              border: "1px solid rgb(var(--accent-rgb) / 0.15)",
               borderRadius: 8,
               padding: "20px 24px",
               marginBottom: 28,
@@ -203,7 +203,7 @@ export default function StackPage() {
                 }}>Traditional approach</p>
                 {["Days of boilerplate setup", "Manual code review cycles", "Slow debugging loops", "Docs written after the fact"].map((t) => (
                   <p key={t} style={{ fontSize: "0.8rem", color: "var(--muted)", lineHeight: 1.8, display: "flex", gap: 8 }}>
-                    <span style={{ color: "#ef4444" }}>✕</span> {t}
+                    <span style={{ color: "var(--danger)" }}>✕</span> {t}
                   </p>
                 ))}
               </div>
@@ -301,7 +301,7 @@ export default function StackPage() {
           {/* Terminal log */}
           <Reveal direction="up" delay={80}>
           <div style={{
-            background: "#0d0d0d",
+            background: "var(--card)",
             border: "1px solid var(--border)",
             borderRadius: 8,
             padding: "16px 20px",

@@ -9,17 +9,17 @@ const svc = services.find((s) => s.id === "ai-development")!;
 const relatedProjects = projects.filter((p) => svc.relatedProjects.includes(p.id));
 
 export const metadata: Metadata = {
-  title: "AI Development — LLM Integration, Automation & Intelligent Software",
+  title: "AI & ML Integration — AI Assistants, LLM Workflows & Predictive Analytics",
   description:
-    "Practical AI development by Jaspreet Singh — OpenAI integration, LLM-backed workflows, document processing, AI analytics, and intelligent automation for real business problems. India and worldwide.",
-  keywords: ["AI development India", "AI integration developer", "LLM integration", "OpenAI developer India", "AI automation developer", "AI software development Punjab"],
+    "Practical AI and ML integration by Jaspreet Singh — AI assistants grounded in your business data, OpenAI and Gemini integration, document processing, predictive analytics, and LLM-backed automation. India and worldwide.",
+  keywords: ["AI development India", "AI ML integration", "AI integration developer", "AI chatbot for business", "LLM integration", "Gemini developer India", "OpenAI developer India", "AI automation developer", "AI software development Punjab"],
   alternates: { canonical: `${SITE_URL}/services/ai-development` },
   openGraph: {
     type: "website",
-    title: "AI Development Services — Jaspreet Singh",
-    description: "Practical AI integration where it has real impact — not as a feature checkbox.",
+    title: "AI & ML Integration Services — Jaspreet Singh",
+    description: "Practical AI and ML integration where it has real impact, not as a feature checkbox.",
     url: "/services/ai-development",
-    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "AI Development Services" }],
+    images: [{ url: `${SITE_URL}/jaspreetsingh.jpeg`, width: 800, height: 800, alt: "AI & ML Integration Services" }],
   },
 };
 

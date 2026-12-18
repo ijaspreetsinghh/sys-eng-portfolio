@@ -9,7 +9,6 @@ interface Particle {
 
 const PARTICLE_COUNT = 60;
 const PARTICLE_COUNT_MOBILE = 30;
-const GREEN = "0,255,136";
 const FRAME_INTERVAL = 1000 / 30; // cap at 30fps
 
 function makeParticle(w: number, h: number): Particle {
@@ -34,6 +33,16 @@ export default function ParticleCanvas() {
     const isMobile = window.innerWidth < 768;
     const count = isMobile ? PARTICLE_COUNT_MOBILE : PARTICLE_COUNT;
 
+    // Accent colour channels come from the active theme (e.g. "0 255 136").
+    const readAccent = () =>
+      getComputedStyle(document.documentElement).getPropertyValue("--accent-rgb").trim() || "0 255 136";
+    let accent = readAccent();
+    const themeObserver = new MutationObserver(() => { accent = readAccent(); if (reduced) draw(); });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    const schemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const onScheme = () => { accent = readAccent(); if (reduced) draw(); };
+    schemeQuery.addEventListener("change", onScheme);
+
     let particles: Particle[] = [];
     let rafId: number;
     let lastTime = 0;
@@ -52,7 +61,7 @@ export default function ParticleCanvas() {
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < 120) {
             ctx!.beginPath();
-            ctx!.strokeStyle = `rgba(${GREEN},${(1 - dist / 120) * 0.15})`;
+            ctx!.strokeStyle = `rgb(${accent} / ${(1 - dist / 120) * 0.15})`;
             ctx!.lineWidth = 0.5;
             ctx!.moveTo(particles[i].x, particles[i].y);
             ctx!.lineTo(particles[j].x, particles[j].y);
@@ -63,7 +72,7 @@ export default function ParticleCanvas() {
       for (const p of particles) {
         ctx!.beginPath();
         ctx!.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx!.fillStyle = `rgba(${GREEN},${p.opacity})`;
+        ctx!.fillStyle = `rgb(${accent} / ${p.opacity})`;
         ctx!.fill();
       }
     }
@@ -109,10 +118,10 @@ export default function ParticleCanvas() {
     } else if (parent) {
       const onResize = () => { resize(parent.offsetWidth, parent.offsetHeight); init(); if (reduced) draw(); };
       window.addEventListener("resize", onResize);
-      return () => { window.removeEventListener("resize", onResize); if (!reduced) cancelAnimationFrame(rafId); };
+      return () => { window.removeEventListener("resize", onResize); themeObserver.disconnect(); schemeQuery.removeEventListener("change", onScheme); if (!reduced) cancelAnimationFrame(rafId); };
     }
 
-    return () => { if (!reduced) cancelAnimationFrame(rafId); ro?.disconnect(); };
+    return () => { if (!reduced) cancelAnimationFrame(rafId); ro?.disconnect(); themeObserver.disconnect(); schemeQuery.removeEventListener("change", onScheme); };
   }, []);
 
   return (

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { GoogleReCaptchaProvider, useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { SOCIAL_LINKS } from "@/lib/data";
 import Reveal from "@/components/Reveal";
+import { BRIEF_EVENT, BRIEF_HANDOFF_KEY } from "@/lib/assistant/shared";
 
 /* ── Aurora beam ── */
 function AuroraBeam() {
@@ -30,7 +31,7 @@ function AuroraBeam() {
       <div style={{
         position: "absolute", top: -3, left: 0, height: 7,
         width: `${progress * 100}%`,
-        background: "linear-gradient(90deg, rgba(0,255,136,0.15), rgba(0,207,255,0.15), rgba(168,85,247,0.15), rgba(255,107,107,0.1))",
+        background: "linear-gradient(90deg, rgb(var(--accent-rgb) / 0.15), rgba(0,207,255,0.15), rgba(168,85,247,0.15), rgba(255,107,107,0.1))",
         filter: "blur(4px)", transition: "width 0.05s linear", borderRadius: 4,
       }} />
       {progress > 0.01 && progress < 0.99 && (
@@ -54,6 +55,23 @@ function ContactForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [statusMsg, setStatusMsg] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+
+  // Pre-fill the message with a project brief drafted by the site assistant, if one was handed off.
+  // The brief is kept until the message is sent, because this form remounts when reCAPTCHA loads.
+  useEffect(() => {
+    const applyBrief = () => {
+      try {
+        const brief = sessionStorage.getItem(BRIEF_HANDOFF_KEY);
+        if (brief && messageRef.current && !messageRef.current.value) {
+          messageRef.current.value = brief;
+        }
+      } catch { /* storage unavailable */ }
+    };
+    applyBrief();
+    window.addEventListener(BRIEF_EVENT, applyBrief);
+    return () => window.removeEventListener(BRIEF_EVENT, applyBrief);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -81,6 +99,7 @@ function ContactForm() {
       setStatus("success");
       setStatusMsg("Message sent! I'll get back to you within 24 hours.");
       formRef.current?.reset();
+      try { sessionStorage.removeItem(BRIEF_HANDOFF_KEY); } catch { /* ignore */ }
     } catch (err: unknown) {
       setStatus("error");
       setStatusMsg(err instanceof Error ? err.message : "Failed to send. Please email me directly.");
@@ -89,7 +108,7 @@ function ContactForm() {
 
   const inputStyle: React.CSSProperties = {
     width: "100%",
-    background: "rgba(255,255,255,0.03)",
+    background: "rgb(var(--tint-rgb) / 0.03)",
     border: "1px solid var(--border-bright)",
     borderRadius: 6,
     padding: "10px 12px",
@@ -115,7 +134,7 @@ function ContactForm() {
       <div>
         {/* Terminal header */}
         <div style={{
-          background: "#0d0d0d",
+          background: "var(--card)",
           border: "1px solid var(--border)",
           borderRadius: "8px 8px 0 0",
           padding: "8px 14px",
@@ -135,7 +154,7 @@ function ContactForm() {
 
         {/* Form body */}
         <div style={{
-          background: "#0d0d0d",
+          background: "var(--card)",
           border: "1px solid var(--border)",
           borderRadius: "0 0 8px 8px",
           padding: "20px",
@@ -146,22 +165,22 @@ function ContactForm() {
             <div>
               <label style={labelStyle}>Name</label>
               <input required name="name" type="text" placeholder="your name" style={inputStyle} suppressHydrationWarning
-                onFocus={(e) => (e.target.style.borderColor = "rgba(0,255,136,0.35)")}
+                onFocus={(e) => (e.target.style.borderColor = "rgb(var(--accent-rgb) / 0.35)")}
                 onBlur={(e) => (e.target.style.borderColor = "var(--border-bright)")} />
             </div>
             <div>
               <label style={labelStyle}>Email</label>
               <input required name="email" type="email" placeholder="you@company.com" style={inputStyle} suppressHydrationWarning
-                onFocus={(e) => (e.target.style.borderColor = "rgba(0,255,136,0.35)")}
+                onFocus={(e) => (e.target.style.borderColor = "rgb(var(--accent-rgb) / 0.35)")}
                 onBlur={(e) => (e.target.style.borderColor = "var(--border-bright)")} />
             </div>
           </div>
 
           <div>
             <label style={labelStyle}>Message</label>
-            <textarea required name="message" rows={5} placeholder="tell me about your project..." suppressHydrationWarning
+            <textarea ref={messageRef} required name="message" rows={5} placeholder="tell me about your project..." suppressHydrationWarning
               style={{ ...inputStyle, resize: "vertical", lineHeight: 1.65 }}
-              onFocus={(e) => (e.target.style.borderColor = "rgba(0,255,136,0.35)")}
+              onFocus={(e) => (e.target.style.borderColor = "rgb(var(--accent-rgb) / 0.35)")}
               onBlur={(e) => (e.target.style.borderColor = "var(--border-bright)")} />
           </div>
 
@@ -175,7 +194,7 @@ function ContactForm() {
             {statusMsg && (
               <span style={{
                 fontFamily: "var(--font-geist-mono)", fontSize: "0.7rem",
-                color: status === "success" ? "var(--green)" : "#ff6b6b",
+                color: status === "success" ? "var(--green)" : "var(--danger)",
               }}>
                 {statusMsg}
               </span>

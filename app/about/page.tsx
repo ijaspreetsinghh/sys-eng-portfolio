@@ -53,7 +53,7 @@ export default function AboutPage() {
       <Nav />
 
       {/* Profile hero */}
-      <div style={{ background: "#000", borderBottom: "1px solid var(--border)" }}>
+      <div style={{ background: "var(--card)", borderBottom: "1px solid var(--border)" }}>
         <div style={{
           maxWidth: "var(--max-w-prose)",
           margin: "0 auto",
@@ -71,9 +71,9 @@ export default function AboutPage() {
             flexShrink: 0,
             borderRadius: "10px 10px 0 0",
             overflow: "hidden",
-            border: "1px solid rgba(0,255,136,0.35)",
+            border: "1px solid rgb(var(--accent-rgb) / 0.35)",
             borderBottom: "none",
-            boxShadow: "0 0 24px rgba(0,255,136,0.08)",
+            boxShadow: "0 0 24px rgb(var(--accent-rgb) / 0.08)",
           }}>
             <Image
               src="/jaspreetsingh.jpeg"
@@ -101,7 +101,7 @@ export default function AboutPage() {
               <h1 style={{
                 fontSize: "clamp(1.8rem, 4vw, 2.6rem)",
                 fontWeight: 700,
-                color: "#fff",
+                color: "var(--fg)",
                 letterSpacing: "-0.03em",
                 marginBottom: 8,
                 lineHeight: 1.1,
@@ -131,7 +131,7 @@ export default function AboutPage() {
                     fontFamily: "var(--font-geist-mono)",
                     fontSize: "0.65rem",
                     color: "var(--fg-dim)",
-                    background: "rgba(255,255,255,0.05)",
+                    background: "rgb(var(--tint-rgb) / 0.05)",
                     border: "1px solid var(--border-bright)",
                     padding: "3px 10px",
                     borderRadius: 20,
@@ -157,7 +157,7 @@ export default function AboutPage() {
                 <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.7 }}>Senior full-stack developer with 7+ years across web, mobile, and backend. Available for remote full-time roles globally. Experienced with Next.js, Flutter, TypeScript, PostgreSQL, and production DevOps.</p>
                 <a href="/jaspreetcv.pdf" download className="btn-secondary" style={{ marginTop: 14, fontSize: "0.75rem" }}>↓ Download Resume</a>
               </div>
-              <div style={{ padding: "20px", background: "rgba(0,255,136,0.03)", border: "1px solid rgba(0,255,136,0.12)", borderRadius: 8 }}>
+              <div style={{ padding: "20px", background: "rgb(var(--accent-rgb) / 0.03)", border: "1px solid rgb(var(--accent-rgb) / 0.12)", borderRadius: 8 }}>
                 <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", color: "var(--green)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 8 }}>For businesses</p>
                 <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.7 }}>I take projects from idea to production — architecture, development, deployment, and maintenance. Available as a technology partner for businesses that need custom software built and maintained properly.</p>
                 <a href="/contact" className="btn-primary" style={{ marginTop: 14, fontSize: "0.75rem" }}>Start a conversation</a>
@@ -216,7 +216,7 @@ export default function AboutPage() {
                       fontFamily: "var(--font-geist-mono)",
                       fontSize: "0.68rem",
                       color: "var(--muted)",
-                      background: "rgba(255,255,255,0.04)",
+                      background: "rgb(var(--tint-rgb) / 0.04)",
                       border: "1px solid var(--border-bright)",
                       padding: "3px 10px",
                       borderRadius: 20,

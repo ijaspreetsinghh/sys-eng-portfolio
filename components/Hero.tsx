@@ -131,8 +131,8 @@ export default function Hero() {
               fontFamily: "var(--font-geist-mono)",
               fontSize: "0.72rem",
               color: "var(--fg)",
-              background: "rgba(0,255,136,0.07)",
-              border: "1px solid rgba(0,255,136,0.25)",
+              background: "rgb(var(--accent-rgb) / 0.07)",
+              border: "1px solid rgb(var(--accent-rgb) / 0.25)",
               padding: "5px 12px",
               borderRadius: 20,
               letterSpacing: "0.02em",
@@ -150,7 +150,7 @@ export default function Hero() {
               fontFamily: "var(--font-geist-mono)",
               fontSize: "0.72rem",
               color: "var(--fg-dim)",
-              background: "rgba(255,255,255,0.04)",
+              background: "rgb(var(--tint-rgb) / 0.04)",
               border: "1px solid var(--border-bright)",
               padding: "5px 12px",
               borderRadius: 20,
@@ -167,7 +167,7 @@ export default function Hero() {
               fontFamily: "var(--font-geist-mono)",
               fontSize: "0.72rem",
               color: "var(--fg-dim)",
-              background: "rgba(255,255,255,0.04)",
+              background: "rgb(var(--tint-rgb) / 0.04)",
               border: "1px solid var(--border-bright)",
               padding: "5px 12px",
               borderRadius: 20,
@@ -200,7 +200,7 @@ export default function Hero() {
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.color = "var(--green)";
-                  e.currentTarget.style.borderColor = "rgba(0,255,136,0.4)";
+                  e.currentTarget.style.borderColor = "rgb(var(--accent-rgb) / 0.4)";
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.color = "var(--fg-dim)";

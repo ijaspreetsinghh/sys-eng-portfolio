@@ -419,6 +419,50 @@ export const projects = [
     businessValue: "Delivered a professional web presence with full client CMS control, immediately generating local search enquiries.",
     role: "Sole architect and developer",
   },
+  {
+    id: "rohini-sharma-consulting",
+    index: "10",
+    name: "Lead-Generation Website for a Lean Six Sigma & ISO 9001 Consultant",
+    desc: "Lead-generation website for an industrial and quality consultant — service and sector pages, regional SEO hubs, an interactive audit-readiness calculator, and 11 downloadable PDF/Excel templates.",
+    tags: ["Next.js", "Tailwind CSS", "Programmatic SEO", "Lead Generation", "Manufacturing"],
+    type: "Web",
+    liveUrl: "https://www.rohinisharma.in/",
+    problem:
+      "A specialist Lean Six Sigma and ISO 9001 consultant needed credibility and inbound enquiries from plant managers and quality heads, who evaluate consultants on proof of expertise before they ever pick up the phone.",
+    solution:
+      "A corporate-buyer-focused site that demonstrates expertise instead of just claiming it: dedicated service and sector pages, regional hubs for local search, a free audit-readiness calculator, and downloadable templates that give visitors something useful before they get in touch.",
+    implementation:
+      "Built on Next.js with Tailwind CSS. Service and sector pages plus programmatically generated region hubs for local SEO. An interactive audit-readiness calculator that works as a lead-generation tool. A library of 11 downloadable PDF and Excel templates, and a consultation intake form that qualifies enquiries.",
+    outcome:
+      "Live in production. The consultant now has a dedicated site covering services, sectors, regions, tools and templates, with a structured intake form for consultation requests. Traffic, ranking and lead figures will be added once there is enough data to report accurately.",
+    futureScope:
+      "Case studies with measured client results, a knowledge-base section for audit and certification guides, and lead tracking from calculator completion through to consultation booking.",
+    deployment: "Next.js (SSG) on a global CDN",
+    businessValue: "Gives a specialist consultant a credible online presence aimed at manufacturing and packaging buyers, with free tools and templates that attract and qualify inbound leads.",
+    role: "Sole architect and developer",
+  },
+  {
+    id: "marks-group-label-manufacturer",
+    index: "11",
+    name: "Marks Group — B2B Label Manufacturer Website",
+    desc: "Role-based B2B website for a label manufacturer serving pharma, beverage, wines and spirits, cosmetics and FMCG brands, with sector pages, a 13-stage process walkthrough and a quote form.",
+    tags: ["Next.js", "B2B Website", "SEO", "Manufacturing", "Packaging"],
+    type: "Web",
+    liveUrl: "https://landing.marksgroup.app/",
+    problem:
+      "A label manufacturer with strong production capability had no web presence that spoke to the different people involved in a B2B purchase. Procurement, production, QA, brand and executive buyers each evaluate a supplier on different criteria, and a generic brochure site answers none of them well.",
+    solution:
+      "A site organised around the buyer. A \"What brings you here?\" role selector routes procurement, production, QA, brand and executive visitors to the content they care about. Concrete capability data replaces vague marketing claims, and a quote form promises a 24-hour response.",
+    implementation:
+      "Sections for capabilities, a 13-stage process plan, quality, technology, five industry pages, raw materials, automation, gallery, facility, leadership and insights. Headline figures from the production floor: 1.5M+ m² per month, 8 lines (7 flexo and 1 digital), 10 colours and 100% inline inspection. A hero that rotates by sector (spirits, cosmetics, beverage), a \"6C Framework\" for differentiation, and sector pages and FAQs written to rank for searches such as \"label manufacturer Baddi\".",
+    outcome:
+      "Live as a landing site for the manufacturer. Ties together the ERP and flexographic printing work: the site is written from an understanding of how the plant actually runs and how its buyers evaluate it. Enquiry and ranking figures are not yet published.",
+    futureScope:
+      "Customer logos and case examples, certificate and test-report evidence for quality claims, a sales-specific quote email address, and aligning canonical and Open Graph URLs with the production domain.",
+    deployment: "Next.js on a global CDN",
+    businessValue: "Presents manufacturing capability in terms each type of B2B buyer can evaluate, and turns the site into a quote-request channel for pharma, beverage and FMCG brands.",
+    role: "Sole architect and developer",
+  },
 ];
 
 // ─────────────────────────────────────────────
@@ -460,8 +504,8 @@ export const techPartnerServices = [
   {
     id: "ai",
     icon: "✦",
-    title: "AI Integration",
-    desc: "AI-powered automation, document processing, intelligent search, reporting, and LLM-backed workflows.",
+    title: "AI & ML Integration",
+    desc: "AI assistants grounded in your own data, document processing, predictive analytics, and LLM-backed workflows. The assistant on this site is a live example.",
     href: "/services/ai-development",
     projects: ["bookdrive", "petspos"],
   },
@@ -557,17 +601,18 @@ export const services = [
   },
   {
     id: "ai-development",
-    title: "AI Development",
-    shortDesc: "Practical AI integration — where it has real impact on your product or operations.",
+    title: "AI & ML Integration",
+    shortDesc: "Practical AI and machine learning built into your product or operations, where it has measurable impact.",
     fullDesc:
-      "AI is most valuable when it solves a specific, measurable problem: reducing manual data entry, improving accuracy, generating content at scale, or surfacing insights from existing data. I integrate AI where it genuinely helps, not as a feature checkbox.",
+      "AI is most valuable when it solves a specific, measurable problem: answering customer questions from your own information, reducing manual data entry, predicting stock or demand, or surfacing insights from data you already have. I integrate AI and ML where they genuinely help, with guardrails, not as a feature checkbox. The AI assistant on this website is a working example: it answers only from this site's content, matches a visitor's problem to relevant work, and drafts a project brief they can send.",
     capabilities: [
+      "AI assistants grounded in your own business data",
       "OpenAI and Google Gemini API integration",
-      "Intelligent document processing",
-      "AI-powered analytics and reporting",
+      "Intelligent document processing and data extraction",
+      "Predictive analytics (e.g. stock and reorder predictions)",
       "LLM-backed workflows and automation",
       "On-device AI for privacy-sensitive applications",
-      "Prompt engineering and content pipelines",
+      "Guardrails: grounded answers, structured output, rate limiting",
     ],
     stack: ["OpenAI API", "Google Gemini", "Python", "Next.js", "LangChain", "Supabase"],
     relatedProjects: ["bookdrive", "petspos", "voicify"],
