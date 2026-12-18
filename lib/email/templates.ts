@@ -96,18 +96,18 @@ export type OwnerInput = {
 export function ownerEmail(i: OwnerInput) {
   const meta = TYPE_META[i.type];
   const dash = "-";
-  // Budget and timeline only matter for project enquiries; the HTML shows them as highlight tiles.
+  // The form offers budget and timeline for every enquiry type, so always include them. The HTML shows them as highlight tiles.
   const rows: [string, string][] = [
     ["Name", i.name],
     ["Email", i.email],
     ["Company", i.company || dash],
   ];
-  const projectRows: [string, string][] = i.type === "project" ? [["Budget", i.budget || dash], ["Timeline", i.timeline || dash]] : [];
+  const projectRows: [string, string][] = [["Budget", i.budget || dash], ["Timeline", i.timeline || dash]];
 
   const subject =
     i.type === "project"
       ? `[Project] ${i.name}${i.company ? ` · ${i.company}` : ""}${i.budget ? ` · ${i.budget}` : ""}`
-      : `[${meta.label}] ${i.name}${i.company ? ` · ${i.company}` : ""}`;
+      : `[${meta.label}] ${i.name}${i.company ? ` · ${i.company}` : ""}${i.budget ? ` · ${i.budget}` : ""}`;
 
   const text =
     `${meta.badge.toUpperCase()}\n\n` +
@@ -124,7 +124,7 @@ export function ownerEmail(i: OwnerInput) {
 
   // Highlight the two fields that decide whether to prioritise a project lead.
   const highlight =
-    i.type === "project" && (i.budget || i.timeline)
+    (i.budget || i.timeline)
       ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px"><tr>` +
         [["Budget", i.budget], ["Timeline", i.timeline]]
           .map(
