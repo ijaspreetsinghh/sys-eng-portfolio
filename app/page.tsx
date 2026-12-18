@@ -10,6 +10,7 @@ import TechPartner from "@/components/TechPartner";
 import Services from "@/components/Services";
 import StudioSection from "@/components/StudioSection";
 import Mindset from "@/components/Mindset";
+import LatestInsights from "@/components/LatestInsights";
 import ProcessSection from "@/components/ProcessSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     absolute: "Jaspreet Singh — AI Engineer & Full-Stack Developer | LLM Integration · AI Workflows · SaaS",
   },
   description:
-    "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered: LLM integration, AI assistants and AI workflows, SaaS, web and mobile apps for Indian and international clients. Open to AI Engineer roles and AI projects.",
+    "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered: LLM integration, AI assistants and AI workflows, SaaS, web and mobile apps for clients in the UK, USA, India and Canada. Open to AI Engineer roles and AI projects worldwide.",
   alternates: { canonical: SITE_URL },
   openGraph: {
     type: "website",
@@ -117,6 +118,11 @@ export default function Home() {
 
       {/* 9 — Process */}
       <ProcessSection />
+
+      <hr className="term" />
+
+      {/* 9b — Latest insights */}
+      <LatestInsights />
 
       <hr className="term" />
 

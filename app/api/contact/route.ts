@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { ENQUIRY_TYPES, BUDGETS, TIMELINES } from "@/lib/contactFields";
+import { ownerEmail, visitorEmail } from "@/lib/email/templates";
 
 let _resend: Resend | null = null;
 function getResend() {
@@ -9,7 +10,6 @@ function getResend() {
 }
 const RECAPTCHA_SECRET = process.env.RECAPTCHA_SECRET_KEY ?? "";
 const OWNER = "hi@jaspreetsingh.dev";
-const CAL_URL = "https://cal.com/jsx8ra1/discovery";
 
 const TYPE_VALUES = ENQUIRY_TYPES.map((t) => t.value);
 
@@ -22,11 +22,6 @@ async function verifyCaptcha(token: string): Promise<boolean> {
   const data = await res.json();
   // v3 returns a score 0.0–1.0; >= 0.5 is considered human
   return data.success === true && (data.score ?? 0) >= 0.5;
-}
-
-/** Escape user input before it goes into the HTML email. */
-function esc(s: string): string {
-  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 }
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -64,26 +59,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "reCAPTCHA verification failed. Please try again." }, { status: 400 });
   }
 
-  const typeLabel = type === "role" ? "Job / role" : type === "project" ? "Project" : "Other";
-  const details: [string, string][] = [
-    ["Name", name],
-    ["Email", email],
-    ["Company", company || "—"],
-    ["Enquiry", typeLabel],
-    ["Budget", budget || "—"],
-    ["Timeline", timeline || "—"],
-  ];
-
+  const mail = ownerEmail({ type, name, email, company, budget, timeline, message });
   try {
     await getResend().emails.send({
       from: `Portfolio Contact <${OWNER}>`,
       to: OWNER,
       replyTo: email,
-      subject: `[${typeLabel}] ${name}${company ? ` · ${company}` : ""}`,
-      text: `${details.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${message}`,
-      html:
-        `<table cellpadding="4">${details.map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${esc(v)}</td></tr>`).join("")}</table>` +
-        `<hr/><p>${esc(message).replace(/\n/g, "<br/>")}</p>`,
+      subject: mail.subject,
+      text: mail.text,
+      html: mail.html,
     });
   } catch (err) {
     console.error("Resend error:", err);
@@ -93,19 +77,14 @@ export async function POST(req: NextRequest) {
   // Auto-reply. Fixed content only (nothing the visitor typed except their first name),
   // so the form can't be used to send arbitrary content to third parties.
   try {
-    const first = esc(name.split(" ")[0].slice(0, 40));
+    const reply = visitorEmail(type, name);
     await getResend().emails.send({
       from: `Jaspreet Singh <${OWNER}>`,
       to: email,
       replyTo: OWNER,
-      subject: "Thanks — I've got your message",
-      text:
-        `Hi ${name.split(" ")[0]},\n\nThanks for getting in touch. I read every message myself and usually reply within 24 hours.\n\n` +
-        `If it's easier to talk, you can book a free 30-minute call here: ${CAL_URL}\n\n— Jaspreet Singh\nAI Engineer · jaspreetsingh.dev`,
-      html:
-        `<p>Hi ${first},</p><p>Thanks for getting in touch. I read every message myself and usually reply within 24 hours.</p>` +
-        `<p>If it's easier to talk, you can <a href="${CAL_URL}">book a free 30-minute call</a>.</p>` +
-        `<p>— Jaspreet Singh<br/>AI Engineer · <a href="https://jaspreetsingh.dev">jaspreetsingh.dev</a></p>`,
+      subject: reply.subject,
+      text: reply.text,
+      html: reply.html,
     });
   } catch (err) {
     // The enquiry was delivered; a failed auto-reply should not show an error to the visitor.

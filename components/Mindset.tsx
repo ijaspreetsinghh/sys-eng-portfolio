@@ -1,88 +1,60 @@
 import Image from "next/image";
+import Link from "next/link";
 import { about } from "@/lib/data";
 import Reveal from "@/components/Reveal";
 
 export default function Mindset() {
   const { mindset } = about;
-
-  // Split heading so we can accent the last word
-  const headingParts = mindset.heading.replace(mindset.accent, "|||").split("|||");
+  // Split heading so the accent word can be highlighted
+  const [lead] = mindset.heading.split(mindset.accent);
 
   return (
-    <section className="page-wrap">
+    <section className="page-wrap" aria-labelledby="philosophy-heading">
       <div className="mindset-card">
         {/* Image panel */}
         <Reveal direction="left">
-        <div className="mindset-image-wrap">
-          <Image
-            src="/potential.jpg"
-            alt="Jaspreet Singh — potential"
-            fill
-            sizes="(max-width: 768px) 100vw, 420px"
-            style={{ objectFit: "cover", objectPosition: "center" }}
-            priority
-            loading="eager"
-          />
-          {/* Overlay badge */}
-          <div className="mindset-badge">
-            <span style={{
-              fontFamily: "var(--font-geist-mono)",
-              fontSize: "1.6rem",
-              fontWeight: 700,
-              color: "var(--fg)",
-              lineHeight: 1,
-            }}>7+</span>
-            <span style={{
-              fontFamily: "var(--font-geist-mono)",
-              fontSize: "0.6rem",
-              color: "var(--fg-dim)",
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              marginTop: 2,
-            }}>
-              years experience
-            </span>
+          <div className="mindset-image-wrap">
+            <Image
+              src="/potential.jpg"
+              alt="Waves breaking over a pool edge at night — calm structure holding against force"
+              fill
+              sizes="(max-width: 768px) 100vw, 420px"
+              style={{ objectFit: "cover", objectPosition: "center" }}
+            />
+            <div className="mindset-badge">
+              <span className="mindset-badge-value">27+</span>
+              <span className="mindset-badge-label">projects shipped</span>
+            </div>
           </div>
-        </div>
         </Reveal>
 
         {/* Content panel */}
         <Reveal direction="right" delay={100}>
-        <div className="mindset-content">
-          <p className="section-label" style={{ marginBottom: 12 }}>Philosophy</p>
-
-          <h2 style={{
-            fontSize: "clamp(1.3rem, 3vw, 2rem)",
-            fontWeight: 700,
-            color: "var(--fg)",
-            letterSpacing: "-0.03em",
-            lineHeight: 1.15,
-            marginBottom: 16,
-          }}>
-            {headingParts[0]}
-            <span style={{ color: "var(--green)" }}>{mindset.accent}</span>
-          </h2>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            {mindset.paragraphs.map((p, i) => (
-              <p key={i} style={{
-                fontSize: "0.86rem",
-                color: "var(--fg-dim)",
-                lineHeight: 1.7,
-              }}>
-                {p}
-              </p>
+          <div className="mindset-content">
+            <p className="section-label" style={{ marginBottom: 12 }}>Philosophy</p>
+            <h2 id="philosophy-heading" className="section-title" style={{ marginBottom: 12 }}>
+              {lead}<span className="text-gradient">{mindset.accent}</span>
+            </h2>
+            {mindset.paragraphs.map((p) => (
+              <p key={p} className="section-lead" style={{ marginBottom: 18 }}>{p}</p>
             ))}
-          </div>
 
-          <a
-            href="/about"
-            className="btn-secondary"
-            style={{ marginTop: 20, alignSelf: "flex-start" }}
-          >
-            More about me →
-          </a>
-        </div>
+            <ol className="principles">
+              {mindset.principles.map((pr, i) => (
+                <li key={pr.title}>
+                  <span className="principle-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <p className="principle-title">{pr.title}</p>
+                    <p className="principle-desc">{pr.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <Link href="/about" className="btn-secondary" style={{ marginTop: 22, alignSelf: "flex-start" }}>
+              More about me →
+            </Link>
+          </div>
         </Reveal>
       </div>
     </section>

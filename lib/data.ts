@@ -9,6 +9,12 @@ export const SOCIAL_LINKS = {
 };
 
 // ─────────────────────────────────────────────
+// REACH — countries with delivered client work (open to clients anywhere)
+// ─────────────────────────────────────────────
+export const COUNTRIES_SERVED = ["United Kingdom", "United States", "India", "Canada"] as const;
+export const COUNTRIES_SHORT = "UK · USA · India · Canada";
+
+// ─────────────────────────────────────────────
 // STUDIO / COMPANY
 // ─────────────────────────────────────────────
 export const studio = {
@@ -38,7 +44,7 @@ export const about = {
   location: "Hoshiarpur, Punjab, India",
   bio: [
     "I'm Jaspreet Singh — an AI Engineer with a full-stack foundation. I build AI features that work in production: assistants grounded in real business data, LLM-backed workflows, and AI inside web, mobile and SaaS products.",
-    "Over 7+ years I've delivered 27+ projects for Indian and international clients — multi-tenant SaaS platforms, ERP systems, real-time fleet management, fitness platforms, AI-powered applications and business automation, across web, mobile and backend.",
+    "Over 7+ years I've delivered 27+ projects for clients in the UK, USA, India and Canada — multi-tenant SaaS platforms, ERP systems, real-time fleet management, fitness platforms, AI-powered applications and business automation, across web, mobile and backend.",
     "That full-stack background is why my AI work holds up. Shipping AI is mostly engineering: grounding answers in the right data, structuring outputs, controlling cost, handling failures, and designing an interface people actually trust.",
     "I also take over partially built AI products — prototypes and MVPs that work in a demo but break with real users — and make them stable: predictable model costs without billing spikes, reliable responses, and a user experience that feels finished.",
     "I've built systems for manufacturing, logistics, fitness, immigration, and retail — different industries, same principle: understand the business problem first, then decide where AI genuinely helps.",
@@ -47,12 +53,32 @@ export const about = {
     "If you're a business that wants AI in its product or operations, or needs a half-built AI product finished properly: I can take it from concept to production.",
   ],
   mindset: {
-    heading: "The attitude behind the ",
-    accent: "Code.",
+    heading: "Software people can ",
+    accent: "trust.",
     paragraphs: [
-      "My first passion was understanding how complex systems work together — that grew into a passion for finding the shortest path from a business goal to the right technical solution.",
-      "Great software is invisible. It should be so easy to use that the person using it forgets there's a machine behind it. That's the standard I hold my architecture to.",
-      "Outside of that, you'll find me architecting systems, contributing to open source, or mentoring the next generation of engineers.",
+      "Great software is invisible: people get their work done and forget there's a machine behind it. Getting there takes discipline more than cleverness. These are the rules I build by, whether the project uses AI or not.",
+    ],
+    principles: [
+      {
+        title: "Production is the only demo that counts",
+        desc: "If it only works in a demo, it isn't done. Everything I ship has monitoring, limits and a fallback from day one.",
+      },
+      {
+        title: "AI is a means, not the product",
+        desc: "I start with the business problem and use AI only where it clearly beats a simpler solution.",
+      },
+      {
+        title: "Every request has a cost",
+        desc: "Tokens, latency and support time are budgets. I design them in, so growth never arrives as a surprise bill.",
+      },
+      {
+        title: "Trust is a feature",
+        desc: "Grounded answers, honest limits and clear errors are what make people rely on software.",
+      },
+      {
+        title: "Own the outcome",
+        desc: "One accountable engineer from architecture to launch and beyond. No hand-offs, no excuses.",
+      },
     ],
   },
   experience: [
@@ -160,7 +186,7 @@ export const credibilityStats = [
   { value: "27+", label: "Projects delivered" },
   { value: "7+", label: "Years building production software" },
   { value: "AI-first", label: "Across web, mobile & SaaS" },
-  { value: "Global", label: "Indian & international clients" },
+  { value: "4 countries", label: "UK · USA · India · Canada — open to all" },
 ];
 
 // ─────────────────────────────────────────────
@@ -212,6 +238,25 @@ export const projects = [
     cicd: "GitHub Actions — lint → type-check → build → deploy",
     businessValue: "Eliminates costly packaging reprints by automating artwork verification before production begins.",
     role: "Founder & sole architect and developer",
+  },
+  {
+    id: "gateflow",
+    index: "00c",
+    name: "GateFlow — Corporate Gate Management",
+    desc: "Gate management and security operations platform for multi-gate industrial sites: online visitor entry, live tracking of people, vehicles and material, and emergency evacuation muster, all from one console.",
+    tags: ["Gate Management", "Live Tracking", "Multi-site SaaS", "Role-based access"],
+    type: "SaaS",
+    liveUrl: "https://gateflow.looppack.in/",
+    problem:
+      "At a corporate or factory gate, entry is usually handled by paper registers, phone calls and guesswork. Security cannot say who is on site right now, hosts approve visitors informally, vehicles and material move in and out without a clear record, and during an emergency nobody has a reliable list of who still needs to be accounted for.",
+    solution:
+      "GateFlow moves everything that happens at the gate online. Visitors and employees are logged and approved digitally, people, vehicles and material are tracked live across every gate, and an emergency muster view shows who is inside so evacuation can be accounted for quickly.",
+    implementation:
+      "A live operations dashboard for each plant with daily visitor, approval, asset-movement and incident summaries, and a live-occupancy view per gate station. Modules cover visitors, employees, vehicles, drivers and contractors, inward and outward material, returnable goods, gate passes, courier and parcels, host and department approvals, a security watchlist, lost and found, and a gate console for the guard on duty. Built multi-site, with separate plants and gates, and role-based access for company admins, plant admins and gate officers.",
+    futureScope:
+      "More automation at the gate, such as pre-registered visitor passes and deeper reporting across plants and shifts.",
+    businessValue: "Replaces paper registers and phone-based gate control with one online system for entry, live tracking and emergency evacuation across a site's gates.",
+    role: "Sole architect and developer",
   },
   {
     id: "bookdrive",
@@ -605,7 +650,7 @@ export const services = [
       "Legacy system modernisation",
     ],
     stack: ["Next.js", "Node.js", "Python", "PostgreSQL", "Supabase", "Docker"],
-    relatedProjects: ["multi-tenant-erp", "traineasy"],
+    relatedProjects: ["multi-tenant-erp", "traineasy", "gateflow"],
     relatedIndustries: ["manufacturing", "logistics"],
     href: "/services/software-development",
   },
@@ -624,7 +669,7 @@ export const services = [
       "Scalable cloud deployment",
     ],
     stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Stripe", "Vercel"],
-    relatedProjects: ["bookdrive", "multi-tenant-erp", "traineasy"],
+    relatedProjects: ["bookdrive", "multi-tenant-erp", "traineasy", "gateflow"],
     relatedIndustries: ["saas", "fitness"],
     href: "/services/saas-development",
   },
@@ -681,7 +726,7 @@ export const services = [
       "CI/CD and deployment automation",
     ],
     stack: ["Python", "Node.js", "GitHub Actions", "Supabase", "Next.js", "Webhooks"],
-    relatedProjects: ["multi-tenant-erp", "traineasy"],
+    relatedProjects: ["multi-tenant-erp", "traineasy", "gateflow"],
     relatedIndustries: ["manufacturing", "logistics"],
     href: "/services/business-automation",
   },
@@ -696,7 +741,7 @@ export const industries = [
     title: "Manufacturing",
     shortDesc: "ERP, production scheduling, inventory management, and operational software for manufacturers.",
     icon: "⬡",
-    relatedProjects: ["multi-tenant-erp"],
+    relatedProjects: ["multi-tenant-erp", "gateflow"],
     relatedServices: ["erp-development", "business-automation", "software-development"],
     href: "/industries/manufacturing",
   },
@@ -705,7 +750,7 @@ export const industries = [
     title: "Logistics & Transport",
     shortDesc: "Fleet management, real-time tracking, dispatch systems, and route optimisation.",
     icon: "△",
-    relatedProjects: ["urban-route-nemt"],
+    relatedProjects: ["urban-route-nemt", "gateflow"],
     relatedServices: ["mobile-app-development", "software-development"],
     href: "/industries/logistics",
   },

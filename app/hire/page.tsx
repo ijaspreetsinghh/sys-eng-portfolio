@@ -27,7 +27,7 @@ const FACTS = [
   { label: "Looking for", value: "AI Engineer roles · remote · full-time or contract" },
   { label: "Experience", value: "7+ years · 27+ projects delivered" },
   { label: "Location", value: `${about.location} · IST (UTC+5:30)` },
-  { label: "Clients", value: "Indian and international" },
+  { label: "Clients served", value: "UK, USA, India and Canada · open to all" },
 ];
 
 const AI_WORK_IDS = ["bookdrive", "petspos", "proofcheck", "voicify"];

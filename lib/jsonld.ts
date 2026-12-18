@@ -1,4 +1,4 @@
-import { projects as allProjects, about, SOCIAL_LINKS, studio, services, locations } from "@/lib/data";
+import { projects as allProjects, about, SOCIAL_LINKS, studio, services, locations, COUNTRIES_SERVED } from "@/lib/data";
 
 type Project = (typeof allProjects)[number];
 
@@ -14,7 +14,7 @@ export function personSchema(siteUrl: string) {
     name: about.name,
     jobTitle: "AI Engineer & Full-Stack Developer",
     description:
-      "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered for Indian and international clients: LLM integration, AI assistants, AI workflows, SaaS platforms, ERP systems and mobile apps. Open to AI Engineer roles and AI projects.",
+      "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered for clients in the United Kingdom, United States, India and Canada: LLM integration, AI assistants, AI workflows, SaaS platforms, ERP systems and mobile apps. Open to AI Engineer roles and AI projects.",
     url: siteUrl,
     email: SOCIAL_LINKS.email,
     image: `${siteUrl}/jaspreetsingh.webp`,
@@ -134,14 +134,14 @@ export function professionalServiceSchema(siteUrl: string) {
     name: "Jaspreet Singh — AI & Software Development Services",
     url: siteUrl,
     description:
-      "AI and ML integration, AI product stabilisation, and custom software development including web, SaaS, ERP, mobile apps and business automation. Serving businesses in India and worldwide.",
+      "AI and ML integration, AI product stabilisation, and custom software development including web, SaaS, ERP, mobile apps and business automation. Serving businesses in the UK, USA, India and Canada, and open to clients worldwide.",
     provider: {
       "@type": "Person",
       name: about.name,
       url: siteUrl,
     },
     areaServed: [
-      { "@type": "Country", name: "India" },
+      ...COUNTRIES_SERVED.map((name) => ({ "@type": "Country", name })),
       { "@type": "AdministrativeArea", name: "Punjab" },
       { "@type": "City", name: "Hoshiarpur" },
       { "@type": "AdministrativeArea", name: "Worldwide (Remote)" },
@@ -200,7 +200,7 @@ export function servicePageSchema(siteUrl: string, service: (typeof services)[nu
       url: siteUrl,
     },
     areaServed: [
-      { "@type": "Country", name: "India" },
+      ...COUNTRIES_SERVED.map((name) => ({ "@type": "Country", name })),
       { "@type": "AdministrativeArea", name: "Worldwide (Remote)" },
     ],
     serviceType: service.title,

@@ -12,7 +12,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev"
 export const metadata: Metadata = {
   title: "About — Jaspreet Singh, AI Engineer & Full-Stack Developer",
   description:
-    "Jaspreet Singh — AI Engineer and full-stack developer with 7+ years and 27+ projects delivered: LLM integration, AI workflows, SaaS, web and mobile apps for Indian and international clients. Open to AI Engineer roles.",
+    "Jaspreet Singh — AI Engineer and full-stack developer with 7+ years and 27+ projects delivered: LLM integration, AI workflows, SaaS, web and mobile apps for clients in the UK, USA, India and Canada. Open to AI Engineer roles.",
   keywords: [
     "Jaspreet Singh developer", "AI Engineer India", "AI engineer portfolio", "full-stack developer Punjab India",
     "software developer founder India", "hire full-stack developer",

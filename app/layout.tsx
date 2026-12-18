@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     template: "%s | Jaspreet Singh",
   },
   description:
-    "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered: LLM integration, AI assistants and AI workflows, SaaS, web and mobile apps for Indian and international clients. Open to AI Engineer roles and AI projects.",
+    "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered: LLM integration, AI assistants and AI workflows, SaaS, web and mobile apps for clients in the UK, USA, India and Canada. Open to AI Engineer roles and AI projects worldwide.",
   keywords: [
     // Identity
     "Jaspreet Singh", "Jaspreet Singh developer", "Jaspreet Singh full-stack",

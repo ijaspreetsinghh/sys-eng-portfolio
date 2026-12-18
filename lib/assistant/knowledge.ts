@@ -9,6 +9,7 @@ import {
   processSteps,
   studio,
   SOCIAL_LINKS,
+  COUNTRIES_SERVED,
 } from "@/lib/data";
 import { articles } from "@/lib/insights";
 import { serviceFaqs, serviceOffers } from "@/lib/serviceExtras";
@@ -57,6 +58,7 @@ function buildKnowledge(): string {
   lines.push("## About");
   lines.push(`Name: ${about.name} (pronounced ${about.pronunciation}). Title: ${about.title}. Location: ${about.location}.`);
   lines.push(...about.bio);
+  lines.push(`Countries with delivered client work: ${COUNTRIES_SERVED.join(", ")}. Open to clients and remote roles in any country.`);
   lines.push(`Contact: the "Let's talk" button in the top navigation and the /contact page list every option — book a free 30-minute call, WhatsApp (the username is shown on the contact page), email ${SOCIAL_LINKS.email}, the contact form, and LinkedIn ${SOCIAL_LINKS.linkedin}. The CV can be downloaded at /jaspreetcv.pdf. GitHub: ${SOCIAL_LINKS.github}. Typical response within 24 hours.`);
 
   lines.push("\n## Experience");
@@ -66,6 +68,9 @@ function buildKnowledge(): string {
   lines.push("\n## Education");
   for (const ed of about.education) lines.push(`- ${ed.degree}, ${ed.institution} (${ed.period})`);
   lines.push(`Certifications: ${about.certifications.join("; ")}`);
+
+  lines.push("\n## Philosophy (engineering principles)");
+  for (const pr of about.mindset.principles) lines.push(`- ${pr.title}: ${pr.desc}`);
 
   lines.push(`\n## Studio\n${studio.name} — ${studio.tagline}. ${studio.description} Page: /studio`);
 

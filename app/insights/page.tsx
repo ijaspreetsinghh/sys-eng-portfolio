@@ -11,7 +11,10 @@ export const metadata: Metadata = {
   title: "Insights — Practical AI Engineering for Production",
   description:
     "Practical articles by Jaspreet Singh on taking AI to production: controlling LLM costs, AI MVP checklists, RAG vs fine-tuning, and grounded AI assistants.",
-  alternates: { canonical: `${SITE_URL}/insights` },
+  alternates: {
+    canonical: `${SITE_URL}/insights`,
+    types: { "application/rss+xml": `${SITE_URL}/insights/feed.xml` },
+  },
   openGraph: {
     images: ["/opengraph-image"],
     type: "website",

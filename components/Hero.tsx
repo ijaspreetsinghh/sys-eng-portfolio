@@ -6,7 +6,7 @@ import { studio } from "@/lib/data";
 const proof = [
   { value: "27+", label: "projects delivered" },
   { value: "7+", label: "years in production" },
-  { value: "Global", label: "Indian & international clients" },
+  { value: "4 countries", label: "UK · USA · India · Canada" },
 ];
 
 const guardrails = ["Grounded answers", "Cost-capped", "Validated links"];

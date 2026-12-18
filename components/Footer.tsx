@@ -179,7 +179,7 @@ export default function Footer() {
             </a>
           </span>
           <span style={{ fontSize: "0.74rem", color: "var(--muted)" }}>
-            AI Engineer · India, working worldwide
+            AI Engineer · clients in the UK, USA, India &amp; Canada
           </span>
         </div>
       </div>

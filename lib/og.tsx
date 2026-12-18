@@ -47,7 +47,7 @@ export function renderOg({ eyebrow, title, subtitle }: { eyebrow: string; title:
 
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#71807a" }}>
           <span>jaspreetsingh.dev</span>
-          <span>27+ projects · Indian &amp; international clients</span>
+          <span>27+ projects · UK · USA · India · Canada</span>
         </div>
       </div>
     ),

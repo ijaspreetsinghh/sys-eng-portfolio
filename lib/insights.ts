@@ -57,7 +57,7 @@ export const articles: Article[] = [
       { type: "h2", text: "A quick self-check" },
       {
         type: "p",
-        text: "If you can't answer \"what did each feature cost yesterday, and who used it most?\" within a minute, start there. Once spend is visible, the biggest one or two drivers are usually obvious and fixable in days, not months.",
+        text: "If you can't answer \"what did each feature cost yesterday, and who used it most?\" within a minute, start there. Once spend is visible, the biggest one or two drivers are usually obvious and fixable in days, not months. If you want a second pair of eyes, the [AI Product Health Check](/services/ai-product-stabilization) covers exactly this.",
       },
     ],
   },
@@ -115,7 +115,7 @@ export const articles: Article[] = [
       { type: "h2", text: "Where to start" },
       {
         type: "p",
-        text: "If several of these are missing, don't fix them all at once. Start with visibility (logging cost and failures), then caps and timeouts, then grounding and structured output. Those three steps remove most production surprises.",
+        text: "If several of these are missing, don't fix them all at once. Start with visibility (logging cost and failures), then caps and timeouts, then grounding and structured output. Those three steps remove most production surprises. For the cost side in detail, see [why AI bills spike and how to cap them](/insights/why-your-ai-bill-spikes).",
       },
     ],
   },
@@ -162,7 +162,7 @@ export const articles: Article[] = [
       },
       {
         type: "p",
-        text: "For small knowledge bases, even retrieval can be overkill: if all the relevant content fits comfortably in the model's context, sending it directly is simpler. The assistant on this website works that way.",
+        text: "For small knowledge bases, even retrieval can be overkill: if all the relevant content fits comfortably in the model's context, sending it directly is simpler. [The assistant on this website](/insights/how-this-websites-ai-assistant-works) works that way.",
       },
     ],
   },
@@ -210,7 +210,49 @@ export const articles: Article[] = [
       { type: "h2", text: "Why this matters for your product" },
       {
         type: "p",
-        text: "The same pattern works for customer support, internal knowledge, sales qualification or onboarding: ground the model in your data, constrain its output, validate it on the server, and cap usage. That's what turns a chatbot demo into a feature you can leave running.",
+        text: "The same pattern works for customer support, internal knowledge, sales qualification or onboarding: ground the model in your data, constrain its output, validate it on the server, and cap usage. That's what turns a chatbot demo into a feature you can leave running. It's the core of my [AI & ML Integration](/services/ai-development) work.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-hire-an-ai-engineer",
+    title: "How to hire an AI Engineer: 8 questions that reveal real experience",
+    description:
+      "What to ask when hiring an AI Engineer or AI consultant, and the answers that separate production experience from demo experience.",
+    date: "2026-12-19",
+    readMins: 5,
+    tags: ["Hiring", "AI Engineer", "AI consultant"],
+    service: { href: "/hire", label: "Recruiter summary" },
+    lead:
+      "Almost anyone can build an impressive AI demo in an afternoon. The hard part, and the part you are paying for, is everything after the demo. These questions help you tell the difference in an interview or a sales call.",
+    body: [
+      { type: "h2", text: "The questions" },
+      {
+        type: "ul",
+        items: [
+          "**\"Tell me about an AI feature you shipped that real users depend on. What broke after launch?\"** Production experience comes with stories about failures and fixes.",
+          "**\"How did you control model costs?\"** Listen for token logging, caps, caching and model routing, not \"we used a cheaper model\".",
+          "**\"How do you know the answers are good?\"** Look for test sets, evaluation on real questions, and monitoring, not \"it looked right\".",
+          "**\"What happens when the model is slow or returns garbage?\"** Expect timeouts, validation, fallbacks and clear error messages.",
+          "**\"How do you stop the AI from making things up?\"** Grounding in source data, structured output and permission to say \"I don't know\".",
+          "**\"Where does the API key live, and what data do you send to the model?\"** The key belongs on the server; only necessary data should leave it.",
+          "**\"When would you not use AI for this?\"** Good engineers suggest simpler solutions when they're better.",
+          "**\"Can you build the rest of the product too?\"** Most AI work is the application around the model: APIs, data, UI and deployment.",
+        ],
+      },
+      { type: "h2", text: "Red flags" },
+      {
+        type: "ul",
+        items: [
+          "Only demos and notebooks, no live product with users.",
+          "No answer about costs, or \"the client handles that\".",
+          "Promising accuracy without describing how it's measured.",
+        ],
+      },
+      { type: "h2", text: "Green flags" },
+      {
+        type: "p",
+        text: "Specific numbers from past work, a clear explanation of trade-offs, and honest limits. The best answers sound less like magic and more like engineering.",
       },
     ],
   },
