@@ -292,7 +292,7 @@ export const projects = [
   {
     id: "multi-tenant-erp",
     index: "02",
-    name: "Flexograpphy — Label Manufacturing ERP",
+    name: "Flexography — Label Manufacturing ERP",
     desc: "Multi-tenant ERP for label manufacturers with real-time order management, automated production scheduling, and machine load balancing.",
     tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
     type: "ERP / SaaS",

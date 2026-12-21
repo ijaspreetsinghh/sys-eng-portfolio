@@ -6,7 +6,9 @@ import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
 import Reveal from "@/components/Reveal";
 import Metrics from "@/components/Metrics";
+import ProjectMedia from "@/components/ProjectMedia";
 import { projects } from "@/lib/data";
+import { IN_DEVELOPMENT } from "@/lib/projectStatus";
 import { safeJsonLd, breadcrumbSchema, softwareApplicationSchema } from "@/lib/jsonld";
 
 export const dynamic = "force-static";
@@ -54,6 +56,7 @@ export default async function CaseStudy({
   const project = projects.find((p) => p.id === slug);
   if (!project) notFound();
 
+  const inDevelopment = IN_DEVELOPMENT.has(project.id);
   const idx = projects.findIndex((p) => p.id === slug);
   const prev = projects[idx - 1];
   const next = projects[idx + 1];
@@ -118,6 +121,7 @@ export default async function CaseStudy({
               }}>
                 {project.type}
               </span>
+              {inDevelopment && <span className="work-badge is-dev">In development</span>}
               {project.role && (
                 <span style={{
                   fontFamily: "var(--font-geist-mono)",
@@ -169,83 +173,54 @@ export default async function CaseStudy({
           </div>
         </Reveal>
 
+        {/* Screenshots and demo video (real media only; a TODO box shows in dev) */}
+        <ProjectMedia projectId={project.id} />
+
         <hr className="term" style={{ marginBottom: 48 }} />
 
-        {/* Problem → Solution */}
+        {/* 1 — Problem */}
         <Reveal direction="up">
-          <div className="case-grid-2" style={{ marginBottom: 48 }}>
-            <CaseBlock label="The Problem" icon="△">
+          <div style={{ marginBottom: 48 }}>
+            <CaseBlock label="The problem" icon="△">
               {project.problem}
-            </CaseBlock>
-            <CaseBlock label="The Solution" icon="◇">
-              {project.solution}
             </CaseBlock>
           </div>
         </Reveal>
 
-        {/* What I Built */}
+        {/* 2 — What I built */}
         <Reveal direction="up" delay={60}>
           <div style={{ marginBottom: 48 }}>
             <SectionHeading icon="⬡" label="What I built" />
+            <p style={{ fontSize: "0.92rem", color: "var(--fg)", lineHeight: 1.8, marginBottom: 12 }}>
+              {project.solution}
+            </p>
             <p style={{ fontSize: "0.9rem", color: "var(--fg-dim)", lineHeight: 1.8 }}>
               {project.implementation}
             </p>
           </div>
         </Reveal>
 
-        {/* Business value */}
-        {project.businessValue && (
-          <Reveal direction="up" delay={60}>
+        {/* 3 — Result: measured numbers first (real data only), then the written outcome */}
+        <Reveal direction="up" delay={60}>
+          <div style={{ marginBottom: 48 }}>
+            <SectionHeading icon="✓" label={inDevelopment ? "Status" : "Results"} />
+            {!inDevelopment && <Metrics projectId={project.id} />}
             <div style={{
-              background: "rgb(var(--accent-rgb) / 0.04)",
-              border: "1px solid rgb(var(--accent-rgb) / 0.15)",
+              background: "var(--card)",
+              border: "1px solid var(--border)",
               borderLeft: "3px solid var(--green)",
               borderRadius: 8,
               padding: "20px 24px",
-              marginBottom: 48,
             }}>
-              <p style={{
-                fontFamily: "var(--font-geist-mono)",
-                fontSize: "0.62rem",
-                color: "var(--green)",
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                marginBottom: 8,
-              }}>
-                Business value
+              <p style={{ fontSize: "0.92rem", color: "var(--fg)", lineHeight: 1.8 }}>
+                {project.outcome}
               </p>
-              <p style={{ fontSize: "0.92rem", color: "var(--fg)", lineHeight: 1.75 }}>
-                {project.businessValue}
-              </p>
+              {project.businessValue && (
+                <p style={{ fontSize: "0.86rem", color: "var(--fg-dim)", lineHeight: 1.75, marginTop: 10 }}>
+                  {project.businessValue}
+                </p>
+              )}
             </div>
-          </Reveal>
-        )}
-
-        {/* Measured results (only when real numbers exist) */}
-        <Metrics projectId={project.id} />
-
-        {/* Outcome */}
-        <Reveal direction="up" delay={60}>
-          <div style={{
-            background: "var(--card)",
-            border: "1px solid var(--border)",
-            borderRadius: 8,
-            padding: "24px 28px",
-            marginBottom: 48,
-          }}>
-            <p style={{
-              fontFamily: "var(--font-geist-mono)",
-              fontSize: "0.62rem",
-              color: "var(--muted)",
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
-              marginBottom: 10,
-            }}>
-              Outcome
-            </p>
-            <p style={{ fontSize: "0.92rem", color: "var(--fg)", lineHeight: 1.8 }}>
-              {project.outcome}
-            </p>
           </div>
         </Reveal>
 

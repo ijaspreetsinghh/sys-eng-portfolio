@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { projects } from "@/lib/data";
 import Reveal from "@/components/Reveal";
+import { IN_DEVELOPMENT } from "@/lib/projectStatus";
 
 const FILTERS = ["All", "ERP / SaaS", "AI / SaaS", "SaaS", "Mobile", "Web", "Full-Stack"];
 
@@ -80,6 +81,7 @@ export default function ProjectList({ basePath = "/work" }: Props) {
                     }}>
                       {p.type}
                     </span>
+                    {IN_DEVELOPMENT.has(p.id) && <span className="work-badge is-dev">In development</span>}
                     {(p.index === "01" || p.index === "02" || p.index === "03") && (
                       <span style={{
                         fontFamily: "var(--font-geist-mono)",
