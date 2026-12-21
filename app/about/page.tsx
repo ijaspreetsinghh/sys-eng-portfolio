@@ -1,3 +1,4 @@
+import { YEARS_AND_PROJECTS, YEARS, PROJECTS } from "@/lib/site-stats";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Nav from "@/components/Nav";
@@ -14,7 +15,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev"
 export const metadata: Metadata = {
   title: "About — Jaspreet Singh, AI Engineer & Full-Stack Developer",
   description:
-    "Jaspreet Singh — AI Engineer and full-stack developer with 7+ years and 27+ projects delivered: LLM integration, AI workflows, SaaS, web and mobile apps for clients in the UK, USA, India and Canada. Available for freelance and direct client projects.",
+    `Jaspreet Singh — AI Engineer and full-stack developer with ${YEARS_AND_PROJECTS} delivered: LLM integration, AI workflows, SaaS, web and mobile apps for clients in the UK, USA, India and Canada. Available for freelance and direct client projects.`,
   keywords: [
     "Jaspreet Singh developer", "AI Engineer India", "AI engineer portfolio", "full-stack developer Punjab India",
     "software developer founder India", "hire full-stack developer",
@@ -25,14 +26,14 @@ export const metadata: Metadata = {
     images: ["/opengraph-image"],
     type: "profile",
     title: "About Jaspreet Singh — AI Engineer & Full-Stack Developer",
-    description: "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered.",
+    description: `AI Engineer and full-stack developer with ${YEARS_AND_PROJECTS} delivered.`,
     url: "/about",
   },
   twitter: {
     images: ["/opengraph-image"],
     card: "summary_large_image",
     title: "About Jaspreet Singh — AI Engineer & Full-Stack Developer",
-    description: "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered.",
+    description: `AI Engineer and full-stack developer with ${YEARS_AND_PROJECTS} delivered.`,
   },
 };
 
@@ -128,7 +129,7 @@ export default function AboutPage() {
                 📍 {about.location}
               </p>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                {["AI Engineer", "27+ projects", "7+ yrs", "Available for projects"].map((chip) => (
+                {["AI Engineer", `${PROJECTS} projects`, `${YEARS} yrs`, "Available for projects"].map((chip) => (
                   <span key={chip} style={{
                     fontFamily: "var(--font-geist-mono)",
                     fontSize: "0.65rem",
@@ -156,7 +157,7 @@ export default function AboutPage() {
             <div className="grid-2" style={{ marginBottom: 24 }}>
               <div style={{ padding: "20px", background: "var(--card)", border: "1px solid var(--border)", borderRadius: 8 }}>
                 <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", color: "var(--muted)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 8 }}>For recruiters &amp; teams</p>
-                <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.7 }}>AI Engineer with a full-stack foundation: 7+ years and 27+ projects across web, mobile and backend, now focused on LLM integration, AI assistants and AI workflows in production. Also open to the right remote AI Engineer role. Experienced with the Gemini and OpenAI APIs, Python, Next.js, TypeScript, PostgreSQL, Flutter and production DevOps.</p>
+                <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.7 }}>AI Engineer with a full-stack foundation: {YEARS_AND_PROJECTS} across web, mobile and backend, now focused on LLM integration, AI assistants and AI workflows in production. Also open to the right remote AI Engineer role. Experienced with the Gemini and OpenAI APIs, Python, Next.js, TypeScript, PostgreSQL, Flutter and production DevOps.</p>
                 <a href="/jaspreetcv.pdf" download className="btn-secondary" style={{ marginTop: 14, fontSize: "0.75rem" }}>↓ Download Resume</a>
               </div>
               <div style={{ padding: "20px", background: "rgb(var(--accent-rgb) / 0.03)", border: "1px solid rgb(var(--accent-rgb) / 0.12)", borderRadius: 8 }}>

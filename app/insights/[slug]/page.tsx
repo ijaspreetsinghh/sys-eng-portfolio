@@ -1,3 +1,4 @@
+import { YEARS_AND_PROJECTS } from "@/lib/site-stats";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -125,7 +126,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <div>
             <p style={{ fontWeight: 600, color: "var(--fg)", marginBottom: 2 }}>Jaspreet Singh</p>
             <p style={{ fontSize: "0.86rem", color: "var(--fg-dim)", lineHeight: 1.6, marginBottom: 0 }}>
-              AI Engineer with a full-stack background. 7+ years and 27+ projects for clients in the UK, USA, India and Canada.{" "}
+              AI Engineer with a full-stack background. {YEARS_AND_PROJECTS} for clients in the UK, USA, India and Canada.{" "}
               <Link href="/about" className="inline-link">More about me</Link>
             </p>
           </div>

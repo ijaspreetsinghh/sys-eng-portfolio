@@ -1,3 +1,4 @@
+import { YEARS, PROJECTS } from "@/lib/site-stats";
 // ─────────────────────────────────────────────
 // SOCIAL + CONTACT
 // ─────────────────────────────────────────────
@@ -46,7 +47,7 @@ export const about = {
   location: "Hoshiarpur, Punjab, India",
   bio: [
     "I'm Jaspreet Singh — an AI Engineer with a full-stack foundation. I build AI features that work in production: assistants grounded in real business data, LLM-backed workflows, and AI inside web, mobile and SaaS products.",
-    "Over 7+ years I've delivered 27+ projects for clients in the UK, USA, India and Canada — multi-tenant SaaS platforms, ERP systems, real-time fleet management, fitness platforms, AI-powered applications and business automation, across web, mobile and backend.",
+    `Over ${YEARS} years I've delivered ${PROJECTS} projects for clients in the UK, USA, India and Canada — multi-tenant SaaS platforms, ERP systems, real-time fleet management, fitness platforms, AI-powered applications and business automation, across web, mobile and backend.`,
     "That full-stack background is why my AI work holds up. Shipping AI is mostly engineering: grounding answers in the right data, structuring outputs, controlling cost, handling failures, and designing an interface people actually trust.",
     "I also take over partially built AI products — prototypes and MVPs that work in a demo but break with real users — and make them stable: predictable model costs without billing spikes, reliable responses, and a user experience that feels finished.",
     "I've built systems for manufacturing, logistics, fitness, immigration, and retail — different industries, same principle: understand the business problem first, then decide where AI genuinely helps.",
@@ -191,10 +192,10 @@ export const about = {
 // CREDIBILITY STATS
 // ─────────────────────────────────────────────
 export const credibilityStats = [
-  { value: "27+", label: "Projects delivered" },
-  { value: "7+", label: "Years building production software" },
+  { value: PROJECTS, label: "Projects delivered" },
+  { value: YEARS, label: "Years building production software" },
   { value: "AI-first", label: "Across web, mobile & SaaS" },
-  { value: "4 countries", label: "UK · USA · India · Canada — open to all" },
+  { value: `${COUNTRIES_SERVED.length} countries`, label: "UK · USA · India · Canada — open to all" },
 ];
 
 // ─────────────────────────────────────────────

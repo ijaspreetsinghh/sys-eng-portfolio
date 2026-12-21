@@ -1,3 +1,4 @@
+import { YEARS_AND_PROJECTS } from "@/lib/site-stats";
 import { projects as allProjects, about, SOCIAL_LINKS, studio, services, locations, COUNTRIES_SERVED } from "@/lib/data";
 
 type Project = (typeof allProjects)[number];
@@ -14,7 +15,7 @@ export function personSchema(siteUrl: string) {
     name: about.name,
     jobTitle: "AI Engineer & Full-Stack Developer",
     description:
-      "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered for clients in the United Kingdom, United States, India and Canada: LLM integration, AI assistants, AI workflows, SaaS platforms, ERP systems and mobile apps. Available for freelance AI and software projects.",
+      `AI Engineer and full-stack developer with ${YEARS_AND_PROJECTS} delivered for clients in the United Kingdom, United States, India and Canada: LLM integration, AI assistants, AI workflows, SaaS platforms, ERP systems and mobile apps. Available for freelance AI and software projects.`,
     url: siteUrl,
     email: SOCIAL_LINKS.email,
     image: `${siteUrl}/jaspreetsingh.webp`,

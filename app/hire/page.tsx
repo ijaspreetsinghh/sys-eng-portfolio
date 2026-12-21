@@ -1,3 +1,4 @@
+import { YEARS_AND_PROJECTS, YEARS, PROJECTS } from "@/lib/site-stats";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
@@ -11,7 +12,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev"
 export const metadata: Metadata = {
   title: "Hire a Freelance AI Engineer — Jaspreet Singh (Remote, India)",
   description:
-    "Work directly with Jaspreet Singh, a freelance AI Engineer with a full-stack background, 7+ years and 27+ projects. LLM integration, AI workflows, Next.js, Python. Also open to the right remote role. CV, LinkedIn and call booking.",
+    `Work directly with Jaspreet Singh, a freelance AI Engineer with a full-stack background, ${YEARS_AND_PROJECTS}. LLM integration, AI workflows, Next.js, Python. Also open to the right remote role. CV, LinkedIn and call booking.`,
   keywords: ["hire freelance AI engineer", "AI Engineer remote India", "LLM engineer for hire", "AI engineer CV", "Jaspreet Singh resume"],
   alternates: { canonical: `${SITE_URL}/hire` },
   openGraph: {
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
 
 const FACTS = [
   { label: "Available for", value: "Freelance projects · direct with the client · remote" },
-  { label: "Experience", value: "7+ years · 27+ projects delivered" },
+  { label: "Experience", value: `${YEARS} years · ${PROJECTS} projects delivered` },
   { label: "Location", value: `${about.location} · IST (UTC+5:30)` },
   { label: "Clients served", value: "UK, USA, India and Canada · open to all" },
 ];

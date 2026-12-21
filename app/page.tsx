@@ -1,3 +1,4 @@
+import { YEARS_AND_PROJECTS } from "@/lib/site-stats";
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     absolute: "Jaspreet Singh — AI Engineer & Full-Stack Developer | LLM Integration · AI Workflows · SaaS",
   },
   description:
-    "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered: LLM integration, AI assistants and AI workflows, SaaS, web and mobile apps for clients in the UK, USA, India and Canada. Available for freelance AI and software projects worldwide.",
+    `AI Engineer and full-stack developer with ${YEARS_AND_PROJECTS} delivered: LLM integration, AI assistants and AI workflows, SaaS, web and mobile apps for clients in the UK, USA, India and Canada. Available for freelance AI and software projects worldwide.`,
   alternates: { canonical: SITE_URL },
   openGraph: {
     type: "website",

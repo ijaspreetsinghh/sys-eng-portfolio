@@ -1,3 +1,4 @@
+import { YEARS_AND_PROJECTS } from "@/lib/site-stats";
 // Builds /llms.txt (concise map) and /llms-full.txt (full text) from the same data as the site,
 // so AI assistants get an accurate, citable summary that never drifts from the pages.
 import { about, projects, services, SOCIAL_LINKS, studio, COUNTRIES_SERVED } from "@/lib/data";
@@ -10,7 +11,7 @@ export function buildLlmsTxt(site: string): string {
   const L: string[] = [];
   L.push(`# Jaspreet Singh — AI Engineer & Full-Stack Developer`);
   L.push("");
-  L.push(`> ${about.name} is an AI Engineer with a full-stack background, based in ${about.location}. 7+ years and 27+ projects delivered for clients in ${COUNTRIES_SERVED.join(", ")}. He builds LLM-powered assistants and AI workflows for web, mobile and SaaS products, and takes half-built AI products to production (reliable, cost-optimised, easy to use). Available for freelance AI and software projects worldwide, working directly with clients, and open to the right remote role.`);
+  L.push(`> ${about.name} is an AI Engineer with a full-stack background, based in ${about.location}. ${YEARS_AND_PROJECTS} delivered for clients in ${COUNTRIES_SERVED.join(", ")}. He builds LLM-powered assistants and AI workflows for web, mobile and SaaS products, and takes half-built AI products to production (reliable, cost-optimised, easy to use). Available for freelance AI and software projects worldwide, working directly with clients, and open to the right remote role.`);
   L.push("");
   L.push(`Contact: ${SOCIAL_LINKS.email} · LinkedIn ${SOCIAL_LINKS.linkedin} · GitHub ${SOCIAL_LINKS.github} · Book a call or message via ${site}/contact · CV ${site}/jaspreetcv.pdf`);
   L.push("");

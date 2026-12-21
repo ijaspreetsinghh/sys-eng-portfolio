@@ -21,10 +21,6 @@ export default function Mindset() {
               sizes="(max-width: 768px) 100vw, 420px"
               style={{ objectFit: "cover", objectPosition: "center" }}
             />
-            <div className="mindset-badge">
-              <span className="mindset-badge-value">27+</span>
-              <span className="mindset-badge-label">projects shipped</span>
-            </div>
           </div>
         </Reveal>
 

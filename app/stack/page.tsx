@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ContactSection from "@/components/ContactSection";
+import ArchitectureDiagram from "@/components/ArchitectureDiagram";
+import { ASSISTANT_FLOW } from "@/lib/diagrams";
 import Reveal from "@/components/Reveal";
 import { infraItems, skills, stackSections } from "@/lib/data";
 import { safeJsonLd, breadcrumbSchema } from "@/lib/jsonld";
@@ -298,28 +300,20 @@ export default function StackPage() {
             ))}
           </div>
 
-          {/* Terminal log */}
-          <Reveal direction="up" delay={80}>
-          <div style={{
-            background: "var(--card)",
-            border: "1px solid var(--border)",
-            borderRadius: 8,
-            padding: "16px 20px",
-            fontFamily: "var(--font-geist-mono)",
-            fontSize: "0.72rem",
-            lineHeight: 1.9,
-            color: "var(--fg-dim)",
-          }} aria-label="Sample deployment log">
-            <p><span style={{ color: "var(--green)" }}>✓</span> Build completed in 23s</p>
-            <p><span style={{ color: "var(--green)" }}>✓</span> Tests passed (142 passing, 0 failing)</p>
-            <p><span style={{ color: "var(--green)" }}>✓</span> Docker image pushed → registry</p>
-            <p><span style={{ color: "var(--green)" }}>✓</span> Deployed to production · 0 downtime</p>
-            <p style={{ marginTop: 4 }}>
-              <span style={{ color: "var(--muted)" }}>$</span>{" "}
-              <span className="cursor" aria-hidden="true" />
-            </p>
-          </div>
-          </Reveal>
+          {/* Real architecture: the assistant on this site (see lib/diagrams.ts) */}
+      <Reveal direction="up" delay={80}>
+        <div style={{ marginBottom: 40 }}>
+          <p className="section-label" style={{ marginBottom: 12 }}>Real architecture</p>
+          <p style={{ fontSize: "0.85rem", color: "var(--fg-dim)", maxWidth: 560, lineHeight: 1.6, marginBottom: 20 }}>
+            How the assistant on this website works, step by step. It is the same pattern I use in client AI products.
+          </p>
+          <ArchitectureDiagram
+            nodes={ASSISTANT_FLOW}
+            label="Request flow of the AI assistant on this website"
+            caption="Rate limits, input caps, grounded answers and link validation, all in app/api/assistant/route.ts."
+          />
+        </div>
+      </Reveal>
         </section>
 
         <hr className="term" style={{ marginBottom: 72 }} />
