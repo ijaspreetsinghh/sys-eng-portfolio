@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import Reveal from "@/components/Reveal";
+import StudioCard from "@/components/StudioCard";
 import RecommendCard from "@/components/RecommendCard";
 import { services } from "@/lib/data";
 import { safeJsonLd, breadcrumbSchema, professionalServiceSchema } from "@/lib/jsonld";
@@ -49,7 +50,7 @@ export default function ServicesPage() {
               <a href={svc.href} className="service-card service-card-lg">
                 <p style={{
                   fontFamily: "var(--font-geist-mono)",
-                  fontSize: "0.62rem",
+                  fontSize: "0.72rem",
                   color: "var(--green)",
                   letterSpacing: "0.12em",
                   textTransform: "uppercase",
@@ -79,7 +80,7 @@ export default function ServicesPage() {
                 <div style={{ marginBottom: 16 }}>
                   <p style={{
                     fontFamily: "var(--font-geist-mono)",
-                    fontSize: "0.6rem",
+                    fontSize: "0.72rem",
                     color: "var(--muted)",
                     letterSpacing: "0.1em",
                     textTransform: "uppercase",
@@ -188,6 +189,9 @@ export default function ServicesPage() {
             </div>
           </div>
         </Reveal>
+        <div style={{ marginTop: 32 }}>
+          <StudioCard />
+        </div>
         <Reveal direction="up">
           <div style={{ marginTop: 32 }}>
             <RecommendCard />

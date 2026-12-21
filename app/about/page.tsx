@@ -4,10 +4,11 @@ import Image from "next/image";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
+import StudioCard from "@/components/StudioCard";
 import Reveal from "@/components/Reveal";
 import RecommendCard from "@/components/RecommendCard";
 import ContactTrigger from "@/components/contact/ContactTrigger";
-import { about, SOCIAL_LINKS, studio } from "@/lib/data";
+import { about, SOCIAL_LINKS } from "@/lib/data";
 import { safeJsonLd, profilePageSchema, breadcrumbSchema } from "@/lib/jsonld";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
@@ -151,12 +152,12 @@ export default function AboutPage() {
           <div style={{ marginBottom: 48 }}>
             <div className="grid-2" style={{ marginBottom: 24 }}>
               <div style={{ padding: "20px", background: "rgb(var(--accent-rgb) / 0.03)", border: "1px solid rgb(var(--accent-rgb) / 0.12)", borderRadius: 8 }}>
-                <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", color: "var(--green)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 8 }}>For businesses</p>
+                <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.72rem", color: "var(--green)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 8 }}>For businesses</p>
                 <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.7 }}>I take projects from idea to production — architecture, development, deployment, and maintenance. I add AI where it pays off, and I take over half-built AI products to make them stable, cost-optimised and easy to use.</p>
                 <a href="/contact" className="btn-primary" style={{ marginTop: 14, fontSize: "0.75rem" }}>Start a conversation</a>
               </div>
               <div style={{ padding: "20px", background: "var(--card)", border: "1px solid var(--border)", borderRadius: 8 }}>
-                <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", color: "var(--muted)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 8 }}>For recruiters &amp; teams</p>
+                <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.72rem", color: "var(--muted)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 8 }}>For recruiters &amp; teams</p>
                 <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.7 }}>AI Engineer with a full-stack foundation: {YEARS_AND_PROJECTS} across web, mobile and backend, now focused on LLM integration, AI assistants and AI workflows in production. Also open to the right remote AI Engineer role. Experienced with the Gemini and OpenAI APIs, Python, Next.js, TypeScript, PostgreSQL, Flutter and production DevOps.</p>
                 <a href="/jaspreetcv.pdf" download className="btn-secondary" style={{ marginTop: 14, fontSize: "0.75rem" }}>↓ Download Resume</a>
               </div>
@@ -285,30 +286,9 @@ export default function AboutPage() {
 
         <hr className="term" style={{ marginBottom: 48 }} />
 
-        {/* Studio */}
+        {/* Studio (highlighted) */}
         <div style={{ marginBottom: 56 }}>
-          <Reveal direction="up">
-            <p className="section-label" style={{ marginBottom: 20 }}>Studio</p>
-            <div style={{
-              background: "var(--card)",
-              border: "1px solid var(--border)",
-              borderRadius: 8,
-              padding: "24px",
-            }}>
-              <h2 style={{ fontSize: "1.05rem", fontWeight: 600, color: "var(--fg)", marginBottom: 6 }}>
-                {studio.name}
-              </h2>
-              <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.72rem", color: "var(--green)", marginBottom: 12 }}>
-                {studio.tagline}
-              </p>
-              <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.7, marginBottom: 16, maxWidth: 480 }}>
-                {studio.description}
-              </p>
-              <a href={studio.url} target="_blank" rel="noopener noreferrer" className="btn-secondary" style={{ fontSize: "0.78rem" }}>
-                Visit {studio.name} ↗
-              </a>
-            </div>
-          </Reveal>
+          <StudioCard />
         </div>
 
         <hr className="term" style={{ marginBottom: 48 }} />

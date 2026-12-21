@@ -3,8 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import Reveal from "@/components/Reveal";
+import StudioCard from "@/components/StudioCard";
 import CalButton from "@/components/CalButton";
-import { about, projects, skills, SOCIAL_LINKS, studio } from "@/lib/data";
+import { about, projects, skills, SOCIAL_LINKS } from "@/lib/data";
 import { safeJsonLd, breadcrumbSchema } from "@/lib/jsonld";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
@@ -130,9 +131,11 @@ export default function HirePage() {
               ))}
             </div>
             <p style={{ fontSize: "0.86rem", color: "var(--fg-dim)", marginTop: 16 }}>
-              Also founder of <Link href="/studio" style={{ color: "var(--accent)" }}>{studio.name}</Link>. Full history on the{" "}
-              <Link href="/about" style={{ color: "var(--accent)" }}>About page</Link> and in the CV.
+              Full history on the <Link href="/about" style={{ color: "var(--accent)" }}>About page</Link> and in the CV.
             </p>
+            <div style={{ marginTop: 28 }}>
+              <StudioCard />
+            </div>
           </section>
         </Reveal>
       </div>

@@ -158,7 +158,7 @@ export default function ServiceDetail({
               <div style={{ marginBottom: 16 }}>
                 <p style={{
                   fontFamily: "var(--font-geist-mono)",
-                  fontSize: "0.62rem",
+                  fontSize: "0.72rem",
                   color: "var(--muted)",
                   letterSpacing: "0.1em",
                   textTransform: "uppercase",

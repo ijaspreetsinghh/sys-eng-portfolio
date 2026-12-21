@@ -120,7 +120,7 @@ export default function StackPage() {
               <div className="card" style={{ padding: "20px 22px" }}>
                 <p style={{
                   fontFamily: "var(--font-geist-mono)",
-                  fontSize: "0.62rem",
+                  fontSize: "0.72rem",
                   color: "var(--green)",
                   letterSpacing: "0.12em",
                   textTransform: "uppercase",
@@ -185,7 +185,7 @@ export default function StackPage() {
               <div style={{}}>
                 <p style={{
                   fontFamily: "var(--font-geist-mono)",
-                  fontSize: "0.62rem",
+                  fontSize: "0.72rem",
                   color: "var(--muted)",
                   letterSpacing: "0.1em",
                   textTransform: "uppercase",
@@ -210,7 +210,7 @@ export default function StackPage() {
               <div style={{}}>
                 <p style={{
                   fontFamily: "var(--font-geist-mono)",
-                  fontSize: "0.62rem",
+                  fontSize: "0.72rem",
                   color: "var(--green)",
                   letterSpacing: "0.1em",
                   textTransform: "uppercase",
@@ -269,7 +269,7 @@ export default function StackPage() {
               <div className="infra-item">
                 <p style={{
                   fontFamily: "var(--font-geist-mono)",
-                  fontSize: "0.62rem",
+                  fontSize: "0.72rem",
                   color: "var(--green)",
                   letterSpacing: "0.12em",
                   textTransform: "uppercase",

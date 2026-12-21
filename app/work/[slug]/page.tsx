@@ -334,7 +334,7 @@ function CaseBlock({ label, icon, children }: { label: string; icon: string; chi
         </span>
         <p style={{
           fontFamily: "var(--font-geist-mono)",
-          fontSize: "0.62rem",
+          fontSize: "0.72rem",
           color: "var(--green)",
           letterSpacing: "0.12em",
           textTransform: "uppercase",
@@ -359,7 +359,7 @@ function DeployCard({ label, value }: { label: string; value: string }) {
     }}>
       <p style={{
         fontFamily: "var(--font-geist-mono)",
-        fontSize: "0.62rem",
+        fontSize: "0.72rem",
         color: "var(--green)",
         letterSpacing: "0.12em",
         textTransform: "uppercase",

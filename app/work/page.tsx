@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import ProjectList from "@/components/ProjectList";
 import CTASection from "@/components/CTASection";
 import FeaturedRepos from "@/components/FeaturedRepos";
+import StudioCard from "@/components/StudioCard";
 import Reveal from "@/components/Reveal";
 import { projects } from "@/lib/data";
 import { safeJsonLd, itemListSchema, breadcrumbSchema } from "@/lib/jsonld";
@@ -97,6 +98,9 @@ export default function WorkPage() {
 
       <hr className="term" />
       <FeaturedRepos />
+      <section className="page-wrap">
+        <StudioCard />
+      </section>
       <hr className="term" />
       <CTASection />
       <hr className="term" />

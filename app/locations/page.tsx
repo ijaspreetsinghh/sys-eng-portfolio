@@ -38,7 +38,7 @@ export default function LocationsPage() {
               <a href={loc.href} className="tech-partner-card">
                 <p style={{
                   fontFamily: "var(--font-geist-mono)",
-                  fontSize: "0.62rem",
+                  fontSize: "0.72rem",
                   color: "var(--green)",
                   letterSpacing: "0.1em",
                   textTransform: "uppercase",

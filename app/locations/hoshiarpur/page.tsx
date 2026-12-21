@@ -152,7 +152,7 @@ function LocationPageBody({
               </div>
               <hr className="term" style={{ marginBottom: 20 }} />
               <p style={{
-                fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem",
+                fontFamily: "var(--font-geist-mono)", fontSize: "0.72rem",
                 color: "var(--muted)", letterSpacing: "0.1em", textTransform: "uppercase",
                 marginBottom: 8,
               }}>

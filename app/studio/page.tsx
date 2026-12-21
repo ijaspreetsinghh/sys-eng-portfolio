@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import Reveal from "@/components/Reveal";
 import { studio, about, projects, services } from "@/lib/data";
@@ -123,7 +123,7 @@ export default function StudioPage() {
             }}>
               {facts.map((f) => (
                 <div key={f.label}>
-                  <span style={{ display: "block", fontFamily: mono, fontSize: "0.62rem", color: "var(--muted)", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 3 }}>
+                  <span style={{ display: "block", fontFamily: mono, fontSize: "0.72rem", color: "var(--muted)", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 3 }}>
                     {f.label}
                   </span>
                   <span style={{ fontSize: "0.92rem", fontWeight: 600, color: "var(--fg)" }}>{f.value}</span>
@@ -212,7 +212,7 @@ export default function StudioPage() {
                     </span>
                     <div>
                       <p style={{ fontSize: "1rem", fontWeight: 600, color: "var(--fg)", lineHeight: 1.2 }}>{product.name}</p>
-                      <p style={{ fontFamily: mono, fontSize: "0.64rem", color: "var(--muted)", marginTop: 2 }}>{product.tagline}</p>
+                      <p style={{ fontFamily: mono, fontSize: "0.72rem", color: "var(--muted)", marginTop: 2 }}>{product.tagline}</p>
                     </div>
                   </div>
                   <p style={{ fontSize: "0.83rem", color: "var(--fg-dim)", lineHeight: 1.7, marginBottom: 16, flexGrow: 1 }}>
@@ -221,7 +221,7 @@ export default function StudioPage() {
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
                     <span style={{
                       fontFamily: mono,
-                      fontSize: "0.62rem",
+                      fontSize: "0.72rem",
                       color: product.live ? "var(--green)" : "var(--muted)",
                       background: product.live ? "rgb(var(--accent-rgb) / 0.08)" : "rgb(var(--tint-rgb) / 0.04)",
                       border: `1px solid ${product.live ? "rgb(var(--accent-rgb) / 0.2)" : "var(--border-bright)"}`,

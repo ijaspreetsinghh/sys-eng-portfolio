@@ -104,7 +104,7 @@ export default function Footer() {
                   <>
                     <span style={{
                       fontFamily: "var(--font-geist-mono)",
-                      fontSize: "0.6rem",
+                      fontSize: "0.68rem",
                       color: "var(--green)",
                       background: "rgb(var(--accent-rgb) / 0.08)",
                       border: "1px solid rgb(var(--accent-rgb) / 0.15)",
@@ -152,7 +152,7 @@ export default function Footer() {
               >
                 <span style={{
                   fontFamily: "var(--font-geist-mono)",
-                  fontSize: "0.6rem",
+                  fontSize: "0.68rem",
                   color: "var(--green)",
                   background: "rgb(var(--accent-rgb) / 0.08)",
                   border: "1px solid rgb(var(--accent-rgb) / 0.15)",

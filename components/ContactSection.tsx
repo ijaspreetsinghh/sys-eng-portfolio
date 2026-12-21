@@ -132,7 +132,7 @@ function ContactForm({ captcha }: { captcha: boolean }) {
 
   const labelStyle: React.CSSProperties = {
     fontFamily: "var(--font-geist-mono)",
-    fontSize: "0.62rem",
+    fontSize: "0.72rem",
     color: "var(--muted)",
     letterSpacing: "0.12em",
     textTransform: "uppercase",

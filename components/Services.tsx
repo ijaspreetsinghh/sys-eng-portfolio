@@ -25,7 +25,7 @@ export default function Services() {
             <a href={svc.href} className="service-card">
               <p style={{
                 fontFamily: "var(--font-geist-mono)",
-                fontSize: "0.62rem",
+                fontSize: "0.72rem",
                 color: "var(--green)",
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",

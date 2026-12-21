@@ -11,7 +11,7 @@ const field: React.CSSProperties = {
   fontFamily: "var(--font-geist-mono), monospace", outline: "none", lineHeight: 1.6,
 };
 const label: React.CSSProperties = {
-  fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", color: "var(--muted)",
+  fontFamily: "var(--font-geist-mono)", fontSize: "0.72rem", color: "var(--muted)",
   letterSpacing: "0.12em", textTransform: "uppercase", display: "block", marginBottom: 6,
 };
 

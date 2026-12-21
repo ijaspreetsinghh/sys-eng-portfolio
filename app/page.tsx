@@ -9,6 +9,7 @@ import Services from "@/components/Services";
 import LatestInsights from "@/components/LatestInsights";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
+import StudioCard from "@/components/StudioCard";
 import { safeJsonLd, professionalServiceSchema } from "@/lib/jsonld";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
@@ -82,6 +83,13 @@ export default function Home() {
 
       {/* 4 — Services (four) */}
       <Services />
+
+      <hr className="term" />
+
+      {/* 4b — Studio highlight */}
+      <section className="page-wrap">
+        <StudioCard />
+      </section>
 
       <hr className="term" />
 
