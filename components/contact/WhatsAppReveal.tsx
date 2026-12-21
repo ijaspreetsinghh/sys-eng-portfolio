@@ -4,7 +4,7 @@ import { trackLead } from "@/lib/analytics";
 
 // Spam protection: the handle is never in the server-rendered HTML. It is assembled in the
 // browser only after a visitor clicks, so HTML scrapers and most harvesting bots never see it.
-const PARTS = ["jas", "saj", "jadd"];
+const PARTS = ["+919876888062"];
 const handle = () => PARTS.join("");
 
 type Variant = "card" | "inline";

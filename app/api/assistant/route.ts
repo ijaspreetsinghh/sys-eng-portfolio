@@ -65,8 +65,9 @@ const RESPONSE_SCHEMA = {
     },
     brief: { type: "STRING" },
     suggestions: { type: "ARRAY", items: { type: "STRING" } },
+    bookCall: { type: "BOOLEAN" },
   },
-  required: ["reply", "links", "brief", "suggestions"],
+  required: ["reply", "links", "brief", "suggestions", "bookCall"],
 };
 
 export async function POST(req: NextRequest) {
@@ -147,7 +148,7 @@ export async function POST(req: NextRequest) {
     const parts: { text?: string; thought?: boolean }[] = data?.candidates?.[0]?.content?.parts ?? [];
     const text = parts.filter((p) => !p.thought && typeof p.text === "string").map((p) => p.text).join("");
 
-    let parsed: { reply?: unknown; links?: unknown; brief?: unknown; suggestions?: unknown } = {};
+    let parsed: { reply?: unknown; links?: unknown; brief?: unknown; suggestions?: unknown; bookCall?: unknown } = {};
     try {
       parsed = JSON.parse(text);
     } catch {
@@ -162,7 +163,7 @@ export async function POST(req: NextRequest) {
       ? parsed.suggestions.filter((s): s is string => typeof s === "string" && s.trim().length > 0).map((s) => s.trim().slice(0, 80)).slice(0, 3)
       : [];
 
-    const out = NextResponse.json({ reply, links: sanitizeLinks(parsed.links), brief, suggestions });
+    const out = NextResponse.json({ reply, links: sanitizeLinks(parsed.links), brief, suggestions, bookCall: parsed.bookCall === true });
     if (newHumanCookie) out.cookies.set(HUMAN_COOKIE, newHumanCookie, cookieOptions(HUMAN_TTL_S));
     return out;
   } catch (err) {

@@ -13,6 +13,7 @@ type Message = {
   content: string;
   links?: Link[];
   brief?: string;
+  bookCall?: boolean;
   suggestions?: string[];
   error?: boolean;
 };
@@ -70,6 +71,15 @@ export default function AssistantPanel({ onClose }: { onClose: () => void }) {
     const next: Message[] = [...messages, { role: "user", content }];
     setMessages(next);
     setInput("");
+    // Booking intent is handled locally: instant, and needs no model call or captcha.
+    if (/\b(book|schedule|arrange|set up)\b[^.?!]{0,30}\b(call|meeting|chat|slot|demo)\b/i.test(content)) {
+      setMessages((m) => [...m, {
+        role: "assistant",
+        content: "Sure. Pick a time that suits you and Jaspreet will meet you for a free 30-minute call.",
+        bookCall: true,
+      }]);
+      return;
+    }
     setLoading(true);
     try {
       const res = await fetch("/api/assistant", {
@@ -93,6 +103,7 @@ export default function AssistantPanel({ onClose }: { onClose: () => void }) {
         content: json.reply,
         links: json.links,
         brief: json.brief || undefined,
+        bookCall: json.bookCall === true,
         suggestions: json.suggestions,
       }]);
     } catch (err) {
@@ -182,6 +193,12 @@ export default function AssistantPanel({ onClose }: { onClose: () => void }) {
                     {l.label} →
                   </a>
                 ))}
+              </div>
+            )}
+
+            {m.bookCall && !m.brief && (
+              <div style={{ marginTop: 10 }}>
+                <CalButton className="btn-primary assistant-sm-btn" label="Book a free 30-minute call →" style={{}} />
               </div>
             )}
 
