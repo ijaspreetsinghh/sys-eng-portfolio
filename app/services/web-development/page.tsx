@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import Reveal from "@/components/Reveal";
+import RecommendCard from "@/components/RecommendCard";
 import { services, projects } from "@/lib/data";
 import { safeJsonLd, breadcrumbSchema, servicePageSchema } from "@/lib/jsonld";
 
@@ -130,6 +131,9 @@ function ServicePageBody({ svc, relatedProjects }: { svc: typeof services[number
             </div>
           </Reveal>
         </aside>
+      </div>
+      <div style={{ marginTop: 32 }}>
+        <RecommendCard />
       </div>
     </div>
   );

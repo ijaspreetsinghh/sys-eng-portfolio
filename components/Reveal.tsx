@@ -5,7 +5,7 @@ import { observeElement } from "@/lib/observer";
 interface RevealProps {
   children: React.ReactNode;
   delay?: number;
-  direction?: "up" | "left" | "right";
+  direction?: "up" | "left" | "right" | "scale" | "fade";
   className?: string;
 }
 

@@ -36,6 +36,8 @@ export default function Nav() {
     <header
       className={scrolled ? "nav-scrolled" : ""}
       style={{
+        // Named so the header stays put while page content cross-fades (see motion.css).
+        viewTransitionName: "site-nav",
         borderBottom: "1px solid var(--border)",
         position: "sticky",
         top: 0,

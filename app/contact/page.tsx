@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import ContactSection from "@/components/ContactSection";
 import ContactOptions from "@/components/contact/ContactOptions";
 import Reveal from "@/components/Reveal";
+import RecommendCard from "@/components/RecommendCard";
 import { safeJsonLd, breadcrumbSchema } from "@/lib/jsonld";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
@@ -12,13 +13,13 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev"
 export const metadata: Metadata = {
   title: "Contact — Work With Jaspreet Singh",
   description:
-    "Get in touch with Jaspreet Singh — AI Engineer and full-stack developer. Available for remote AI Engineer roles, technology partnerships, and custom software projects.",
+    "Get in touch with Jaspreet Singh — AI Engineer and full-stack developer. Available for freelance AI and software projects, technology partnerships, and long-term client work.",
   alternates: { canonical: `${SITE_URL}/contact` },
   openGraph: {
     images: ["/opengraph-image"],
     type: "website",
     title: "Contact — Jaspreet Singh",
-    description: "Get in touch — AI Engineer roles, AI projects, technology partnerships and custom software.",
+    description: "Get in touch — freelance AI projects, technology partnerships and custom software.",
     url: "/contact",
   },
 };
@@ -84,6 +85,9 @@ export default function ContactPage() {
 
       {/* Contact form */}
       <ContactSection />
+      <div style={{ maxWidth: "var(--max-w)", margin: "0 auto", padding: "0 var(--px) 48px" }}>
+        <RecommendCard />
+      </div>
 
       <hr className="term" />
       <Footer />

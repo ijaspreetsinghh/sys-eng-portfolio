@@ -10,7 +10,7 @@ function build(): string {
   L.push("## Candidate");
   L.push(`Name: ${about.name}. Headline: ${about.title}. Location: ${about.location}.`);
   L.push(`Email: ${SOCIAL_LINKS.email}. LinkedIn: ${SOCIAL_LINKS.linkedin}. GitHub: ${SOCIAL_LINKS.github}. Site: https://jaspreetsingh.dev`);
-  L.push(`Open to remote roles worldwide. Has delivered client work in: ${COUNTRIES_SERVED.join(", ")}.`);
+  L.push(`Works freelance directly with clients worldwide, and is open to the right remote role. Has delivered client work in: ${COUNTRIES_SERVED.join(", ")}.`);
 
   L.push("\n## Summary");
   L.push(...about.bio);

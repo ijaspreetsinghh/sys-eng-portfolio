@@ -10,14 +10,14 @@ export function buildLlmsTxt(site: string): string {
   const L: string[] = [];
   L.push(`# Jaspreet Singh — AI Engineer & Full-Stack Developer`);
   L.push("");
-  L.push(`> ${about.name} is an AI Engineer with a full-stack background, based in ${about.location}. 7+ years and 27+ projects delivered for clients in ${COUNTRIES_SERVED.join(", ")}. He builds LLM-powered assistants and AI workflows for web, mobile and SaaS products, and takes half-built AI products to production (reliable, cost-optimised, easy to use). Open to remote AI Engineer roles and AI projects worldwide.`);
+  L.push(`> ${about.name} is an AI Engineer with a full-stack background, based in ${about.location}. 7+ years and 27+ projects delivered for clients in ${COUNTRIES_SERVED.join(", ")}. He builds LLM-powered assistants and AI workflows for web, mobile and SaaS products, and takes half-built AI products to production (reliable, cost-optimised, easy to use). Available for freelance AI and software projects worldwide, working directly with clients, and open to the right remote role.`);
   L.push("");
   L.push(`Contact: ${SOCIAL_LINKS.email} · LinkedIn ${SOCIAL_LINKS.linkedin} · GitHub ${SOCIAL_LINKS.github} · Book a call or message via ${site}/contact · CV ${site}/jaspreetcv.pdf`);
   L.push("");
   L.push("## Key pages");
   L.push(`- [Home](${site}/): overview of AI engineering services and selected work`);
   L.push(`- [About](${site}/about): background, experience and education`);
-  L.push(`- [Hire / recruiter summary](${site}/hire): role preferences, skills, AI work, CV`);
+  L.push(`- [Work with me](${site}/hire): availability, skills, AI work, CV`);
   L.push(`- [Services](${site}/services): all services`);
   L.push(`- [Work](${site}/work): all case studies`);
   L.push(`- [Insights](${site}/insights): articles on production AI engineering`);

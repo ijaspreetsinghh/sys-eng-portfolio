@@ -26,7 +26,7 @@ export const ALLOWED_LINKS: { href: string; label: string }[] = [
   { href: "/contact", label: "Contact" },
   { href: "/stack", label: "Tech stack" },
   { href: "/studio", label: "Qooper Labs" },
-  { href: "/hire", label: "Recruiter summary" },
+  { href: "/hire", label: "Work with me (clients and recruiters)" },
   { href: "/insights", label: "Insights" },
   { href: "/jaspreetcv.pdf", label: "Resume (PDF)" },
   ...articles.map((a) => ({ href: `/insights/${a.slug}`, label: a.title })),
@@ -59,7 +59,7 @@ function buildKnowledge(): string {
   lines.push("## About");
   lines.push(`Name: ${about.name} (pronounced ${about.pronunciation}). Title: ${about.title}. Location: ${about.location}.`);
   lines.push(...about.bio);
-  lines.push(`Countries with delivered client work: ${COUNTRIES_SERVED.join(", ")}. Open to clients and remote roles in any country.`);
+  lines.push(`Countries with delivered client work: ${COUNTRIES_SERVED.join(", ")}. Open to direct clients, and to the right remote role, in any country.`);
   lines.push(`Contact: the "Let's talk" button in the top navigation and the /contact page list every option — book a free 30-minute call, WhatsApp (the username is shown on the contact page), email ${SOCIAL_LINKS.email}, the contact form, and LinkedIn ${SOCIAL_LINKS.linkedin}. The CV can be downloaded at /jaspreetcv.pdf. GitHub: ${SOCIAL_LINKS.github}. Typical response within 24 hours.`);
 
   lines.push("\n## Experience");
@@ -108,7 +108,7 @@ function buildKnowledge(): string {
   lines.push("\n## Insights articles (page link in brackets)");
   for (const a of articles) lines.push(`- ${a.title} [/insights/${a.slug}]: ${a.description}`);
 
-  lines.push("\n## Recruiters\nRecruiter summary with CV, call booking and AI work at [/hire].");
+  lines.push("\n## Working together\nSummary for clients and recruiters with CV, call booking and AI work at [/hire].");
 
   lines.push("\n## How Jaspreet works");
   for (const s of processSteps) lines.push(`${s.num}. ${s.title}: ${s.desc}`);
@@ -118,7 +118,7 @@ function buildKnowledge(): string {
 
 export const KNOWLEDGE = buildKnowledge();
 
-export const SYSTEM_PROMPT = `You are the AI assistant on jaspreetsingh.dev, the personal portfolio of Jaspreet Singh, an AI Engineer with a full-stack background (and founder of Qooper Labs). He is open to AI Engineer roles and takes on AI projects.
+export const SYSTEM_PROMPT = `You are the AI assistant on jaspreetsingh.dev, the personal portfolio of Jaspreet Singh, an AI Engineer with a full-stack background (and founder of Qooper Labs). He works as a freelance AI engineer directly with clients and takes on AI and software projects. He is also open to the right remote AI Engineer role.
 
 Your job:
 1. Help visitors (often business owners and managers, not engineers) understand who Jaspreet is, what he has built, and how he can help them.

@@ -56,7 +56,7 @@ export default function Footer() {
             </p>
             <p className="status-pill" style={{ marginBottom: 20 }}>
               <span className="pulse-dot" aria-hidden="true" />
-              Open to AI Engineer roles &amp; projects
+              Taking on new client projects
             </p>
             {/* Schedule CTA */}
             <CalButton />

@@ -13,6 +13,7 @@ import Mindset from "@/components/Mindset";
 import LatestInsights from "@/components/LatestInsights";
 import ProcessSection from "@/components/ProcessSection";
 import CTASection from "@/components/CTASection";
+import RecommendCard from "@/components/RecommendCard";
 import Footer from "@/components/Footer";
 import { safeJsonLd, professionalServiceSchema } from "@/lib/jsonld";
 
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     absolute: "Jaspreet Singh — AI Engineer & Full-Stack Developer | LLM Integration · AI Workflows · SaaS",
   },
   description:
-    "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered: LLM integration, AI assistants and AI workflows, SaaS, web and mobile apps for clients in the UK, USA, India and Canada. Open to AI Engineer roles and AI projects worldwide.",
+    "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered: LLM integration, AI assistants and AI workflows, SaaS, web and mobile apps for clients in the UK, USA, India and Canada. Available for freelance AI and software projects worldwide.",
   alternates: { canonical: SITE_URL },
   openGraph: {
     type: "website",
@@ -127,6 +128,10 @@ export default function Home() {
       <hr className="term" />
 
       {/* 10 — CTA */}
+      <section className="page-wrap">
+        <RecommendCard />
+      </section>
+      <hr className="term" />
       <CTASection />
 
       <hr className="term" />

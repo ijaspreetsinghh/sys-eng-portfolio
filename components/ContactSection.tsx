@@ -275,7 +275,7 @@ function ContactInner({ captcha }: { captcha: boolean }) {
             fontSize: "0.84rem", color: "var(--fg-dim)",
             lineHeight: 1.75, marginBottom: 32, maxWidth: 360,
           }}>
-            Open to full-time remote roles globally. I&apos;ll respond within 24 hours.
+            Available for freelance projects and long-term client work worldwide. I&apos;ll respond within 24 hours.
           </p>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.75rem", display: "flex", alignItems: "center", gap: 14 }}>

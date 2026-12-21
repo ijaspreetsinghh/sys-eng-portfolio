@@ -63,7 +63,7 @@ export default function Hero() {
           <p className="fade-in-5 hero-meta">
             <span className="status-pill">
               <span className="pulse-dot" aria-hidden="true" />
-              Open to AI Engineer roles &amp; projects
+              Taking on new client projects
             </span>
             <span className="hero-meta-sep" aria-hidden="true">·</span>
             <span>

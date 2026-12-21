@@ -1,4 +1,5 @@
 import Reveal from "@/components/Reveal";
+import RecommendCard from "@/components/RecommendCard";
 import { services, projects } from "@/lib/data";
 import { ServiceFaqs, ServiceOffer } from "@/components/ServiceExtras";
 
@@ -190,6 +191,9 @@ export default function ServiceDetail({
             </div>
           </Reveal>
         </aside>
+      </div>
+      <div style={{ marginTop: 32 }}>
+        <RecommendCard />
       </div>
     </div>
   );

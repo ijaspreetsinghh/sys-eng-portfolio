@@ -73,7 +73,7 @@ export default function ContactOptions({ onNavigate, compact = false }: { onNavi
         <span className="contact-icon" aria-hidden="true">in</span>
         <div className="contact-option-body">
           <p className="contact-option-title">Recruiters &amp; teams</p>
-          <p className="contact-option-desc">Open to remote AI Engineer roles.</p>
+          <p className="contact-option-desc">Also open to the right remote AI Engineer role.</p>
           <div className="contact-option-actions">
             <a href="/jaspreetcv.pdf" download className="btn-primary btn-sm">↓ Download CV</a>
             <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="btn-secondary btn-sm">LinkedIn ↗</a>

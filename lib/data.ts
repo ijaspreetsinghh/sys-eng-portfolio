@@ -51,7 +51,7 @@ export const about = {
     "I also take over partially built AI products — prototypes and MVPs that work in a demo but break with real users — and make them stable: predictable model costs without billing spikes, reliable responses, and a user experience that feels finished.",
     "I've built systems for manufacturing, logistics, fitness, immigration, and retail — different industries, same principle: understand the business problem first, then decide where AI genuinely helps.",
     "I founded Qooper Labs, a custom software studio that builds web, mobile, SaaS, ERP and AI systems for businesses. Under it I also run my own products for the packaging industry: LoopPack (a B2B marketplace connecting customers, manufacturers, and auditors), ProofCheck (automated pre-press artwork verification), and Ink Kitchen (ink and waste management software).",
-    "If you're a recruiter or engineering team hiring an AI Engineer: I'm open to remote AI Engineer roles globally.",
+    "If you're a recruiter or engineering team hiring an AI Engineer: I'm also open to the right remote AI Engineer role.",
     "If you're a business that wants AI in its product or operations, or needs a half-built AI product finished properly: I can take it from concept to production.",
   ],
   mindset: {

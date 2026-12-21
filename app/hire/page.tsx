@@ -9,22 +9,22 @@ import { safeJsonLd, breadcrumbSchema } from "@/lib/jsonld";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
 
 export const metadata: Metadata = {
-  title: "Hire an AI Engineer — Jaspreet Singh (Remote, India)",
+  title: "Hire a Freelance AI Engineer — Jaspreet Singh (Remote, India)",
   description:
-    "Recruiter summary for Jaspreet Singh: AI Engineer with a full-stack background, 7+ years and 27+ projects. LLM integration, AI workflows, Next.js, Python. Open to remote AI Engineer roles. CV, LinkedIn and call booking.",
-  keywords: ["hire AI engineer", "AI Engineer remote India", "LLM engineer for hire", "AI engineer CV", "Jaspreet Singh resume"],
+    "Work directly with Jaspreet Singh, a freelance AI Engineer with a full-stack background, 7+ years and 27+ projects. LLM integration, AI workflows, Next.js, Python. Also open to the right remote role. CV, LinkedIn and call booking.",
+  keywords: ["hire freelance AI engineer", "AI Engineer remote India", "LLM engineer for hire", "AI engineer CV", "Jaspreet Singh resume"],
   alternates: { canonical: `${SITE_URL}/hire` },
   openGraph: {
     images: ["/opengraph-image"],
     type: "profile",
-    title: "Hire an AI Engineer — Jaspreet Singh",
-    description: "AI Engineer with a full-stack background. Open to remote AI Engineer roles.",
+    title: "Hire a Freelance AI Engineer — Jaspreet Singh",
+    description: "Freelance AI Engineer with a full-stack background. Available for direct client projects.",
     url: "/hire",
   },
 };
 
 const FACTS = [
-  { label: "Looking for", value: "AI Engineer roles · remote · full-time or contract" },
+  { label: "Available for", value: "Freelance projects · direct with the client · remote" },
   { label: "Experience", value: "7+ years · 27+ projects delivered" },
   { label: "Location", value: `${about.location} · IST (UTC+5:30)` },
   { label: "Clients served", value: "UK, USA, India and Canada · open to all" },
@@ -40,9 +40,9 @@ export default function HirePage() {
   return (
     <PageShell
       crumbs={[{ label: "hire", href: "/hire" }]}
-      badge="For recruiters"
-      heading="Hiring an AI Engineer?"
-      subheading="Everything you need on one page: what I'm looking for, what I've built, and how to reach me. CV and a call are one click away."
+      badge="Work with me"
+      heading="Need an AI Engineer?"
+      subheading="Everything you need on one page: what I take on, what I've built, and how to reach me. You work directly with me, and a call is one click away. Recruiters are welcome too."
       jsonLdSlots={
         <script
           type="application/ld+json"

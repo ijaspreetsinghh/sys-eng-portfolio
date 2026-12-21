@@ -14,7 +14,7 @@ export function personSchema(siteUrl: string) {
     name: about.name,
     jobTitle: "AI Engineer & Full-Stack Developer",
     description:
-      "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered for clients in the United Kingdom, United States, India and Canada: LLM integration, AI assistants, AI workflows, SaaS platforms, ERP systems and mobile apps. Open to AI Engineer roles and AI projects.",
+      "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered for clients in the United Kingdom, United States, India and Canada: LLM integration, AI assistants, AI workflows, SaaS platforms, ERP systems and mobile apps. Available for freelance AI and software projects.",
     url: siteUrl,
     email: SOCIAL_LINKS.email,
     image: `${siteUrl}/jaspreetsingh.webp`,
@@ -81,9 +81,9 @@ export function personSchema(siteUrl: string) {
     },
     seeks: {
       "@type": "Demand",
-      name: "AI Engineer roles, AI projects and technology partnerships",
+      name: "Freelance AI projects and technology partnerships",
       description:
-        "Open to full-time remote AI Engineer roles, contract AI work, and technology partnerships with businesses that need AI or custom software.",
+        "Available for freelance AI and software projects, long-term client work, and technology partnerships with businesses that need AI or custom software.",
     },
   };
 }
@@ -95,7 +95,7 @@ export function websiteSchema(siteUrl: string) {
     name: "Jaspreet Singh — AI Engineer & Full-Stack Developer",
     url: siteUrl,
     description:
-      "Portfolio of Jaspreet Singh — AI Engineer and full-stack developer specialising in LLM integration, AI workflows, Next.js, Python and Flutter. Open to AI Engineer roles and AI projects.",
+      "Portfolio of Jaspreet Singh — AI Engineer and full-stack developer specialising in LLM integration, AI workflows, Next.js, Python and Flutter. Available for freelance AI and software projects.",
     author: {
       "@type": "Person",
       name: about.name,

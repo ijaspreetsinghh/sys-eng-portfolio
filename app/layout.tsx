@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Poppins, Sora, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import "./motion.css"; // after globals.css so motion rules take precedence
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import SiteAssistant from "@/components/assistant/SiteAssistant";
 import ContactSheet from "@/components/contact/ContactSheet";
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
     template: "%s | Jaspreet Singh",
   },
   description:
-    "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered: LLM integration, AI assistants and AI workflows, SaaS, web and mobile apps for clients in the UK, USA, India and Canada. Open to AI Engineer roles and AI projects worldwide.",
+    "AI Engineer and full-stack developer with 7+ years and 27+ projects delivered: LLM integration, AI assistants and AI workflows, SaaS, web and mobile apps for clients in the UK, USA, India and Canada. Available for freelance AI and software projects worldwide.",
   keywords: [
     // Identity
     "Jaspreet Singh", "Jaspreet Singh developer", "Jaspreet Singh full-stack",
@@ -96,9 +97,9 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${poppins.variable} ${sora.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${poppins.variable} ${sora.variable} ${geistMono.variable} app-html`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="app-body">
         {/* Restores an explicit theme choice before hydration; otherwise CSS follows the OS setting. */}
         <Script id="theme-init" strategy="beforeInteractive">
           {THEME_INIT_SCRIPT}

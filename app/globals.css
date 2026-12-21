@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "./base.css";
 
 /* ── Theme tokens ──
    Follows the OS setting (prefers-color-scheme) by default. An explicit choice from the theme toggle
