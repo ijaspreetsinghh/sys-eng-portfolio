@@ -88,6 +88,7 @@ export type OwnerInput = {
   name: string;
   email: string;
   company: string;
+  building: string;
   budget: string;
   timeline: string;
   message: string;
@@ -101,6 +102,7 @@ export function ownerEmail(i: OwnerInput) {
     ["Name", i.name],
     ["Email", i.email],
     ["Company", i.company || dash],
+    ...(i.building ? ([["Building", i.building]] as [string, string][]) : []),
   ];
   const projectRows: [string, string][] = [["Budget", i.budget || dash], ["Timeline", i.timeline || dash]];
 

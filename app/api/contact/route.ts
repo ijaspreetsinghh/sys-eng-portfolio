@@ -29,6 +29,7 @@ export async function POST(req: NextRequest) {
   const name = str(body.name, 100).replace(/[\r\n]+/g, " ");
   const email = str(body.email, 200).replace(/[\r\n]+/g, "");
   const company = str(body.company, 120).replace(/[\r\n]+/g, " ");
+  const building = str(body.building, 160).replace(/[\r\n]+/g, " ");
   const message = str(body.message, 5000);
   const type = oneOf(str(body.type, 20), TYPE_VALUES);
   const budget = oneOf(str(body.budget, 30), BUDGETS);
@@ -48,7 +49,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Captcha check failed. Please retry the check and send again." }, { status: 400 });
   }
 
-  const mail = ownerEmail({ type, name, email, company, budget, timeline, message });
+  const mail = ownerEmail({ type, name, email, company, building, budget, timeline, message });
   try {
     await getResend().emails.send({
       from: `Portfolio Contact <${OWNER}>`,

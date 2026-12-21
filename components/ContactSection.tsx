@@ -94,6 +94,7 @@ function ContactForm({ captcha }: { captcha: boolean }) {
           name: data.get("name"),
           email: data.get("email"),
           company: data.get("company"),
+          building: data.get("building"),
           type: data.get("type"),
           budget: data.get("budget"),
           timeline: data.get("timeline"),
@@ -215,6 +216,11 @@ function ContactForm({ captcha }: { captcha: boolean }) {
                 {TIMELINES.map((t) => <option key={t} value={t}>{t || "Select…"}</option>)}
               </select>
             </div>
+          </div>
+
+          <div>
+            <label htmlFor="cf-building" style={labelStyle}>What are you building? <span style={{ textTransform: "none", letterSpacing: 0 }}>(optional)</span></label>
+            <input id="cf-building" name="building" type="text" maxLength={160} placeholder="e.g. a booking app for my clinic, an AI assistant for support" style={inputStyle} suppressHydrationWarning />
           </div>
 
           <div>
