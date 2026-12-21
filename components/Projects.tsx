@@ -7,7 +7,7 @@ import Metrics from "@/components/Metrics";
 type Project = (typeof projects)[number];
 
 // Shipped work first (AI first), then early-stage products in their own group. Even counts keep the 2-column grid balanced.
-const SHIPPED_IDS = ["bookdrive", "multi-tenant-erp", "urban-route-nemt", "petspos"];
+const SHIPPED_IDS = ["bookdrive", "site-assistant", "multi-tenant-erp", "urban-route-nemt", "petspos", "gateflow"];
 const BUILDING_IDS = ["looppack", "proofcheck"];
 
 const pick = (ids: string[]) =>

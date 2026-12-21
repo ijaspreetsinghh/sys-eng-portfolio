@@ -13,11 +13,13 @@ export type Article = {
   tags: string[];
   /** Service the article leads to (href in lib/data.ts services). */
   service: { href: string; label: string };
+  /** Unpublished outline. Visible only in `npm run dev`; excluded from the sitemap, feed, search and assistant. */
+  draft?: boolean;
   lead: string;
   body: Block[];
 };
 
-export const articles: Article[] = [
+const allArticles: Article[] = [
   {
     slug: "why-your-ai-bill-spikes",
     title: "Why your AI app's bill spikes (and how to cap it)",
@@ -256,6 +258,53 @@ export const articles: Article[] = [
       },
     ],
   },
-];
+  // ── Drafts: outlines to fill with real numbers, then delete `draft: true` to publish ──
+  {
+    draft: true,
+    slug: "how-i-cut-llm-cost-on-a-production-project",
+    title: "How I cut LLM cost by {{X}}% on {{project}}",
+    description: "{{One sentence: what the product does, the monthly spend before and after, and the single biggest lever.}}",
+    date: "2026-12-21",
+    readMins: 6,
+    tags: ["LLM cost", "AI in production"],
+    service: { href: "/services/ai-product-stabilization", label: "AI Product Stabilisation" },
+    lead: "{{Two sentences: the situation (bill, users, model) and the result in numbers. Lead with the outcome.}}",
+    body: [
+      { type: "h2", text: "The starting point" },
+      { type: "ul", items: ["Monthly model spend: {{$ amount}} for {{N}} requests ({{$ per request}}).", "Model and settings: {{model, context size, output limit}}.", "Why it mattered: {{margin, runway, pricing impact}}."] },
+      { type: "h2", text: "Where the tokens actually went" },
+      { type: "p", text: "{{Paste the per-feature token breakdown. Name the top two cost drivers and their share of spend, e.g. 'history re-sent every turn: {{X}}%'.}}" },
+      { type: "h2", text: "What I changed" },
+      { type: "ul", items: ["{{Change 1: what, why, effect in % of spend}}", "{{Change 2: what, why, effect in % of spend}}", "{{Change 3: what, why, effect in % of spend}}"] },
+      { type: "h2", text: "Result" },
+      { type: "ul", items: ["Cost per request: {{before}} to {{after}}.", "Latency p50 / p95: {{before}} to {{after}}.", "Answer quality: {{how you verified it did not drop, with the test-set size}}."] },
+      { type: "h2", text: "What I would do differently" },
+      { type: "p", text: "{{One honest paragraph.}}" },
+    ],
+  },
+  {
+    draft: true,
+    slug: "how-i-evaluate-an-ai-assistant-before-shipping",
+    title: "How I evaluate an AI assistant before shipping",
+    description: "{{One sentence: the test set, the scoring method, and the pass bar I use before an AI assistant reaches users.}}",
+    date: "2026-12-21",
+    readMins: 7,
+    tags: ["AI evaluation", "AI in production"],
+    service: { href: "/services/ai-development", label: "AI Assistants & Workflows" },
+    lead: "{{Two sentences: why 'it seemed fine in the demo' is not evidence, and what you do instead.}}",
+    body: [
+      { type: "h2", text: "Build the test set first" },
+      { type: "ul", items: ["{{N}} real or realistic questions, split into: answerable from the knowledge base, out of scope, and adversarial.", "Source of the questions: {{support tickets, interviews, logs}}.", "Expected answer or expected refusal written down for each."] },
+      { type: "h2", text: "Score what matters" },
+      { type: "ul", items: ["Grounded: every claim traceable to the source ({{how checked}}).", "Refuses correctly: out-of-scope and injection attempts ({{count}} cases).", "Links and actions valid: {{how validated}}.", "Cost and latency per answer recorded on every run."] },
+      { type: "h2", text: "Set a pass bar and re-run on every change" },
+      { type: "p", text: "{{State the thresholds, e.g. grounded >= {{X}}%, zero invented facts, p95 latency under {{Y}} s, and how the run is automated.}}" },
+      { type: "h2", text: "What the numbers looked like on {{project}}" },
+      { type: "p", text: "{{Results on the test set: size, accuracy, failures found and fixed.}}" },
+    ],
+  },];
+
+/** Published articles. Drafts show only in `npm run dev`, so placeholders never reach production pages, the sitemap or the feed. */
+export const articles: Article[] = allArticles.filter((a) => !a.draft || process.env.NODE_ENV === "development");
 
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);

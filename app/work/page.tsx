@@ -4,6 +4,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ProjectList from "@/components/ProjectList";
 import CTASection from "@/components/CTASection";
+import FeaturedRepos from "@/components/FeaturedRepos";
 import Reveal from "@/components/Reveal";
 import { projects } from "@/lib/data";
 import { safeJsonLd, itemListSchema, breadcrumbSchema } from "@/lib/jsonld";
@@ -103,6 +104,8 @@ export default function WorkPage() {
         <ProjectList basePath="/work" />
       </div>
 
+      <hr className="term" />
+      <FeaturedRepos />
       <hr className="term" />
       <CTASection />
       <hr className="term" />

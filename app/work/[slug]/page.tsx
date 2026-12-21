@@ -7,6 +7,8 @@ import CTASection from "@/components/CTASection";
 import Reveal from "@/components/Reveal";
 import Metrics from "@/components/Metrics";
 import ProjectMedia from "@/components/ProjectMedia";
+import DeepDive from "@/components/DeepDive";
+import { deepDives } from "@/lib/deepdives";
 import { projects } from "@/lib/data";
 import { IN_DEVELOPMENT } from "@/lib/projectStatus";
 import { safeJsonLd, breadcrumbSchema, softwareApplicationSchema } from "@/lib/jsonld";
@@ -57,6 +59,7 @@ export default async function CaseStudy({
   if (!project) notFound();
 
   const inDevelopment = IN_DEVELOPMENT.has(project.id);
+  const deepDive = deepDives[project.id];
   const idx = projects.findIndex((p) => p.id === slug);
   const prev = projects[idx - 1];
   const next = projects[idx + 1];
@@ -223,6 +226,9 @@ export default async function CaseStudy({
             </div>
           </div>
         </Reveal>
+        {/* Technical deep dive (only for projects with an entry in lib/deepdives.ts) */}
+        {deepDive && <DeepDive projectId={project.id} data={deepDive} />}
+
 
         {/* Deployment + CI/CD */}
         {(project.deployment || project.cicd) && (

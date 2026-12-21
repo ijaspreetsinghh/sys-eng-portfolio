@@ -291,6 +291,28 @@ export const projects = [
     role: "Sole architect and developer",
   },
   {
+    id: "site-assistant",
+    index: "01b",
+    name: "Portfolio AI Assistant — Grounded and Cost-Capped",
+    desc: "The AI assistant on this website. It answers only from the site's own content, validates every link it returns, and caps every request. A live, inspectable example of how I build production AI.",
+    tags: ["Next.js", "TypeScript", "Gemini API", "Cloudflare Turnstile"],
+    type: "AI",
+    liveUrl: "https://jaspreetsingh.dev",
+    problem:
+      "Visitors with a business problem rarely know which service or case study fits, and a generic chatbot would invent answers about pricing, clients and availability.",
+    solution:
+      "A site assistant grounded only in this website's own content. It points to the relevant service and case study, drafts a project brief that pre-fills the contact form, and declines what it cannot support.",
+    implementation:
+      "A Next.js API route builds a system prompt from the site's data, calls the Gemini API with a JSON response schema, and validates the output (link allow-list, length caps) before it reaches the page. Rate limits, input caps, a Turnstile check and a fixed output-token ceiling keep cost predictable. Booking requests are handled locally without a model call.",
+    outcome:
+      "Live on this website. Every answer comes from site content, every link is checked against real pages, and each request is capped on input, output and time. The deep dive below shows the architecture and the controls.",
+    futureScope:
+      "An automated evaluation set that runs on every change, a shared rate-limit store for strict limits across server instances, and retrieval if the knowledge base outgrows the prompt.",
+    deployment: "Vercel",
+    cicd: "Git push to Vercel: lint, type-check, build, deploy",
+    businessValue: "Turns a visitor's question into a draft project brief, at a capped and predictable cost per request.",
+    role: "Sole architect and developer",
+  },  {
     id: "multi-tenant-erp",
     index: "02",
     name: "Flexography — Label Manufacturing ERP",
