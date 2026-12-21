@@ -5,6 +5,7 @@ import { SOCIAL_LINKS } from "@/lib/data";
 import { BRIEF_EVENT, BRIEF_HANDOFF_KEY } from "@/lib/assistant/shared";
 import { trackLead } from "@/lib/analytics";
 import CalButton from "@/components/CalButton";
+import Turnstile, { type TurnstileHandle } from "@/components/Turnstile";
 
 type Link = { href: string; label: string };
 type Message = {
@@ -32,6 +33,10 @@ export default function AssistantPanel({ onClose }: { onClose: () => void }) {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState<number | null>(null);
+  // Turnstile check: shown until the server accepts it (it then sets a 30-minute cookie), and again if it asks for another.
+  const [needCaptcha, setNeedCaptcha] = useState(true);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const turnstileRef = useRef<TurnstileHandle>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -58,6 +63,10 @@ export default function AssistantPanel({ onClose }: { onClose: () => void }) {
   async function send(text: string) {
     const content = text.trim();
     if (!content || loading) return;
+    if (needCaptcha && !captchaToken) {
+      setMessages((m) => [...m, { role: "assistant", content: "Please wait for the security check below to finish, then send again.", error: true }]);
+      return;
+    }
     const next: Message[] = [...messages, { role: "user", content }];
     setMessages(next);
     setInput("");
@@ -68,11 +77,17 @@ export default function AssistantPanel({ onClose }: { onClose: () => void }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           page: pathname,
+          captchaToken: needCaptcha ? captchaToken : undefined,
           messages: next.filter((m) => !m.error).map((m) => ({ role: m.role, content: m.content })),
         }),
       });
       const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json.error || "Something went wrong. Please try again.");
+      if (!res.ok) {
+        if (json.code === "captcha") { setNeedCaptcha(true); turnstileRef.current?.reset(); }
+        throw new Error(json.error || "Something went wrong. Please try again.");
+      }
+      setNeedCaptcha(false);
+      setCaptchaToken(null);
       setMessages((m) => [...m, {
         role: "assistant",
         content: json.reply,
@@ -202,6 +217,12 @@ export default function AssistantPanel({ onClose }: { onClose: () => void }) {
           </div>
         )}
       </div>
+
+      {needCaptcha && (
+        <div style={{ padding: "0 14px 8px" }}>
+          <Turnstile ref={turnstileRef} action="assistant" onToken={setCaptchaToken} />
+        </div>
+      )}
 
       {/* Input */}
       <form className="assistant-form" onSubmit={(e) => { e.preventDefault(); send(input); }}>

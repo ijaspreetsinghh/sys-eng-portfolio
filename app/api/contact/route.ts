@@ -2,27 +2,16 @@ import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { ENQUIRY_TYPES, BUDGETS, TIMELINES } from "@/lib/contactFields";
 import { ownerEmail, visitorEmail } from "@/lib/email/templates";
+import { verifyTurnstile, clientIp } from "@/lib/captcha";
 
 let _resend: Resend | null = null;
 function getResend() {
   if (!_resend) _resend = new Resend(process.env.RESEND_API_KEY);
   return _resend;
 }
-const RECAPTCHA_SECRET = process.env.RECAPTCHA_SECRET_KEY ?? "";
 const OWNER = "hi@jaspreetsingh.dev";
 
 const TYPE_VALUES = ENQUIRY_TYPES.map((t) => t.value);
-
-async function verifyCaptcha(token: string): Promise<boolean> {
-  const res = await fetch("https://www.google.com/recaptcha/api/siteverify", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ secret: RECAPTCHA_SECRET, response: token }),
-  });
-  const data = await res.json();
-  // v3 returns a score 0.0–1.0; >= 0.5 is considered human
-  return data.success === true && (data.score ?? 0) >= 0.5;
-}
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const oneOf = <T extends readonly string[]>(v: string, list: T): T[number] => (list.includes(v) ? v : list[0]) as T[number];
@@ -53,10 +42,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
   if (!captchaToken) {
-    return NextResponse.json({ error: "Captcha token missing." }, { status: 400 });
+    return NextResponse.json({ error: "Please complete the captcha check." }, { status: 400 });
   }
-  if (!(await verifyCaptcha(captchaToken))) {
-    return NextResponse.json({ error: "reCAPTCHA verification failed. Please try again." }, { status: 400 });
+  if (!(await verifyTurnstile(captchaToken, clientIp(req)))) {
+    return NextResponse.json({ error: "Captcha check failed. Please retry the check and send again." }, { status: 400 });
   }
 
   const mail = ownerEmail({ type, name, email, company, budget, timeline, message });

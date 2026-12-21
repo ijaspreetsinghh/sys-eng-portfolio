@@ -34,7 +34,8 @@ const AI_WORK_IDS = ["bookdrive", "petspos", "proofcheck", "voicify"];
 
 export default function HirePage() {
   const aiWork = AI_WORK_IDS.map((id) => projects.find((p) => p.id === id)).filter((p): p is (typeof projects)[number] => Boolean(p));
-  const topSkills = skills.slice(0, 4);
+  const HIRE_SKILLS = ["AI / ML", "AI Integration", "Python & Automation", "Backend"];
+  const topSkills = HIRE_SKILLS.map((c) => skills.find((s) => s.category === c)).filter((s): s is (typeof skills)[number] => Boolean(s));
 
   return (
     <PageShell

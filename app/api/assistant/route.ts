@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SYSTEM_PROMPT, sanitizeLinks } from "@/lib/assistant/knowledge";
+import { verifyTurnstile, clientIp } from "@/lib/captcha";
+import { HUMAN_COOKIE, HUMAN_TTL_S, issueToken, verifyToken, cookieOptions } from "@/lib/session";
 
 // ── Limits ──
 const MAX_MESSAGES = 12;          // conversation turns sent to the model
@@ -74,7 +76,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "The assistant is not configured yet." }, { status: 503 });
   }
 
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "unknown";
+  const ip = clientIp(req);
   if (rateLimited(ip)) {
     return NextResponse.json(
       { error: "You've sent a lot of messages. Please wait a few minutes, or reach Jaspreet directly via the contact page." },
@@ -91,6 +93,19 @@ export async function POST(req: NextRequest) {
   const messages = parseMessages(body);
   if (!messages) return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   const page = parsePage(body);
+
+  // Bot protection: a signed "human" cookie from an earlier passed check, or a fresh Turnstile token.
+  let newHumanCookie: string | null = null;
+  if (!verifyToken(req.cookies.get(HUMAN_COOKIE)?.value, "human")) {
+    const captchaToken = (body as { captchaToken?: unknown })?.captchaToken;
+    if (typeof captchaToken !== "string" || !captchaToken || !(await verifyTurnstile(captchaToken.slice(0, 4000), ip))) {
+      return NextResponse.json(
+        { error: "Please complete the security check, then send your message again.", code: "captcha" },
+        { status: 403 }
+      );
+    }
+    newHumanCookie = issueToken("human", HUMAN_TTL_S);
+  }
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -147,7 +162,9 @@ export async function POST(req: NextRequest) {
       ? parsed.suggestions.filter((s): s is string => typeof s === "string" && s.trim().length > 0).map((s) => s.trim().slice(0, 80)).slice(0, 3)
       : [];
 
-    return NextResponse.json({ reply, links: sanitizeLinks(parsed.links), brief, suggestions });
+    const out = NextResponse.json({ reply, links: sanitizeLinks(parsed.links), brief, suggestions });
+    if (newHumanCookie) out.cookies.set(HUMAN_COOKIE, newHumanCookie, cookieOptions(HUMAN_TTL_S));
+    return out;
   } catch (err) {
     const aborted = err instanceof Error && err.name === "AbortError";
     console.error("Assistant request failed:", aborted ? "timeout" : err);

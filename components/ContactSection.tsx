@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { GoogleReCaptchaProvider, useGoogleReCaptcha } from "react-google-recaptcha-v3";
+import Turnstile, { type TurnstileHandle } from "@/components/Turnstile";
 import { SOCIAL_LINKS } from "@/lib/data";
 import Reveal from "@/components/Reveal";
 import { BRIEF_EVENT, BRIEF_HANDOFF_KEY } from "@/lib/assistant/shared";
@@ -49,18 +49,19 @@ function AuroraBeam() {
   );
 }
 
-/* ── Contact form — uses reCAPTCHA v3 hook ── */
+/* ── Contact form — protected by Cloudflare Turnstile ── */
 type FormStatus = "idle" | "sending" | "success" | "error";
 
-function ContactForm() {
-  const { executeRecaptcha } = useGoogleReCaptcha();
+function ContactForm({ captcha }: { captcha: boolean }) {
+  const [token, setToken] = useState<string | null>(null);
+  const turnstileRef = useRef<TurnstileHandle>(null);
   const [status, setStatus] = useState<FormStatus>("idle");
   const [statusMsg, setStatusMsg] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
 
   // Pre-fill the message with a project brief drafted by the site assistant, if one was handed off.
-  // The brief is kept until the message is sent, because this form remounts when reCAPTCHA loads.
+  // The brief is kept until the message is sent, so it survives navigation and remounts.
   useEffect(() => {
     const applyBrief = () => {
       try {
@@ -77,15 +78,14 @@ function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!executeRecaptcha) {
+    if (!token) {
       setStatus("error");
-      setStatusMsg("reCAPTCHA not ready. Please try again.");
+      setStatusMsg("Please wait for the security check to finish, then send again.");
       return;
     }
     const data = new FormData(e.currentTarget);
     setStatus("sending");
     try {
-      const token = await executeRecaptcha("contact_form");
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -110,6 +110,8 @@ function ContactForm() {
     } catch (err: unknown) {
       setStatus("error");
       setStatusMsg(err instanceof Error ? err.message : "Failed to send. Please email me directly.");
+      // Tokens are single-use, so a failed attempt needs a fresh check.
+      turnstileRef.current?.reset();
     }
   };
 
@@ -222,9 +224,11 @@ function ContactForm() {
               onBlur={(e) => (e.target.style.borderColor = "var(--border-bright)")} />
           </div>
 
+          {captcha && <Turnstile ref={turnstileRef} action="contact_form" onToken={setToken} />}
+
           <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
             <button type="submit"
-              disabled={status === "sending" || status === "success"}
+              disabled={status === "sending" || status === "success" || !token}
               className="btn-primary"
               style={{ opacity: status === "success" ? 0.7 : 1 }}>
               {status === "sending" ? "sending…" : status === "success" ? "✓ sent" : "send message →"}
@@ -245,7 +249,7 @@ function ContactForm() {
 }
 
 /* ── Inner grid — left copy + right form ── */
-function ContactInner() {
+function ContactInner({ captcha }: { captcha: boolean }) {
   return (
     <div style={{
       maxWidth: "var(--max-w)",
@@ -309,13 +313,13 @@ function ContactInner() {
 
       {/* Right — form */}
       <Reveal direction="right" delay={100}>
-        <ContactForm />
+        <ContactForm captcha={captcha} />
       </Reveal>
     </div>
   );
 }
 
-/* ── Section wrapper — reCAPTCHA loads lazily when section enters viewport ── */
+/* ── Section wrapper — the captcha loads lazily when the section nears the viewport ── */
 export default function ContactSection() {
   const [mounted, setMounted] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -334,13 +338,7 @@ export default function ContactSection() {
   return (
     <section ref={sectionRef} id="contact" style={{ background: "var(--bg)" }}>
       <AuroraBeam />
-      {mounted ? (
-        <GoogleReCaptchaProvider reCaptchaKey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!}>
-          <ContactInner />
-        </GoogleReCaptchaProvider>
-      ) : (
-        <ContactInner />
-      )}
+      <ContactInner captcha={mounted} />
     </section>
   );
 }

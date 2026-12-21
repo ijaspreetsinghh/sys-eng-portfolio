@@ -172,6 +172,12 @@ export const about = {
       period: "2019",
     },
   ],
+  // Spoken languages. Edit to match your real proficiency.
+  languages: [
+    { name: "English", level: "Professional working proficiency" },
+    { name: "Hindi", level: "Native" },
+    { name: "Punjabi", level: "Native" },
+  ],
   certifications: [
     "JavaScript Algorithms and Data Structures — freeCodeCamp",
     "Front-End Development Libraries — freeCodeCamp",
@@ -892,6 +898,18 @@ export const skills = [
   {
     category: "AI / ML",
     items: ["Google Gemini", "OpenAI API", "LLM Integration", "Prompt Engineering", "Structured Outputs", "AI Cost Control", "On-Device AI", "AI Analytics"],
+  },
+  {
+    category: "AI Integration",
+    items: ["LLM API Integration", "Grounded Assistants", "AI Workflow Automation", "Structured JSON Outputs", "AI in Web & Mobile Apps", "Prompt Versioning", "Token & Cost Budgeting"],
+  },
+  {
+    category: "Python & Automation",
+    items: ["Python", "Automation Scripts", "API Integrations", "Data Processing", "Scheduled Pipelines"],
+  },
+  {
+    category: "Project Management",
+    items: ["Agile Delivery", "Scoping & Estimation", "Sprint Planning", "Roadmapping", "Client Communication", "Risk & Scope Control", "Linear", "Notion"],
   },
   {
     category: "Frontend",

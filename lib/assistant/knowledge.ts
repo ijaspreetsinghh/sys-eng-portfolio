@@ -2,6 +2,7 @@
 // The assistant may only answer from this text, so nothing outside the website is introduced.
 import {
   about,
+  skills,
   projects,
   services,
   industries,
@@ -65,6 +66,10 @@ function buildKnowledge(): string {
   for (const e of about.experience) {
     lines.push(`- ${e.role} at ${e.company} (${e.period}, ${e.location}). ${e.bullets.join(" ")}${e.stack.length ? ` Stack: ${e.stack.join(", ")}.` : ""}`);
   }
+  lines.push("\n## Skills");
+  for (const s of skills) lines.push(`- ${s.category}: ${s.items.join(", ")}`);
+  lines.push(`Languages spoken: ${about.languages.map((l) => `${l.name} (${l.level})`).join(", ")}.`);
+
   lines.push("\n## Education");
   for (const ed of about.education) lines.push(`- ${ed.degree}, ${ed.institution} (${ed.period})`);
   lines.push(`Certifications: ${about.certifications.join("; ")}`);
