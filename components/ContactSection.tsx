@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Turnstile, { type TurnstileHandle } from "@/components/Turnstile";
+import ContactTrigger from "@/components/contact/ContactTrigger";
 import { SOCIAL_LINKS } from "@/lib/data";
 import Reveal from "@/components/Reveal";
 import { BRIEF_EVENT, BRIEF_HANDOFF_KEY } from "@/lib/assistant/shared";
@@ -277,8 +278,13 @@ function ContactInner({ captcha }: { captcha: boolean }) {
             Open to full-time remote roles globally. I&apos;ll respond within 24 hours.
           </p>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <div style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.75rem", display: "flex", alignItems: "center", gap: 14 }}>
+              <span style={{ color: "var(--muted)", minWidth: 60, flexShrink: 0 }}>email</span>
+              <ContactTrigger channel="email" className="link-btn" style={{ color: "var(--green)", fontFamily: "var(--font-geist-mono)", fontSize: "0.75rem" }}>
+                write an email
+              </ContactTrigger>
+            </div>
             {[
-              { label: "email",    href: `mailto:${SOCIAL_LINKS.email}`,  value: SOCIAL_LINKS.email },
               { label: "linkedin", href: SOCIAL_LINKS.linkedin,            value: "jaspreetsinghdev" },
               { label: "github",   href: SOCIAL_LINKS.github,              value: "ijaspreetsinghh" },
             ].map((l) => (

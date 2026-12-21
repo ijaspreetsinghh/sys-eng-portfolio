@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import Reveal from "@/components/Reveal";
-import { services, projects, locations, SOCIAL_LINKS } from "@/lib/data";
+import ContactTrigger from "@/components/contact/ContactTrigger";
+import { services, projects, locations } from "@/lib/data";
 import { safeJsonLd, breadcrumbSchema, locationPageSchema } from "@/lib/jsonld";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
@@ -130,9 +131,9 @@ export default function IndiaPage() {
                 <a href="/contact" className="btn-primary" style={{ width: "100%", justifyContent: "center", marginBottom: 8 }}>
                   Start a conversation
                 </a>
-                <a href={`mailto:${SOCIAL_LINKS.email}`} className="btn-secondary" style={{ width: "100%", justifyContent: "center" }}>
-                  {SOCIAL_LINKS.email}
-                </a>
+                <ContactTrigger channel="email" className="btn-secondary" style={{ width: "100%", justifyContent: "center" }}>
+                  Write an email
+                </ContactTrigger>
               </div>
             </Reveal>
           </aside>

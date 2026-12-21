@@ -1,52 +1,22 @@
 "use client";
-import { useState } from "react";
-import { trackLead } from "@/lib/analytics";
+import ContactTrigger from "@/components/contact/ContactTrigger";
 
-// Spam protection: the handle is never in the server-rendered HTML. It is assembled in the
-// browser only after a visitor clicks, so HTML scrapers and most harvesting bots never see it.
-const PARTS = ["+919876888062"];
-const handle = () => PARTS.join("");
+// The number is never in the page or the JavaScript bundle. It is fetched from /api/reveal
+// only after the visitor passes a Turnstile check inside the dialog.
 
 type Variant = "card" | "inline";
 
 export default function WhatsAppReveal({ variant = "card" }: { variant?: Variant }) {
-  const [shown, setShownState] = useState(false);
-  const setShown = (v: boolean) => {
-    setShownState(v);
-    if (v) trackLead("whatsapp_reveal", { where: variant });
-  };
-  const [copied, setCopied] = useState(false);
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(`@${handle()}`);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch { /* clipboard unavailable */ }
-  }
-
   if (variant === "inline") {
-    return shown ? (
-      <a
-        href={`https://wa.me/${handle()}`}
-        target="_blank"
-        rel="noopener noreferrer nofollow"
+    return (
+      <ContactTrigger
+        channel="whatsapp"
         className="nav-link"
-        style={{ fontSize: "0.82rem", display: "flex", alignItems: "center", gap: 6 }}
-      >
-        <span className="contact-mini-icon" aria-hidden="true">wa</span>
-        @{handle()} ↗
-      </a>
-    ) : (
-      <button
-        type="button"
-        onClick={() => setShown(true)}
-        className="nav-link"
-        style={{ fontSize: "0.82rem", display: "flex", alignItems: "center", gap: 6, background: "none", border: 0, cursor: "pointer", padding: "4px 0" }}
+        style={{ fontSize: "0.82rem", display: "flex", alignItems: "center", gap: 6, background: "none", border: 0, cursor: "pointer", padding: "4px 0", textAlign: "left" }}
       >
         <span className="contact-mini-icon" aria-hidden="true">wa</span>
         WhatsApp
-      </button>
+      </ContactTrigger>
     );
   }
 
@@ -57,25 +27,10 @@ export default function WhatsAppReveal({ variant = "card" }: { variant?: Variant
       </span>
       <div className="contact-option-body">
         <p className="contact-option-title">WhatsApp</p>
-        {shown ? (
-          <>
-            <p className="contact-option-value">@{handle()}</p>
-            <div className="contact-option-actions">
-              <a href={`https://wa.me/${handle()}`} target="_blank" rel="noopener noreferrer nofollow" className="btn-primary btn-sm">
-                Open chat ↗
-              </a>
-              <button type="button" onClick={copy} className="btn-secondary btn-sm">{copied ? "Copied" : "Copy username"}</button>
-            </div>
-            <p className="contact-option-hint">If the link doesn&apos;t open a chat, search @{handle()} in WhatsApp.</p>
-          </>
-        ) : (
-          <>
-            <p className="contact-option-desc">Quick questions and project chats. Hidden from bots until you ask.</p>
-            <div className="contact-option-actions">
-              <button type="button" onClick={() => setShown(true)} className="btn-secondary btn-sm">Show WhatsApp</button>
-            </div>
-          </>
-        )}
+        <p className="contact-option-desc">Quick questions and project chats. Choose a starting message and send.</p>
+        <div className="contact-option-actions">
+          <ContactTrigger channel="whatsapp" className="btn-secondary btn-sm">Message on WhatsApp</ContactTrigger>
+        </div>
       </div>
     </div>
   );

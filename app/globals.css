@@ -2072,3 +2072,48 @@ hr.term { border-top-color: var(--border); }
 .mindset-image-wrap { height: 100%; }
 /* Labels inside articles keep their accent colour (beats `.article p`) */
 .article .takeaways-label { color: var(--accent); }
+
+/* -- Contact dialog (WhatsApp / email) -- */
+.cdlg {
+  border: 1px solid var(--border-bright);
+  border-radius: 12px;
+  padding: 0;
+  background: var(--card);
+  color: var(--fg);
+  width: min(540px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  margin: auto;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 0.35);
+}
+.cdlg::backdrop { background: rgb(0 0 0 / 0.55); backdrop-filter: blur(2px); }
+.cdlg-inner { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+.cdlg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.cdlg-title { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; color: var(--fg); }
+.cdlg-intro { font-size: 0.82rem; color: var(--fg-dim); line-height: 1.55; margin-top: 4px; }
+.cdlg-options { display: grid; gap: 8px; }
+.cdlg-opt {
+  display: flex; flex-direction: column; gap: 2px; text-align: left; cursor: pointer;
+  padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-bright);
+  background: rgb(var(--tint-rgb) / 0.03); color: var(--fg); font: inherit;
+  transition: border-color 0.15s, background 0.15s;
+}
+.cdlg-opt:hover { border-color: rgb(var(--accent-rgb) / 0.5); }
+.cdlg-opt.is-on { border-color: var(--accent); background: rgb(var(--accent-rgb) / 0.08); }
+.cdlg-opt-label { font-size: 0.86rem; font-weight: 600; }
+.cdlg-opt-hint { font-size: 0.74rem; color: var(--fg-dim); }
+.cdlg-label {
+  display: block; margin-bottom: 6px; font-family: var(--font-geist-mono), monospace;
+  font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+}
+.cdlg-field {
+  width: 100%; resize: vertical; background: rgb(var(--tint-rgb) / 0.03);
+  border: 1px solid var(--border-bright); border-radius: 6px; padding: 9px 11px;
+  font-size: 0.82rem; line-height: 1.6; color: var(--fg); font-family: inherit; outline: none;
+}
+.cdlg-field:focus { border-color: rgb(var(--accent-rgb) / 0.5); }
+.cdlg-note { font-size: 0.78rem; color: var(--muted); }
+.cdlg-error { font-size: 0.78rem; color: var(--danger); }
+.cdlg-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.cdlg-actions .btn-primary, .cdlg-actions .btn-secondary { text-decoration: none; }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }

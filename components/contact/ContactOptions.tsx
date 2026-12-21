@@ -1,27 +1,15 @@
 "use client";
-import { useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { SOCIAL_LINKS } from "@/lib/data";
 import { OPEN_ASSISTANT_EVENT } from "@/lib/assistant/shared";
 import WhatsAppReveal from "@/components/contact/WhatsAppReveal";
-import { trackLead } from "@/lib/analytics";
+import ContactTrigger from "@/components/contact/ContactTrigger";
 
 const CalButton = dynamic(() => import("@/components/CalButton"), { ssr: false });
 
 /** Every way to reach Jaspreet, in one grid. Used on /contact and in the "Let's talk" panel. */
 export default function ContactOptions({ onNavigate, compact = false }: { onNavigate?: () => void; compact?: boolean }) {
-  const [copied, setCopied] = useState(false);
-
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(SOCIAL_LINKS.email);
-      trackLead("email_copy");
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch { /* clipboard unavailable */ }
-  }
-
   return (
     <div className={`contact-options${compact ? " is-compact" : ""}`}>
       {/* Book a call */}
@@ -43,10 +31,9 @@ export default function ContactOptions({ onNavigate, compact = false }: { onNavi
         <span className="contact-icon" aria-hidden="true">@</span>
         <div className="contact-option-body">
           <p className="contact-option-title">Email</p>
-          <p className="contact-option-value">{SOCIAL_LINKS.email}</p>
+          <p className="contact-option-desc">Choose a starting message and send. I reply within 24 hours.</p>
           <div className="contact-option-actions">
-            <a href={`mailto:${SOCIAL_LINKS.email}`} className="btn-secondary btn-sm">Write email</a>
-            <button type="button" onClick={copyEmail} className="btn-ghost btn-sm">{copied ? "Copied" : "Copy"}</button>
+            <ContactTrigger channel="email" className="btn-secondary btn-sm">Write an email</ContactTrigger>
           </div>
         </div>
       </div>

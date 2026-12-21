@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { SOCIAL_LINKS } from "@/lib/data";
 import { BRIEF_EVENT, BRIEF_HANDOFF_KEY } from "@/lib/assistant/shared";
 import { trackLead } from "@/lib/analytics";
 import CalButton from "@/components/CalButton";
+import ContactTrigger from "@/components/contact/ContactTrigger";
 import Turnstile, { type TurnstileHandle } from "@/components/Turnstile";
 
 type Link = { href: string; label: string };
@@ -263,7 +263,7 @@ export default function AssistantPanel({ onClose }: { onClose: () => void }) {
       <div className="assistant-footer">
         <span>AI answers are based on this website and may be imperfect.</span>
         <span>
-          <a href="/contact" onClick={onClose}>Contact</a> · <a href={`mailto:${SOCIAL_LINKS.email}`}>Email</a>
+          <a href="/contact" onClick={onClose}>Contact</a> · <ContactTrigger channel="email" className="link-btn" style={{ textDecoration: "underline" }}>Email</ContactTrigger>
         </span>
       </div>
     </div>

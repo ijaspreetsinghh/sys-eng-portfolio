@@ -3,6 +3,8 @@
 // ─────────────────────────────────────────────
 export const SOCIAL_LINKS = {
   linkedin: "https://www.linkedin.com/in/jaspreetsinghdev/",
+  // Clients open this profile section and use "Recommend" to write one.
+  linkedinRecommend: "https://www.linkedin.com/in/jaspreetsinghdev/details/recommendations/",
   email: "hi@jaspreetsingh.dev",
   github: "https://github.com/ijaspreetsinghh",
   instagram: "https://instagram.com/jaspr0789",

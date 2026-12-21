@@ -4,6 +4,8 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
 import Reveal from "@/components/Reveal";
+import RecommendCard from "@/components/RecommendCard";
+import ContactTrigger from "@/components/contact/ContactTrigger";
 import { about, SOCIAL_LINKS, studio } from "@/lib/data";
 import { safeJsonLd, profilePageSchema, breadcrumbSchema } from "@/lib/jsonld";
 
@@ -315,12 +317,22 @@ export default function AboutPage() {
 
         <hr className="term" style={{ marginBottom: 48 }} />
 
+        {/* Recommend */}
+        <div style={{ marginBottom: 56 }}>
+          <Reveal direction="up">
+            <RecommendCard />
+          </Reveal>
+        </div>
+        <hr className="term" style={{ marginBottom: 48 }} />
         {/* Contact */}
         <div style={{ marginBottom: 16 }}>
           <p className="section-label" style={{ marginBottom: 20 }}>Contact</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            <div style={{ fontFamily: "var(--font-geist-mono), monospace", fontSize: "0.8rem", display: "flex", gap: 16, flexWrap: "wrap" }}>
+              <span style={{ color: "var(--muted)", minWidth: 72 }}>email</span>
+              <ContactTrigger channel="email" className="link-btn" style={{ color: "var(--green)" }}>write an email</ContactTrigger>
+            </div>
             {[
-              { label: "email", value: SOCIAL_LINKS.email, href: `mailto:${SOCIAL_LINKS.email}` },
               { label: "github", value: "github.com/ijaspreetsinghh", href: SOCIAL_LINKS.github },
               { label: "linkedin", value: "linkedin.com/in/jaspreetsinghdev", href: SOCIAL_LINKS.linkedin },
             ].map((c) => (

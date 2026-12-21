@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import Reveal from "@/components/Reveal";
-import { services, projects, locations, SOCIAL_LINKS } from "@/lib/data";
+import ContactTrigger from "@/components/contact/ContactTrigger";
+import { services, projects, locations } from "@/lib/data";
 import { safeJsonLd, breadcrumbSchema, locationPageSchema } from "@/lib/jsonld";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
@@ -51,14 +52,13 @@ export default function HoshiarpurPage() {
         relatedProjects={projects.filter((p) => ["multi-tenant-erp", "sanandin-infotech", "vision-immigration"].includes(p.id))}
         remoteNote="Most of my projects run fully remotely — video calls, async communication, and shared tools. For clients in Hoshiarpur and the surrounding area, in-person meetings are available when genuinely useful."
         areasServed={["Hoshiarpur", "Tanda", "Garhshankar", "Mukerian", "Dasuya", "Phagwara", "Nawanshahr"]}
-        contact={SOCIAL_LINKS.email}
       />
     </PageShell>
   );
 }
 
 function LocationPageBody({
-  cityName, region, whoIHelp, servicesAvailable, relatedProjects, remoteNote, areasServed, contact,
+  cityName, region, whoIHelp, servicesAvailable, relatedProjects, remoteNote, areasServed,
 }: {
   cityName: string;
   region: string;
@@ -67,7 +67,6 @@ function LocationPageBody({
   relatedProjects: typeof projects;
   remoteNote: string;
   areasServed: string[];
-  contact: string;
 }) {
   return (
     <div style={{ maxWidth: "var(--max-w)", margin: "0 auto", padding: "56px var(--px)" }}>
@@ -165,9 +164,9 @@ function LocationPageBody({
               <a href="/contact" className="btn-primary" style={{ width: "100%", justifyContent: "center", marginBottom: 8 }}>
                 Get in touch
               </a>
-              <a href={`mailto:${contact}`} className="btn-secondary" style={{ width: "100%", justifyContent: "center" }}>
-                {contact}
-              </a>
+              <ContactTrigger channel="email" className="btn-secondary" style={{ width: "100%", justifyContent: "center" }}>
+                Write an email
+              </ContactTrigger>
             </div>
           </Reveal>
         </aside>

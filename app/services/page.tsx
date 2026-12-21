@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import Reveal from "@/components/Reveal";
+import RecommendCard from "@/components/RecommendCard";
 import { services } from "@/lib/data";
 import { safeJsonLd, breadcrumbSchema, professionalServiceSchema } from "@/lib/jsonld";
 
@@ -185,6 +186,11 @@ export default function ServicesPage() {
                 </div>
               ))}
             </div>
+          </div>
+        </Reveal>
+        <Reveal direction="up">
+          <div style={{ marginTop: 32 }}>
+            <RecommendCard />
           </div>
         </Reveal>
       </div>

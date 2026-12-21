@@ -5,6 +5,7 @@ import { SOCIAL_LINKS, studio } from "@/lib/data";
 import Reveal from "@/components/Reveal";
 import Logo from "@/components/Logo";
 import WhatsAppReveal from "@/components/contact/WhatsAppReveal";
+import ContactTrigger from "@/components/contact/ContactTrigger";
 
 const CalButton = dynamic(() => import("@/components/CalButton"), { ssr: false });
 
@@ -22,11 +23,12 @@ const navLinks = [
   { label: "Contact",   href: "/contact" },
 ];
 
-const connectLinks = [
-  { label: "GitHub",    href: SOCIAL_LINKS.github,               icon: "gh" },
-  { label: "LinkedIn",  href: SOCIAL_LINKS.linkedin,              icon: "in" },
-  { label: "Email",     href: `mailto:${SOCIAL_LINKS.email}`,     icon: "@" },
-  { label: "Instagram", href: SOCIAL_LINKS.instagram,             icon: "ig" },
+const connectLinks: { label: string; href?: string; icon: string; channel?: "email" }[] = [
+  { label: "GitHub",    href: SOCIAL_LINKS.github,   icon: "gh" },
+  { label: "LinkedIn",  href: SOCIAL_LINKS.linkedin, icon: "in" },
+  { label: "Recommend me", href: SOCIAL_LINKS.linkedinRecommend, icon: "★" },
+  { label: "Email",     icon: "@", channel: "email" }, // opens the email dialog (Turnstile-protected)
+  { label: "Instagram", href: SOCIAL_LINKS.instagram, icon: "ig" },
 ];
 
 export default function Footer() {
@@ -98,34 +100,50 @@ export default function Footer() {
               Connect
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              {connectLinks.map((l) => (
+              {connectLinks.map((l) => {
+                const badge = (
+                  <>
+                    <span style={{
+                      fontFamily: "var(--font-geist-mono)",
+                      fontSize: "0.6rem",
+                      color: "var(--green)",
+                      background: "rgb(var(--accent-rgb) / 0.08)",
+                      border: "1px solid rgb(var(--accent-rgb) / 0.15)",
+                      width: 18,
+                      height: 18,
+                      borderRadius: 3,
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexShrink: 0,
+                    }}>
+                      {l.icon}
+                    </span>
+                    {l.label}
+                  </>
+                );
+                return l.channel ? (
+                  <ContactTrigger
+                    key={l.label}
+                    channel={l.channel}
+                    className="nav-link link-btn"
+                    style={{ fontSize: "0.82rem", display: "flex", alignItems: "center", gap: 6 }}
+                  >
+                    {badge}
+                  </ContactTrigger>
+                ) : (
                 <a
                   key={l.label}
                   href={l.href}
-                  target={l.href.startsWith("http") ? "_blank" : undefined}
-                  rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  target={l.href!.startsWith("http") ? "_blank" : undefined}
+                  rel={l.href!.startsWith("http") ? "noopener noreferrer" : undefined}
                   className="nav-link"
                   style={{ fontSize: "0.82rem", display: "flex", alignItems: "center", gap: 6 }}
                 >
-                  <span style={{
-                    fontFamily: "var(--font-geist-mono)",
-                    fontSize: "0.6rem",
-                    color: "var(--green)",
-                    background: "rgb(var(--accent-rgb) / 0.08)",
-                    border: "1px solid rgb(var(--accent-rgb) / 0.15)",
-                    width: 18,
-                    height: 18,
-                    borderRadius: 3,
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flexShrink: 0,
-                  }}>
-                    {l.icon}
-                  </span>
-                  {l.label}
+                  {badge}
                 </a>
-              ))}
+                );
+              })}
               <WhatsAppReveal variant="inline" />
               <a
                 href="/jaspreetcv.pdf"
