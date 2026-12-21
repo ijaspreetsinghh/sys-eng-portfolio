@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: "Mobile App Development — iOS & Android with Flutter",
   description:
     "Cross-platform mobile app development by Jaspreet Singh — Flutter iOS and Android apps, React Native, offline-first architecture, and Play Store / App Store deployment. India and worldwide.",
-  keywords: ["mobile app development India", "Flutter developer India", "iOS Android app developer", "cross-platform app development", "Flutter developer Punjab", "mobile app developer Hoshiarpur"],
   alternates: { canonical: `${SITE_URL}/services/mobile-app-development` },
   openGraph: {
     images: ["/services/opengraph-image"],

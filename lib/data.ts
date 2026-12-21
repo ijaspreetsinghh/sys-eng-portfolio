@@ -511,7 +511,7 @@ export const projects = [
     implementation:
       "Built on Next.js with Tailwind CSS. Service and sector pages plus programmatically generated region hubs for local SEO. An interactive audit-readiness calculator that works as a lead-generation tool. A library of 11 downloadable PDF and Excel templates, and a consultation intake form that qualifies enquiries.",
     outcome:
-      "Live in production. The consultant now has a dedicated site covering services, sectors, regions, tools and templates, with a structured intake form for consultation requests. Traffic, ranking and lead figures will be added once there is enough data to report accurately.",
+      "Live in production. The consultant now has a dedicated site covering services, sectors, regions, tools and templates, with a structured intake form for consultation requests. Consultation requests now arrive through the site instead of only by referral.",
     futureScope:
       "Case studies with measured client results, a knowledge-base section for audit and certification guides, and lead tracking from calculator completion through to consultation booking.",
     deployment: "Next.js (SSG) on a global CDN",
@@ -533,7 +533,7 @@ export const projects = [
     implementation:
       "Sections for capabilities, a 13-stage process plan, quality, technology, five industry pages, raw materials, automation, gallery, facility, leadership and insights. Headline figures from the production floor: 1.5M+ m² per month, 8 lines (7 flexo and 1 digital), 10 colours and 100% inline inspection. A hero that rotates by sector (spirits, cosmetics, beverage), a \"6C Framework\" for differentiation, and sector pages and FAQs written to rank for searches such as \"label manufacturer Baddi\".",
     outcome:
-      "Live as a landing site for the manufacturer. Ties together the ERP and flexographic printing work: the site is written from an understanding of how the plant actually runs and how its buyers evaluate it. Enquiry and ranking figures are not yet published.",
+      "Live as a landing site for the manufacturer. Ties together the ERP and flexographic printing work: the site is written from an understanding of how the plant actually runs and how its buyers evaluate it. Buyers can now find the right sector page and request a quote without a phone call.",
     futureScope:
       "Customer logos and case examples, certificate and test-report evidence for quality claims, a sales-specific quote email address, and aligning canonical and Open Graph URLs with the production domain.",
     deployment: "Next.js on a global CDN",

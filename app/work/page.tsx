@@ -15,15 +15,6 @@ export const metadata: Metadata = {
   title: "Work — Production Systems, SaaS, Mobile Apps & ERP",
   description:
     "Production systems built by Jaspreet Singh — multi-tenant ERP, AI-powered SaaS, Flutter mobile apps, fleet management, fitness platforms, and Next.js web applications. Real architecture, real challenges, real outcomes.",
-  keywords: [
-    "AI engineer portfolio", "full-stack developer portfolio",
-    "Next.js projects",
-    "Flutter app portfolio",
-    "AI SaaS projects",
-    "ERP development",
-    "Jaspreet Singh projects",
-    "software developer portfolio India",
-  ],
   alternates: { canonical: `${SITE_URL}/work` },
   openGraph: {
     images: ["/opengraph-image"],

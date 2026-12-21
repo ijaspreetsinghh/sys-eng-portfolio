@@ -13,7 +13,6 @@ export const metadata: Metadata = {
   title: "Software Developer Hoshiarpur — Custom Software, Web & Mobile Apps",
   description:
     "Jaspreet Singh — full-stack developer and founder based in Hoshiarpur, Punjab. Custom software development, web development, SaaS, ERP, and mobile apps for businesses in Hoshiarpur and Punjab.",
-  keywords: ["software developer Hoshiarpur", "web developer Hoshiarpur", "software development company Hoshiarpur", "custom software Hoshiarpur", "mobile app developer Hoshiarpur", "full stack developer Hoshiarpur Punjab"],
   alternates: { canonical: `${SITE_URL}/locations/hoshiarpur` },
   openGraph: {
     images: ["/opengraph-image"],

@@ -14,18 +14,6 @@ export const metadata: Metadata = {
   title: "Tech Stack — Next.js, Flutter, DevOps & AI",
   description:
     "Full technical stack of Jaspreet Singh — Next.js, React, TypeScript, Flutter, Python, Node.js, PostgreSQL, Supabase, Docker, GitHub Actions, and AI integration. Available for hire.",
-  keywords: [
-    "Next.js developer stack",
-    "Flutter developer skills",
-    "full-stack developer tools",
-    "React TypeScript developer",
-    "DevOps engineer skills",
-    "AI integration developer",
-    "PostgreSQL Supabase developer",
-    "Node.js Python developer",
-    "GitHub Actions CI/CD",
-    "Jaspreet Singh tech stack",
-  ],
   alternates: { canonical: `${SITE_URL}/stack` },
   openGraph: {
     images: ["/opengraph-image"],

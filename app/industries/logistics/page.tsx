@@ -13,7 +13,6 @@ export const metadata: Metadata = {
   title: "Software Development for Logistics & Transport — Fleet Management & Dispatch",
   description:
     "Fleet management, real-time tracking, and dispatch software for logistics and transport businesses. Cross-platform mobile apps for drivers, admins, and passengers. Jaspreet Singh.",
-  keywords: ["logistics software development India", "fleet management software", "transport management system developer", "dispatch software developer", "real-time tracking app developer India"],
   alternates: { canonical: `${SITE_URL}/industries/logistics` },
   openGraph: {
     images: ["/opengraph-image"],

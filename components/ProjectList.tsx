@@ -97,9 +97,9 @@ export default function ProjectList({ basePath = "/work" }: Props) {
                     )}
                   </div>
 
-                  <h3 style={{ fontSize: "1rem", fontWeight: 600, color: "var(--fg)", marginBottom: 6 }}>
+                  <h2 style={{ fontSize: "1rem", fontWeight: 600, color: "var(--fg)", marginBottom: 6 }}>
                     {p.name}
-                  </h3>
+                  </h2>
                   <p style={{ fontSize: "0.83rem", color: "var(--fg-dim)", lineHeight: 1.6, marginBottom: 12 }}>
                     {p.desc}
                   </p>

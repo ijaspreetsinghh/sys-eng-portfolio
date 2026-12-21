@@ -1,5 +1,5 @@
 "use client";
-import dynamic from "next/dynamic";
+import CalButton from "@/components/CalButton";
 import Link from "next/link";
 import { SOCIAL_LINKS, studio } from "@/lib/data";
 import Reveal from "@/components/Reveal";
@@ -7,7 +7,6 @@ import Logo from "@/components/Logo";
 import WhatsAppReveal from "@/components/contact/WhatsAppReveal";
 import ContactTrigger from "@/components/contact/ContactTrigger";
 
-const CalButton = dynamic(() => import("@/components/CalButton"), { ssr: false });
 
 const YEAR = new Date().getFullYear();
 

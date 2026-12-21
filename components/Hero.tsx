@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import AskAssistantButton from "@/components/assistant/AskAssistantButton";
-import CalButtonLazy from "@/components/CalButtonLazy";
+import CalButton from "@/components/CalButton";
 import { studio } from "@/lib/data";
 
 const guardrails = ["Grounded answers", "Cost-capped", "Validated links"];
@@ -31,7 +31,7 @@ export default function Hero() {
           </p>
 
           <div className="fade-in-3 hero-ctas">
-            <CalButtonLazy className="btn-primary btn-lg" label="Book a free 30-min call" style={{}} />
+            <CalButton className="btn-primary btn-lg" label="Book a free 30-min call" style={{}} />
             <Link href="/contact" className="btn-secondary btn-lg">Start a conversation</Link>
           </div>
 

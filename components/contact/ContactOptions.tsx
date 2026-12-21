@@ -1,12 +1,11 @@
 "use client";
-import dynamic from "next/dynamic";
+import CalButton from "@/components/CalButton";
 import Link from "next/link";
 import { SOCIAL_LINKS } from "@/lib/data";
 import { OPEN_ASSISTANT_EVENT } from "@/lib/assistant/shared";
 import WhatsAppReveal from "@/components/contact/WhatsAppReveal";
 import ContactTrigger from "@/components/contact/ContactTrigger";
 
-const CalButton = dynamic(() => import("@/components/CalButton"), { ssr: false });
 
 /** Every way to reach Jaspreet, in one grid. Used on /contact and in the "Let's talk" panel. */
 export default function ContactOptions({ onNavigate, compact = false }: { onNavigate?: () => void; compact?: boolean }) {

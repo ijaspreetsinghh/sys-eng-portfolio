@@ -33,7 +33,6 @@ export async function generateMetadata({
   return {
     title: `${project.name} — Case Study`,
     description: `${project.desc} Built by Jaspreet Singh. ${project.businessValue ?? ""}`.trim(),
-    keywords: [...project.tags, "case study", "Jaspreet Singh", project.type, "software developer India"],
     alternates: { canonical: `${SITE_URL}/work/${slug}` },
     openGraph: {
       type: "article",

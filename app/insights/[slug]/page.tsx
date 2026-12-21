@@ -27,7 +27,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: a.title,
     description: a.description,
-    keywords: [...a.tags, "AI Engineer", "Jaspreet Singh"],
     openGraph: {
       type: "article",
       title: a.title,

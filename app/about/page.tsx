@@ -16,11 +16,6 @@ export const metadata: Metadata = {
   title: "About — Jaspreet Singh, AI Engineer & Full-Stack Developer",
   description:
     `Jaspreet Singh — AI Engineer and full-stack developer with ${YEARS_AND_PROJECTS} delivered: LLM integration, AI workflows, SaaS, web and mobile apps for clients in the UK, USA, India and Canada. Available for freelance and direct client projects.`,
-  keywords: [
-    "Jaspreet Singh developer", "AI Engineer India", "AI engineer portfolio", "full-stack developer Punjab India",
-    "software developer founder India", "hire full-stack developer",
-    "remote software engineer India", "Next.js Flutter developer",
-  ],
   alternates: { canonical: `${SITE_URL}/about` },
   openGraph: {
     images: ["/opengraph-image"],
@@ -155,15 +150,15 @@ export default function AboutPage() {
         <Reveal direction="up">
           <div style={{ marginBottom: 48 }}>
             <div className="grid-2" style={{ marginBottom: 24 }}>
-              <div style={{ padding: "20px", background: "var(--card)", border: "1px solid var(--border)", borderRadius: 8 }}>
-                <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", color: "var(--muted)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 8 }}>For recruiters &amp; teams</p>
-                <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.7 }}>AI Engineer with a full-stack foundation: {YEARS_AND_PROJECTS} across web, mobile and backend, now focused on LLM integration, AI assistants and AI workflows in production. Also open to the right remote AI Engineer role. Experienced with the Gemini and OpenAI APIs, Python, Next.js, TypeScript, PostgreSQL, Flutter and production DevOps.</p>
-                <a href="/jaspreetcv.pdf" download className="btn-secondary" style={{ marginTop: 14, fontSize: "0.75rem" }}>↓ Download Resume</a>
-              </div>
               <div style={{ padding: "20px", background: "rgb(var(--accent-rgb) / 0.03)", border: "1px solid rgb(var(--accent-rgb) / 0.12)", borderRadius: 8 }}>
                 <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", color: "var(--green)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 8 }}>For businesses</p>
                 <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.7 }}>I take projects from idea to production — architecture, development, deployment, and maintenance. I add AI where it pays off, and I take over half-built AI products to make them stable, cost-optimised and easy to use.</p>
                 <a href="/contact" className="btn-primary" style={{ marginTop: 14, fontSize: "0.75rem" }}>Start a conversation</a>
+              </div>
+              <div style={{ padding: "20px", background: "var(--card)", border: "1px solid var(--border)", borderRadius: 8 }}>
+                <p style={{ fontFamily: "var(--font-geist-mono)", fontSize: "0.62rem", color: "var(--muted)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 8 }}>For recruiters &amp; teams</p>
+                <p style={{ fontSize: "0.87rem", color: "var(--fg-dim)", lineHeight: 1.7 }}>AI Engineer with a full-stack foundation: {YEARS_AND_PROJECTS} across web, mobile and backend, now focused on LLM integration, AI assistants and AI workflows in production. Also open to the right remote AI Engineer role. Experienced with the Gemini and OpenAI APIs, Python, Next.js, TypeScript, PostgreSQL, Flutter and production DevOps.</p>
+                <a href="/jaspreetcv.pdf" download className="btn-secondary" style={{ marginTop: 14, fontSize: "0.75rem" }}>↓ Download Resume</a>
               </div>
             </div>
           </div>

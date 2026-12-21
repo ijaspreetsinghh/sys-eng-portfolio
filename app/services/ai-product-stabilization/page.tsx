@@ -13,10 +13,6 @@ export const metadata: Metadata = {
   title: "AI Product Stabilisation — Fix Half-Built AI Apps, Control LLM Costs",
   description:
     "Jaspreet Singh takes over partially developed AI products and makes them production-ready: predictable LLM costs with no billing spikes, reliable structured answers, graceful failures, and a user-friendly experience. India and worldwide.",
-  keywords: [
-    "AI product stabilization", "fix AI app", "finish AI MVP", "LLM cost optimization",
-    "reduce OpenAI bill", "Gemini API cost control", "AI app rescue", "production AI engineer India",
-  ],
   alternates: { canonical: `${SITE_URL}/services/ai-product-stabilization` },
   openGraph: {
     images: ["/services/opengraph-image"],

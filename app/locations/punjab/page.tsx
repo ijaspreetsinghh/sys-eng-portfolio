@@ -13,13 +13,6 @@ export const metadata: Metadata = {
   title: "Software Developer Punjab — Custom Software, SaaS, ERP & Mobile Apps",
   description:
     "Jaspreet Singh — full-stack developer and founder serving businesses across Punjab. Custom software development, web development, SaaS platforms, ERP systems, and mobile app development.",
-  keywords: [
-    "software developer Punjab", "software development company Punjab", "full stack developer Punjab",
-    "web development company Punjab", "ERP development Punjab", "mobile app development Punjab",
-    "custom software development Punjab", "SaaS development Punjab", "business automation Punjab",
-    "software developer Ludhiana", "software developer Jalandhar", "software developer Chandigarh",
-    "software developer Amritsar",
-  ],
   alternates: { canonical: `${SITE_URL}/locations/punjab` },
   openGraph: {
     images: ["/opengraph-image"],

@@ -13,7 +13,6 @@ export const metadata: Metadata = {
   title: "Hire a Freelance AI Engineer — Jaspreet Singh (Remote, India)",
   description:
     `Work directly with Jaspreet Singh, a freelance AI Engineer with a full-stack background, ${YEARS_AND_PROJECTS}. LLM integration, AI workflows, Next.js, Python. Also open to the right remote role. CV, LinkedIn and call booking.`,
-  keywords: ["hire freelance AI engineer", "AI Engineer remote India", "LLM engineer for hire", "AI engineer CV", "Jaspreet Singh resume"],
   alternates: { canonical: `${SITE_URL}/hire` },
   openGraph: {
     images: ["/opengraph-image"],

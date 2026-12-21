@@ -84,7 +84,7 @@ export default function ServiceDetail({
           {relatedProjects.length > 0 && (
             <Reveal direction="up" delay={60}>
               <div className="section-gap" style={{ marginBottom: 36 }}>
-                <p className="section-label" style={{ marginBottom: 14 }}>Related work</p>
+                <h2 className="section-label" style={{ marginBottom: 14 }}>Related work</h2>
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                   {relatedProjects.map((p) => (
                     <a key={p.id} href={`/work/${p.id}`} className="project-card">

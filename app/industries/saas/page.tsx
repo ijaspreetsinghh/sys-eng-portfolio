@@ -13,7 +13,6 @@ export const metadata: Metadata = {
   title: "SaaS & Software Product Development — Multi-Tenant Platforms & AI Features",
   description:
     "SaaS product development by Jaspreet Singh — multi-tenant architecture, AI features, billing, and production-grade engineering for software products. India and worldwide.",
-  keywords: ["SaaS development India", "software product development", "multi-tenant SaaS developer", "AI SaaS development India", "SaaS product engineer"],
   alternates: { canonical: `${SITE_URL}/industries/saas` },
   openGraph: {
     images: ["/opengraph-image"],

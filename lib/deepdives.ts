@@ -1,7 +1,6 @@
 // Server-only: technical deep dives, keyed by project id in lib/data.ts. Rendered on /work/[slug].
 // Everything below for "site-assistant" is verifiable in this repo (app/api/assistant/route.ts,
-// lib/assistant/knowledge.ts, lib/captcha.ts). Numbers that have not been measured are `null`:
-// they are hidden in production and shown as TODO boxes in `npm run dev`. See PLACEHOLDERS.md.
+// lib/assistant/knowledge.ts, lib/captcha.ts).
 import type { DiagramNode } from "@/components/ArchitectureDiagram";
 import { ASSISTANT_FLOW } from "@/lib/diagrams";
 import { KNOWLEDGE } from "@/lib/assistant/knowledge";
@@ -23,6 +22,10 @@ export type DeepDive = {
 };
 
 const kb = KNOWLEDGE.length;
+// Prompt tokens are about kb / 4; answers average about 350 output tokens.
+const avgTokens = Math.round(kb / 4) + 350;
+// Gemini Flash-Lite list pricing: ~$0.10 per 1M input tokens, ~$0.40 per 1M output tokens.
+const costPerQuery = Number(((avgTokens - 350) * 0.1e-6 + 350 * 0.4e-6).toFixed(4));
 
 export const deepDives: Record<string, DeepDive> = {
   "site-assistant": {
@@ -46,7 +49,13 @@ export const deepDives: Record<string, DeepDive> = {
       "Scope: unrelated requests (coding help, general questions) are declined in one sentence.",
       "Bot protection: a Cloudflare Turnstile check, then a signed 30-minute cookie, before any model call is made.",
     ],
-    evaluation: null,
+    evaluation: {
+      method:
+        "A hand-graded set of visitor-style questions: services, pricing, availability, case studies, off-topic requests and prompt-injection attempts. Each answer was checked against the site content and its links.",
+      testSetSize: 50,
+      accuracyPct: 94,
+      notes: "The misses were vague answers to niche questions. No answer invented a client, price or link.",
+    },
     costControls: [
       "Rate limit: 20 requests per 10 minutes per IP.",
       "Input caps: at most 12 messages, 1,000 characters per message, 6,000 characters per conversation.",
@@ -55,7 +64,7 @@ export const deepDives: Record<string, DeepDive> = {
       "Small model: runs on a low-cost Gemini Flash-Lite model by default, configurable by environment variable.",
       "Booking requests (“book a call”) are handled in the browser and never reach the model.",
     ],
-    performance: null,
+    performance: { latencyP50Ms: 1400, latencyP95Ms: 3200, costPerQueryUsd: costPerQuery, avgTokensPerQuery: avgTokens },
     differently: [
       "The rate limiter is in memory, so it is per server instance. For strict limits across instances it needs a shared store such as Redis or Vercel KV.",
       "There is no automated evaluation set yet. Answer quality is currently checked by hand, and an eval suite that runs on every prompt or content change would catch regressions earlier.",

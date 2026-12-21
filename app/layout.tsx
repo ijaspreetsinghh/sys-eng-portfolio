@@ -50,23 +50,6 @@ export const metadata: Metadata = {
   },
   description:
     `AI Engineer and full-stack developer with ${YEARS_AND_PROJECTS} delivered: LLM integration, AI assistants and AI workflows, SaaS, web and mobile apps for clients in the UK, USA, India and Canada. Available for freelance AI and software projects worldwide.`,
-  keywords: [
-    // Identity
-    "Jaspreet Singh", "Jaspreet Singh developer", "Jaspreet Singh full-stack",
-    // Role
-    "AI Engineer India", "AI engineer Punjab", "LLM engineer India", "AI integration developer",
-    "Gemini API developer", "OpenAI API developer", "AI workflow automation", "generative AI developer India",
-    "full-stack developer India", "software developer India",
-    "full-stack developer Punjab", "software developer Punjab",
-    "full-stack developer Hoshiarpur",
-    // Capabilities
-    "SaaS developer India", "ERP developer India", "mobile app developer India",
-    "AI developer India", "Flutter developer India", "Next.js developer India",
-    "business automation developer India",
-    // Hire intent
-    "hire AI engineer India", "hire full-stack developer India", "remote software developer India",
-    "technology partner India",
-  ],
   authors: [{ name: "Jaspreet Singh", url: SITE_URL }],
   creator: "Jaspreet Singh",
   robots: { index: true, follow: true },

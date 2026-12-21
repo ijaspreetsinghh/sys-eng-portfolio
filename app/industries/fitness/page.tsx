@@ -13,7 +13,6 @@ export const metadata: Metadata = {
   title: "Software Development for Fitness & Wellness — Gym Management & Coaching Platforms",
   description:
     "Fitness platform and gym management software by Jaspreet Singh — coaching dashboards, member tracking, mobile apps, and membership management. India and worldwide.",
-  keywords: ["fitness software development", "gym management software India", "fitness app developer", "coaching platform developer", "fitness SaaS development India"],
   alternates: { canonical: `${SITE_URL}/industries/fitness` },
   openGraph: {
     images: ["/opengraph-image"],

@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: "SaaS & ERP Development — Multi-Tenant Platforms, ERP and Business Software",
   description:
     "SaaS and ERP development by Jaspreet Singh — multi-tenant architecture, role-based access, billing, production scheduling and inventory workflows, customer portals and internal tools. Built for India and global markets.",
-  keywords: ["SaaS development India", "multi-tenant SaaS developer", "SaaS platform development", "software as a service developer", "SaaS developer Punjab"],
   alternates: { canonical: `${SITE_URL}/services/saas-development` },
   openGraph: {
     images: ["/services/opengraph-image"],

@@ -13,13 +13,6 @@ export const metadata: Metadata = {
   title: "AI Engineer & Software Developer India — AI, SaaS, ERP & Mobile",
   description:
     "Jaspreet Singh — AI Engineer and full-stack developer available remotely across India. AI and ML integration, AI product stabilisation, SaaS platforms, ERP systems, mobile apps, and business automation.",
-  keywords: [
-    "AI Engineer India", "AI developer India", "hire AI engineer India", "LLM developer India",
-    "software developer India", "software development company India", "full stack developer India",
-    "SaaS development India", "ERP development India", "AI development India",
-    "mobile app development India", "custom software development India",
-    "remote software developer India", "business automation India", "web developer India",
-  ],
   alternates: { canonical: `${SITE_URL}/locations/india` },
   openGraph: {
     images: ["/opengraph-image"],

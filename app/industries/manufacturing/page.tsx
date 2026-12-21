@@ -13,7 +13,6 @@ export const metadata: Metadata = {
   title: "Software Development for Manufacturing — ERP, Scheduling & Operations",
   description:
     "Custom ERP and operations software for manufacturing businesses. Production scheduling, inventory management, multi-location visibility, and workflow automation. Jaspreet Singh — Punjab, India.",
-  keywords: ["manufacturing software development India", "ERP development Punjab", "production scheduling software", "manufacturing ERP developer", "inventory management software India"],
   alternates: { canonical: `${SITE_URL}/industries/manufacturing` },
   openGraph: {
     images: ["/opengraph-image"],
