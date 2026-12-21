@@ -542,67 +542,7 @@ export const projects = [
   },
 ];
 
-// ─────────────────────────────────────────────
-// TECH PARTNER SERVICES (homepage cards)
-// ─────────────────────────────────────────────
-export const techPartnerServices = [
-  {
-    id: "ai",
-    icon: "✦",
-    title: "AI & ML Integration",
-    desc: "AI assistants grounded in your own data, document processing, predictive analytics, and LLM-backed workflows. The assistant on this site is a live example.",
-    href: "/services/ai-development",
-    projects: ["bookdrive", "petspos"],
-  },
-  {
-    id: "ai-stabilization",
-    icon: "◎",
-    title: "AI Product Stabilisation",
-    desc: "Half-built AI product or prototype? I make it production-ready: predictable model costs with no billing spikes, reliable answers, and a UX users trust.",
-    href: "/services/ai-product-stabilization",
-    projects: [],
-  },
-  {
-    id: "web-saas",
-    icon: "◈",
-    title: "Web & SaaS",
-    desc: "Business websites, customer portals, admin dashboards, and multi-tenant SaaS platforms built to scale.",
-    href: "/services/saas-development",
-    projects: ["bookdrive", "multi-tenant-erp"],
-  },
-  {
-    id: "business-automation",
-    icon: "⬡",
-    title: "Business Automation",
-    desc: "Replace spreadsheets, manual processes, and repetitive workflows with reliable, maintainable software.",
-    href: "/services/business-automation",
-    projects: ["multi-tenant-erp"],
-  },
-  {
-    id: "erp",
-    icon: "◇",
-    title: "ERP & Internal Systems",
-    desc: "Inventory, production, operations, reporting, and workflow systems for manufacturing and operations teams.",
-    href: "/services/erp-development",
-    projects: ["multi-tenant-erp"],
-  },
-  {
-    id: "mobile",
-    icon: "△",
-    title: "Mobile Applications",
-    desc: "Modern iOS and Android applications, from Flutter cross-platform builds to React Native — backed by scalable APIs.",
-    href: "/services/mobile-app-development",
-    projects: ["urban-route-nemt", "traineasy-mobile"],
-  },
-  {
-    id: "existing",
-    icon: "↺",
-    title: "Existing Software",
-    desc: "Modernisation, performance improvements, integrations, maintenance, and new features for systems already in production.",
-    href: "/services/software-development",
-    projects: [],
-  },
-];
+
 
 // ─────────────────────────────────────────────
 // SERVICES (detailed — for /services pages)
@@ -610,8 +550,8 @@ export const techPartnerServices = [
 export const services = [
   {
     id: "ai-development",
-    title: "AI & ML Integration",
-    shortDesc: "Practical AI and machine learning built into your product or operations, where it has measurable impact.",
+    title: "AI Assistants & Workflows",
+    shortDesc: "AI assistants and workflow automation built into your product or operations, with guardrails and a cost cap.",
     fullDesc:
       "AI is most valuable when it solves a specific, measurable problem: answering customer questions from your own information, reducing manual data entry, predicting stock or demand, or surfacing insights from data you already have. I integrate AI and ML where they genuinely help, with guardrails, not as a feature checkbox. The AI assistant on this website is a working example: it answers only from this site's content, matches a visitor's problem to relevant work, and drafts a project brief they can send.",
     capabilities: [
@@ -620,11 +560,13 @@ export const services = [
       "Intelligent document processing and data extraction",
       "Predictive analytics (e.g. stock and reorder predictions)",
       "LLM-backed workflows and automation",
+      "Replacing spreadsheet and manual processes: approvals, scheduled jobs, data sync, automated reports",
+      "Document generation and processing",
       "On-device AI for privacy-sensitive applications",
       "Guardrails: grounded answers, structured output, rate limiting",
     ],
     stack: ["OpenAI API", "Google Gemini", "Python", "Next.js", "LangChain", "Supabase"],
-    relatedProjects: ["bookdrive", "petspos", "voicify"],
+    relatedProjects: ["bookdrive", "site-assistant", "petspos", "multi-tenant-erp"],
     relatedIndustries: ["saas", "manufacturing"],
     href: "/services/ai-development",
   },
@@ -648,63 +590,28 @@ export const services = [
     href: "/services/ai-product-stabilization",
   },
   {
-    id: "web-development",
-    title: "Web Development",
-    shortDesc: "Fast, accessible, production-ready websites and web applications.",
-    fullDesc:
-      "From marketing sites and landing pages to complex web applications and customer portals — built with Next.js, TypeScript, and a focus on performance, SEO, and long-term maintainability.",
-    capabilities: [
-      "Business websites and marketing sites",
-      "Customer and client portals",
-      "Admin dashboards and internal tools",
-      "CMS-driven sites with Prismic, Contentful, or Sanity",
-      "Core Web Vitals and SEO optimisation",
-      "Progressive Web Apps (PWA)",
-    ],
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel", "Supabase", "Prismic"],
-    relatedProjects: ["sanandin-infotech", "vision-immigration"],
-    relatedIndustries: ["saas", "manufacturing", "logistics"],
-    href: "/services/web-development",
-  },
-  {
-    id: "software-development",
-    title: "Software Development",
-    shortDesc: "Custom software designed around your exact operational requirements.",
-    fullDesc:
-      "Not every business problem fits an off-the-shelf product. I build custom software that maps directly to how your business actually works — from internal tools and workflow systems to APIs and data pipelines.",
-    capabilities: [
-      "Custom web applications",
-      "Internal tools and workflow systems",
-      "REST APIs and backend services",
-      "Database design and optimisation",
-      "System integrations and data pipelines",
-      "Legacy system modernisation",
-    ],
-    stack: ["Next.js", "Node.js", "Python", "PostgreSQL", "Supabase", "Docker"],
-    relatedProjects: ["multi-tenant-erp", "traineasy", "gateflow"],
-    relatedIndustries: ["manufacturing", "logistics"],
-    href: "/services/software-development",
-  },
-  {
     id: "saas-development",
-    title: "SaaS Development",
-    shortDesc: "Multi-tenant SaaS platforms with billing, access control, and production-grade architecture.",
+    title: "SaaS & ERP Development",
+    shortDesc: "Multi-tenant SaaS, ERP and custom business software with billing, access control and production-grade architecture.",
     fullDesc:
-      "Building a SaaS product requires decisions that are hard to reverse — data architecture, multi-tenancy, billing, access control. I design these foundations correctly from the start, so you're not rebuilding them later.",
+      "Building a SaaS product or an ERP involves decisions that are hard to reverse: data architecture, multi-tenancy, billing, access control, and how the system fits the way your business really works. I design these foundations correctly from the start, so you are not rebuilding them later. The same approach covers customer portals, internal tools, web applications and the integrations around them.",
     capabilities: [
       "Multi-tenant architecture with full data isolation",
       "Authentication and role-based access control",
       "Subscription billing integration",
-      "Admin and customer dashboards",
+      "ERP: inventory, production scheduling, orders and dispatch workflows",
+      "Admin and customer dashboards, reporting and data export",
+      "Customer portals, internal tools and web applications",
+      "REST APIs, integrations and data pipelines",
+      "Modernising and extending systems already in production",
       "AI-powered features and workflows",
-      "Scalable cloud deployment",
+      "Fast, accessible, SEO-ready public sites (Core Web Vitals)",
     ],
-    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Stripe", "Vercel"],
+    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Stripe", "Node.js", "Vercel"],
     relatedProjects: ["bookdrive", "multi-tenant-erp", "traineasy", "gateflow"],
-    relatedIndustries: ["saas", "fitness"],
+    relatedIndustries: ["saas", "fitness", "manufacturing", "logistics"],
     href: "/services/saas-development",
-  },
-  {
+  },  {
     id: "mobile-app-development",
     title: "Mobile App Development",
     shortDesc: "Cross-platform iOS and Android apps that feel native, backed by real APIs.",
@@ -723,44 +630,6 @@ export const services = [
     relatedIndustries: ["logistics", "fitness"],
     href: "/services/mobile-app-development",
   },
-  {
-    id: "erp-development",
-    title: "ERP & Internal Systems",
-    shortDesc: "Custom ERP and operations software that maps to how your business actually works.",
-    fullDesc:
-      "Generic ERP systems are often too rigid, too expensive, or built for a different industry. I design and build custom ERP and internal systems that precisely match your operational processes — from manufacturing and inventory to scheduling and reporting.",
-    capabilities: [
-      "Multi-tenant ERP architecture",
-      "Inventory and stock management",
-      "Production scheduling and machine load balancing",
-      "Order management and dispatch workflows",
-      "Role-based access and approvals",
-      "Reporting, dashboards, and data export",
-    ],
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "Node.js", "GitHub Actions"],
-    relatedProjects: ["multi-tenant-erp"],
-    relatedIndustries: ["manufacturing", "logistics"],
-    href: "/services/erp-development",
-  },
-  {
-    id: "business-automation",
-    title: "Business Automation",
-    shortDesc: "Turn manual, repetitive work into automated, reliable software processes.",
-    fullDesc:
-      "If your team is running operations on spreadsheets, WhatsApp groups, or manual data entry — I can design and build software that handles it automatically. The goal is not just to digitise existing processes, but to design them better.",
-    capabilities: [
-      "Workflow automation and approval systems",
-      "Scheduled jobs, cron tasks, and background workers",
-      "Data sync between systems and APIs",
-      "Automated reporting and notifications",
-      "Document generation and processing",
-      "CI/CD and deployment automation",
-    ],
-    stack: ["Python", "Node.js", "GitHub Actions", "Supabase", "Next.js", "Webhooks"],
-    relatedProjects: ["multi-tenant-erp", "traineasy", "gateflow"],
-    relatedIndustries: ["manufacturing", "logistics"],
-    href: "/services/business-automation",
-  },
 ];
 
 // ─────────────────────────────────────────────
@@ -773,7 +642,7 @@ export const industries = [
     shortDesc: "ERP, production scheduling, inventory management, and operational software for manufacturers.",
     icon: "⬡",
     relatedProjects: ["multi-tenant-erp", "gateflow"],
-    relatedServices: ["erp-development", "business-automation", "software-development"],
+    relatedServices: ["saas-development", "ai-development"],
     href: "/industries/manufacturing",
   },
   {
@@ -782,7 +651,7 @@ export const industries = [
     shortDesc: "Fleet management, real-time tracking, dispatch systems, and route optimisation.",
     icon: "△",
     relatedProjects: ["urban-route-nemt", "gateflow"],
-    relatedServices: ["mobile-app-development", "software-development"],
+    relatedServices: ["mobile-app-development", "saas-development"],
     href: "/industries/logistics",
   },
   {
@@ -800,7 +669,7 @@ export const industries = [
     shortDesc: "Multi-tenant SaaS architecture, AI features, billing, and product engineering.",
     icon: "◇",
     relatedProjects: ["bookdrive", "petspos"],
-    relatedServices: ["saas-development", "ai-development", "web-development"],
+    relatedServices: ["saas-development", "ai-development"],
     href: "/industries/saas",
   },
 ];

@@ -3,18 +3,11 @@ import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import CredibilityBar from "@/components/CredibilityBar";
-import AIHighlight from "@/components/AIHighlight";
 import Testimonials from "@/components/Testimonials";
 import Projects from "@/components/Projects";
-import Infra from "@/components/Infra";
-import TechPartner from "@/components/TechPartner";
 import Services from "@/components/Services";
-import StudioSection from "@/components/StudioSection";
-import Mindset from "@/components/Mindset";
 import LatestInsights from "@/components/LatestInsights";
-import ProcessSection from "@/components/ProcessSection";
 import CTASection from "@/components/CTASection";
-import RecommendCard from "@/components/RecommendCard";
 import Footer from "@/components/Footer";
 import { safeJsonLd, professionalServiceSchema } from "@/lib/jsonld";
 
@@ -51,7 +44,7 @@ const webPageSchema = {
     "Portfolio of Jaspreet Singh — AI Engineer and full-stack developer building AI assistants, AI workflows, SaaS, ERP and mobile apps.",
   speakable: {
     "@type": "SpeakableSpecification",
-    cssSelector: [".hero-section", "#ai", "#work", "#partner"],
+    cssSelector: [".hero", "#work", "#services"],
   },
   breadcrumb: {
     "@type": "BreadcrumbList",
@@ -74,70 +67,37 @@ export default function Home() {
       />
       <Nav />
 
-      {/* 1 — Hero */}
+      {/* 1 — Hero: one audience (businesses hiring a freelance AI engineer), one primary action (book a call) */}
       <Hero />
 
-      {/* 2 — Credibility bar */}
+      {/* 2 — Proof strip: the only place the headline numbers appear on this page */}
       <CredibilityBar />
-
-      {/* 2b — AI engineering highlight */}
-      <AIHighlight />
 
       <hr className="term" />
 
-      {/* 3 — Selected work */}
+      {/* 3 — Selected work (shipped first, early-stage under "Currently building") */}
       <Projects />
 
       <hr className="term" />
 
-      {/* 3b — Client quotes (hidden until lib/proof.ts has entries) */}
-      <Testimonials />
-
-      {/* 4 — Technology expertise */}
-      <Infra />
-
-      <hr className="term" />
-
-      {/* 5 — Technology partner */}
-      <TechPartner />
-
-      <hr className="term" />
-
-      {/* 6 — Services */}
+      {/* 4 — Services (four) */}
       <Services />
 
       <hr className="term" />
 
-      {/* 7 — Studio */}
-      <StudioSection />
+      {/* 5 — Client quotes and logos (hidden until real entries exist in lib/proof.ts) */}
+      <Testimonials />
 
-      <hr className="term" />
-
-      {/* 8 — About / philosophy */}
-      <Mindset />
-
-      <hr className="term" />
-
-      {/* 9 — Process */}
-      <ProcessSection />
-
-      <hr className="term" />
-
-      {/* 9b — Latest insights */}
+      {/* 6 — Insights */}
       <LatestInsights />
 
       <hr className="term" />
 
-      {/* 10 — CTA */}
-      <section className="page-wrap">
-        <RecommendCard />
-      </section>
-      <hr className="term" />
+      {/* 7 — CTA */}
       <CTASection />
 
       <hr className="term" />
 
-      <Footer />
-    </main>
+      <Footer />    </main>
   );
 }

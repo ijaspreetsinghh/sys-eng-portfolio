@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
 import Logo from "@/components/Logo";
+import CalButtonLazy from "@/components/CalButtonLazy";
 import { OPEN_CONTACT_EVENT } from "@/lib/assistant/shared";
 
 const navLinks = [
@@ -71,6 +72,7 @@ export default function Nav() {
             </Link>
           ))}
           <ThemeToggle />
+          <CalButtonLazy className="btn-secondary" label="Book a call" style={{ fontSize: "0.76rem", padding: "7px 16px", minHeight: 36 }} />
           <a
             href="/contact"
             className="btn-primary"
@@ -157,6 +159,7 @@ export default function Nav() {
           >
             Let&apos;s talk
           </a>
+          <CalButtonLazy className="btn-secondary" label="Book a free 30-min call" style={{ marginTop: 8, justifyContent: "center" }} />
           <a
             href="/jaspreetcv.pdf"
             download

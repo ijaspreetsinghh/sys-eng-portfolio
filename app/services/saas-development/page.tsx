@@ -9,16 +9,16 @@ const svc = services.find((s) => s.id === "saas-development")!;
 const relatedProjects = projects.filter((p) => svc.relatedProjects.includes(p.id));
 
 export const metadata: Metadata = {
-  title: "SaaS Development — Multi-Tenant Platforms & Subscription Software",
+  title: "SaaS & ERP Development — Multi-Tenant Platforms, ERP and Business Software",
   description:
-    "SaaS development by Jaspreet Singh — multi-tenant architecture, role-based access, billing integration, and AI-powered features. Production-grade SaaS built for India and global markets.",
+    "SaaS and ERP development by Jaspreet Singh — multi-tenant architecture, role-based access, billing, production scheduling and inventory workflows, customer portals and internal tools. Built for India and global markets.",
   keywords: ["SaaS development India", "multi-tenant SaaS developer", "SaaS platform development", "software as a service developer", "SaaS developer Punjab"],
   alternates: { canonical: `${SITE_URL}/services/saas-development` },
   openGraph: {
     images: ["/services/opengraph-image"],
     type: "website",
-    title: "SaaS Development — Jaspreet Singh",
-    description: "Multi-tenant SaaS platforms with billing, access control, and production-grade architecture. Built right from the start.",
+    title: "SaaS & ERP Development — Jaspreet Singh",
+    description: "Multi-tenant SaaS, ERP and custom business software with billing, access control and production-grade architecture.",
     url: "/services/saas-development",
   },
 };

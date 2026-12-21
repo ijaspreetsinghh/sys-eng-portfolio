@@ -7,7 +7,7 @@ import { safeJsonLd, breadcrumbSchema } from "@/lib/jsonld";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaspreetsingh.dev";
 
 const relatedProjects = projects.filter((p) => ["multi-tenant-erp"].includes(p.id));
-const relatedServices = services.filter((s) => ["erp-development", "business-automation", "software-development"].includes(s.id));
+const relatedServices = services.filter((s) => ["saas-development", "ai-development"].includes(s.id));
 
 export const metadata: Metadata = {
   title: "Software Development for Manufacturing — ERP, Scheduling & Operations",

@@ -10,16 +10,16 @@ const svc = services.find((s) => s.id === "ai-development")!;
 const relatedProjects = projects.filter((p) => svc.relatedProjects.includes(p.id));
 
 export const metadata: Metadata = {
-  title: "AI & ML Integration — AI Assistants, LLM Workflows & Predictive Analytics",
+  title: "AI Assistants & Workflows — LLM Integration and Business Automation",
   description:
-    "Practical AI and ML integration by Jaspreet Singh — AI assistants grounded in your business data, OpenAI and Gemini integration, document processing, predictive analytics, and LLM-backed automation. India and worldwide.",
+    "AI assistants and workflow automation by Jaspreet Singh — assistants grounded in your business data, OpenAI and Gemini integration, document processing, and LLM-backed automation that replaces manual work. India and worldwide.",
   keywords: ["AI development India", "AI ML integration", "AI integration developer", "AI chatbot for business", "LLM integration", "Gemini developer India", "OpenAI developer India", "AI automation developer", "AI software development Punjab"],
   alternates: { canonical: `${SITE_URL}/services/ai-development` },
   openGraph: {
     images: ["/services/opengraph-image"],
     type: "website",
-    title: "AI & ML Integration Services — Jaspreet Singh",
-    description: "Practical AI and ML integration where it has real impact, not as a feature checkbox.",
+    title: "AI Assistants & Workflows — Jaspreet Singh",
+    description: "AI assistants and workflow automation with guardrails and a cost cap, built where it has real impact.",
     url: "/services/ai-development",
   },
 };

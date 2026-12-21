@@ -13,6 +13,15 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 31536000, // 1 year
   },
 
+  // Retired service pages were folded into the four core services. Permanent redirects keep inbound links and rankings.
+  async redirects() {
+    return [
+      { source: "/services/business-automation", destination: "/services/ai-development", permanent: true },
+      { source: "/services/web-development", destination: "/services/saas-development", permanent: true },
+      { source: "/services/software-development", destination: "/services/saas-development", permanent: true },
+      { source: "/services/erp-development", destination: "/services/saas-development", permanent: true },
+    ];
+  },
   // Cache static assets — Next.js manages /_next/static itself
   async headers() {
     return [

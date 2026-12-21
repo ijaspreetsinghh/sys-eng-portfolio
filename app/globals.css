@@ -2140,3 +2140,9 @@ hr.term { border-top-color: var(--border); }
 .logo-row img { height: 32px; width: auto; opacity: 0.7; filter: grayscale(1); transition: opacity 0.2s, filter 0.2s; }
 .logo-row a:hover img { opacity: 1; filter: none; }
 .work-meta.is-3 { grid-template-columns: 1fr; gap: 8px; }
+
+/* Hero: secondary links row and avatar caption (stats now live once, in the proof strip) */
+.hero-secondary-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; font-size: 0.86rem; color: var(--muted); }
+.hero-secondary-links button.hero-studio-link { background: none; border: 0; cursor: pointer; font: inherit; padding: 0 0 1px; }
+.hero-proof-text { display: flex; flex-direction: column; gap: 2px; font-size: 0.82rem; color: var(--fg-dim); }
+.hero-proof-text strong { color: var(--fg); font-weight: 600; font-size: 0.9rem; }

@@ -1,13 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import AskAssistantButton from "@/components/assistant/AskAssistantButton";
+import CalButtonLazy from "@/components/CalButtonLazy";
 import { studio } from "@/lib/data";
-
-const proof = [
-  { value: "27+", label: "projects delivered" },
-  { value: "7+", label: "years in production" },
-  { value: "4 countries", label: "UK · USA · India · Canada" },
-];
 
 const guardrails = ["Grounded answers", "Cost-capped", "Validated links"];
 
@@ -36,10 +31,15 @@ export default function Hero() {
           </p>
 
           <div className="fade-in-3 hero-ctas">
-            <AskAssistantButton className="btn-primary btn-lg">✦ Ask my AI assistant</AskAssistantButton>
-            <Link href="/services/ai-development" className="btn-secondary btn-lg">Explore AI services</Link>
-            <a href="/jaspreetcv.pdf" download className="btn-ghost">↓ Download CV</a>
+            <CalButtonLazy className="btn-primary btn-lg" label="Book a free 30-min call" style={{}} />
+            <Link href="/contact" className="btn-secondary btn-lg">Start a conversation</Link>
           </div>
+
+          <p className="fade-in-3 hero-secondary-links">
+            <AskAssistantButton className="hero-studio-link">✦ Ask the AI assistant</AskAssistantButton>
+            <span aria-hidden="true">·</span>
+            <Link href="/hire" className="hero-studio-link">Looking to hire me for a role? →</Link>
+          </p>
 
           <div className="fade-in-4 hero-proof">
             <Image
@@ -50,14 +50,10 @@ export default function Hero() {
               className="hero-avatar"
               priority
             />
-            <dl className="hero-proof-list">
-              {proof.map((p) => (
-                <div key={p.label}>
-                  <dt>{p.value}</dt>
-                  <dd>{p.label}</dd>
-                </div>
-              ))}
-            </dl>
+            <p className="hero-proof-text">
+              <strong>Jaspreet Singh</strong>
+              <span>AI Engineer · Punjab, India · working with clients worldwide</span>
+            </p>
           </div>
 
           <p className="fade-in-5 hero-meta">
