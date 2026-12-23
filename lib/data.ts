@@ -201,10 +201,32 @@ export const credibilityStats = [
 // ─────────────────────────────────────────────
 // PROJECTS
 // ─────────────────────────────────────────────
-export const projects = [
+export const projects = [  {
+    id: "ichhadhari",
+    index: "00",
+    name: "Shahi Darbar Sajjad Peer Ji — Trust Website",
+    desc: "Official bilingual heritage website for a trust in Mahilpur, Punjab, bringing its history, annual gathering schedule, directions and photo archive together in one place.",
+    tags: ["Bilingual (EN / ਪੰਜਾਬੀ)", "Heritage", "SEO", "Photo Archive"],
+    type: "Website",
+    liveUrl: "https://ichhadhari.com",
+    problem:
+      "The Darbar's history, event timings, location and photographs needed an official online home that visitors could easily find and read in English or Punjabi.",
+    solution:
+      "A heritage website covering the Darbar's history, the annual 26–27 November gathering, directions and a photo archive, in both English and Punjabi.",
+    implementation:
+      "Built a bilingual content experience with a dark visual theme, event schedule and photo archive. Added search and social sharing metadata, including Open Graph, Twitter cards and location tags.",
+    outcome:
+      "Live at ichhadhari.com, giving devotees and visitors a single official source for event details and directions.",
+    futureScope:
+      "Expand the photo archive and publish updates for each annual gathering.",
+    deployment: "Vercel", // confirm
+    cicd: "", // add if used
+    businessValue: "Preserves the Darbar's heritage and makes visitor information easy to find.",
+    role: "Designer and developer",
+  },
   {
     id: "looppack",
-    index: "00",
+    index: "00a",
     name: "LoopPack — Packaging Enterprise Network",
     desc: "Full B2B enterprise network for the packaging industry — connecting customers, manufacturers, and auditors on a single platform with marketplace, procurement, compliance, and sustainability tooling.",
     tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
